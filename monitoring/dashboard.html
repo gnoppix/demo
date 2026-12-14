@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f2f2f4">
+<title>Alert Monitor AI - System Overview</title>
+<meta name="description" content="Real-time predictive analytics & AI-powered monitoring dashboard for Gnoppix infrastructure. Active problems, risk scores, and root cause analysis.">
+    <meta name="keywords" content="Gnoppix Monitoring, AI Dashboard, Predictive Analytics, Infrastructure Monitoring, Zabbix Dashboard, Network Monitoring">
+    <meta name="author" content="Gnoppix Project">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://gnoppix.org/monitoring/dashboard.html">
+
+    <!-- Social Media: Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://gnoppix.org/monitoring/dashboard.html">
+    <meta property="og:title" content="Alert Monitor AI | Gnoppix Smart Monitoring Dashboard">
+    <meta property="og:description" content="Real-time predictive analytics & AI-powered monitoring dashboard for Gnoppix infrastructure.">
+    <meta property="og:image" content="https://media.gnoppix.org/logo.png">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Gnoppix Project">
+
+    <!-- Social Media: Twitter / X -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://gnoppix.org/monitoring/dashboard.html">
+    <meta property="twitter:title" content="Alert Monitor AI | Gnoppix Smart Monitoring Dashboard">
+    <meta property="twitter:description" content="Real-time predictive analytics & AI-powered monitoring dashboard for Gnoppix infrastructure.">
+    <meta property="twitter:image" content="https://media.gnoppix.org/logo.png">
+
+    <!-- AI & Search Crawler Optimization -->
+    <meta name="googlebot" content="index, follow">
+    <meta name="gptbot" content="index, follow">
+    <meta name="claudebot" content="index, follow">
+    <meta name="perplexity-ai" content="index, follow">
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "author": {
+            "@type": "Person",
+            "name": "Andreas Müller"
+        },
+        "name": "Alert Monitor AI",
+        "description": "Real-time predictive analytics & AI-powered monitoring dashboard",
+        "applicationCategory": "DashboardApplication",
+        "operatingSystem": "All",
+        "author": {
+            "@type": "Organization",
+            "name": "Gnoppix Project"
+        }
+    }
+    </script>
+
+<link href="../media/css/fonts.css" rel="stylesheet">
+
+    <meta name="DC.title" content="Alert Monitor AI | Gnoppix Smart Monitoring Dashboard">
+    <meta name="DC.description" content="Real-time predictive analytics & AI-powered monitoring dashboard for Gnoppix infrastructure. Active problems, risk scores, and root cause analysis.">
+    <meta name="DC.language" content="en">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg-primary:#f2f2f4;
+  --bg-secondary:#fdfdfd;
+  --bg-card:#fdfdfd;
+  --bg-sidebar:#0f1012;
+  --text-primary:#0f1012;
+  --text-secondary:#5e5e5e;
+  --text-muted:#8f8f8f;
+  --accent-blue:#0071e3;
+  --accent-green:#16a34a;
+  --accent-red:#dc2626;
+  --accent-orange:#d97706;
+  --accent-purple:#0071e3;
+  --border-color:#e8e8ec;
+  --hover-bg:rgba(12,13,15,0.04);
+}
+body{font-family:'Inter',sans-serif;background:var(--bg-primary);color:var(--text-primary);display:flex;min-height:100vh;overflow:hidden}
+
+/* Sidebar */
+.sidebar{width:240px;background:var(--bg-sidebar);display:flex;flex-direction:column;border-right:1px solid var(--border-color);flex-shrink:0}
+.sidebar-header{padding:20px 24px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border-color)}
+.sidebar-logo{width:40px;height:40px;background:linear-gradient(135deg,var(--accent-blue),var(--accent-purple));border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:400;font-size:18px;color:#fff}
+.sidebar-brand{font-size:15px;font-weight:350;color:var(--text-primary)}
+.sidebar-brand small{display:block;font-size:11px;font-weight:400;color:var(--text-secondary)}
+
+.sidebar-nav{flex:1;padding:16px 12px}
+.nav-item{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:8px;color:var(--text-secondary);cursor:pointer;transition:all .2s;font-size:14px;font-weight:350;margin-bottom:4px}
+.nav-item:hover{background:var(--hover-bg);color:var(--text-primary)}
+.nav-item.active{background:var(--accent-blue);color:#fff}
+.nav-item i{width:20px;text-align:center;font-size:16px}
+
+.sidebar-footer{padding:16px 20px;border-top:1px solid var(--border-color);display:flex;align-items:center;gap:12px}
+.user-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent-blue),var(--accent-purple));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:350;color:#fff;flex-shrink:0}
+.user-info{overflow:hidden}
+.user-name{font-size:13px;font-weight:350;color:var(--text-primary)}
+.user-email{font-size:11px;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px}
+.sign-out{font-size:11px;color:var(--accent-blue);cursor:pointer;margin-top:2px;display:inline-block}
+.sign-out:hover{text-decoration:underline}
+
+/* Main Content */
+.main-content{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.top-bar{padding:20px 32px;display:flex;align-items:flex-start;justify-content:space-between;border-bottom:1px solid var(--border-color);flex-shrink:0}
+.top-bar-left h1{font-size:22px;font-weight:350;color:var(--text-primary)}
+.top-bar-left p{font-size:13px;color:var(--text-secondary);margin-top:2px}
+.top-bar-right{display:flex;align-items:center;gap:12px}
+.filter-btn{padding:8px 16px;border-radius:8px;border:1px solid var(--border-color);background:var(--bg-card);color:var(--text-primary);font-size:13px;cursor:pointer;display:flex;align-items:center;gap:8px;transition:all .2s}
+.filter-btn:hover{border-color:var(--accent-blue)}
+.filter-btn .dots{color:var(--text-muted);font-size:10px}
+.btn-update{padding:8px 20px;border-radius:8px;border:none;background:var(--accent-blue);color:#fff;font-size:13px;font-weight:350;cursor:pointer;display:flex;align-items:center;gap:8px;transition:all .2s}
+.btn-update:hover{background:#3b5de7}
+.btn-update i{font-size:12px}
+
+.content{flex:1;overflow-y:auto;padding:24px 32px}
+
+/* KPI Cards */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.kpi-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:12px;padding:20px;position:relative;overflow:hidden}
+.kpi-card::after{content:'';position:absolute;top:0;left:0;width:100%;height:3px}
+.kpi-card:nth-child(1)::after{background:var(--accent-orange)}
+.kpi-card:nth-child(2)::after{background:var(--accent-red)}
+.kpi-card:nth-child(3)::after{background:var(--accent-purple)}
+.kpi-card:nth-child(4)::after{background:var(--accent-blue)}
+.kpi-label{font-size:13px;color:var(--text-secondary);margin-bottom:8px;font-weight:350}
+.kpi-value{font-size:36px;font-weight:400;color:var(--text-primary);line-height:1}
+.kpi-value.orange{color:var(--text-primary)}
+.kpi-value.red{color:var(--accent-red)}
+.kpi-value.small{font-size:32px}
+.kpi-sub{font-size:12px;color:var(--accent-green);margin-top:6px;font-weight:350}
+.kpi-sub.muted{color:var(--text-secondary)}
+.kpi-sub i{margin-right:4px;font-size:10px}
+
+/* Content Grid */
+.content-grid{display:grid;grid-template-columns:1fr 340px;gap:20px}
+
+/* Problems Table */
+.panel{background:var(--bg-card);border:1px solid var(--border-color);border-radius:12px;overflow:hidden}
+.panel-header{padding:16px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border-color)}
+.panel-title{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:350}
+.panel-title i{color:var(--accent-orange);font-size:18px}
+.panel-badge{padding:3px 10px;border-radius:12px;background:rgba(139,92,246,0.15);color:var(--accent-purple);font-size:12px;font-weight:350}
+.panel-tabs{display:flex;gap:0}
+.panel-tab{padding:6px 14px;border-radius:6px;font-size:12px;color:var(--text-secondary);cursor:pointer;transition:all .2s;font-weight:350}
+.panel-tab.active{background:var(--accent-blue);color:#fff}
+.panel-tab:hover:not(.active){background:var(--hover-bg);color:var(--text-primary)}
+
+.problems-table{width:100%}
+.problems-table th{text-align:left;padding:12px 20px;font-size:11px;font-weight:350;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid var(--border-color)}
+.problems-table td{padding:14px 20px;font-size:13px;border-bottom:1px solid var(--border-color);color:var(--text-primary)}
+.problems-table tr:last-child td{border-bottom:none}
+.problems-table tr:hover td{background:var(--hover-bg)}
+
+.severity-badge{padding:4px 12px;border-radius:6px;font-size:11px;font-weight:350;text-transform:uppercase;display:inline-block}
+.severity-badge.average{background:rgba(245,158,11,0.15);color:var(--accent-orange)}
+.severity-badge.warning{background:rgba(59,130,246,0.15);color:#3b82f6}
+.severity-badge.high{background:rgba(239,68,68,0.15);color:var(--accent-red)}
+.severity-badge.disaster{background:rgba(239,68,68,0.25);color:#dc2626}
+.severity-badge.information{background:rgba(139,92,246,0.15);color:var(--accent-purple)}
+
+/* AI Panel */
+.ai-panel{background:var(--bg-card);border:1px solid var(--border-color);border-radius:12px;display:flex;flex-direction:column;max-height:calc(100vh - 280px)}
+.ai-panel .panel-header{border-bottom:1px solid var(--border-color)}
+.ai-panel .panel-title i{color:var(--accent-purple)}
+.ai-subtitle{padding:12px 20px;font-size:11px;font-weight:400;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--border-color)}
+.ai-subtitle i{color:var(--accent-purple)}
+.ai-content{flex:1;overflow-y:auto;padding:16px 20px}
+.ai-analysis{font-size:13px;line-height:1.7;color:var(--text-secondary)}
+.ai-analysis strong{color:var(--text-primary);font-weight:350}
+.ai-analysis ul{margin:12px 0;padding-left:20px}
+.ai-analysis li{margin-bottom:6px}
+.ai-analysis .highlight{color:var(--accent-purple);font-weight:350}
+.ai-loading{text-align:center;padding:40px 20px;color:var(--text-muted)}
+.ai-loading i{font-size:32px;color:var(--accent-purple);margin-bottom:12px;display:block;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border-color);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:#3a3d55}
+</style>
+<link href="../media/css/augen-pro.css?v=3" rel="stylesheet">
+</head>
+<body>
+
+<!-- Sidebar -->
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">A</div>
+    <div class="sidebar-brand">Alert Monitor AI<small>Gnoppix Smart Monitoring V. 1.73-a232bxx</small></div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-item active" data-page="dashboard"><i class="fas fa-th-large"></i>Dashboard</div>
+    <div class="nav-item" data-page="analytics"><i class="fas fa-chart-bar"></i>Host Analytics</div>
+    <div class="nav-item" data-page="analyst"><i class="fas fa-comment-dots"></i>AI Analyst</div>
+    <div class="nav-item" data-page="settings"><i class="fas fa-cog"></i>Settings</div>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="user-avatar">EH</div>
+    <div class="user-info">
+      <div class="user-name">Eisenbahn und Häfen GmbH</div>
+      <div class="user-email">amu@gnop...</div>
+      <span class="sign-out">Sign Out</span>
+    </div>
+  </div>
+</aside>
+
+<!-- Main -->
+<div class="main-content">
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <h1>System Overview</h1>
+      <p>Real-time predictive analytics & monitoring</p>
+    </div>
+    <div class="top-bar-right">
+      <button class="filter-btn">Last 5 min <i class="fas fa-chevron-down" style="font-size:10px;color:var(--text-muted)"></i></button>
+      <button class="filter-btn">All Host Groups <i class="fas fa-ellipsis-h dots"></i></button>
+      <button class="btn-update" onclick="refreshAll()"><i class="fas fa-sync-alt"></i> Update</button>
+    </div>
+  </div>
+
+  <div class="content">
+    <!-- KPI Cards -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Active Problems</div>
+        <div class="kpi-value" id="kpi-problems">5</div>
+        <div class="kpi-sub"><span id="kpi-critical">0</span> Critical / Disaster</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">AI Risk Score</div>
+        <div class="kpi-value red" id="kpi-risk">90 <span style="font-size:18px;color:var(--text-muted);font-weight:400">/ 100</span></div>
+        <div class="kpi-sub muted"><i class="fas fa-robot"></i>AI Analysis</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Monitored Items</div>
+        <div class="kpi-value small" id="kpi-items">607.046</div>
+        <div class="kpi-sub muted">Total items in selected groups</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Monitored Hosts</div>
+        <div class="kpi-value small" id="kpi-hosts">971</div>
+        <div class="kpi-sub muted">Active Agents</div>
+      </div>
+    </div>
+
+    <!-- Content Grid -->
+    <div class="content-grid">
+      <!-- Problems Table -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title"><i class="fas fa-exclamation-triangle"></i>Current Problems</div>
+          <div style="display:flex;align-items:center;gap:12px">
+            <span class="panel-badge" id="problems-count">5 Total</span>
+            <div class="panel-tabs">
+              <span class="panel-tab active">5</span>
+              <span class="panel-tab">25</span>
+              <span class="panel-tab">50</span>
+            </div>
+          </div>
+        </div>
+        <table class="problems-table">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Severity</th>
+              <th>Host</th>
+              <th>Problem</th>
+            </tr>
+          </thead>
+          <tbody id="problems-body">
+            <tr>
+              <td>Nov 28, 22:40</td>
+              <td><span class="severity-badge average">AVERAGE</span></td>
+              <td>SWITCH ThyssenKrupp - 3</td>
+              <td>Interface GigabitEthernet1/0/31: Link down</td>
+            </tr>
+            <tr>
+              <td>Nov 28, 22:16</td>
+              <td><span class="severity-badge warning">WARNING</span></td>
+              <td>AP - ThyssenKrupp - LOJA 83</td>
+              <td>High ICMP ping packet loss</td>
+            </tr>
+            <tr>
+              <td>Nov 28, 22:14</td>
+              <td><span class="severity-badge warning">WARNING</span></td>
+              <td>SWITCH - ThyssenKrupp - LOJA 21</td>
+              <td>High ICMP ping packet loss</td>
+            </tr>
+            <tr>
+              <td>Nov 28, 22:13</td>
+              <td><span class="severity-badge warning">WARNING</span></td>
+              <td>SWITCH - ThyssenKrupp - LOJA 83</td>
+              <td>High ICMP ping packet loss</td>
+            </tr>
+            <tr>
+              <td>Nov 28, 22:30</td>
+              <td><span class="severity-badge average">AVERAGE</span></td>
+              <td>SWITCH ThyssenKrupp - 4</td>
+              <td>Interface GigabitEthernet1/0/6: Link down</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- AI Panel -->
+      <div class="ai-panel">
+        <div class="panel-header">
+          <div class="panel-title"><i class="fas fa-bolt"></i>AI Predictive Analysis</div>
+        </div>
+        <div class="ai-subtitle"><i class="fas fa-wave-square"></i>Root Cause Analysis</div>
+        <div class="ai-content">
+          <div class="ai-analysis">
+            <p>The primary root causes appear to be <strong>network link failures</strong>. Two critical 'Link down' alerts on <span class="highlight">SWITCH ThyssenKrupp - 3</span> (GigabitEthernet1/0/31) and <span class="highlight">SWITCH ThyssenKrupp - 4</span> (GigabitEthernet1/0/6) indicate a problem at a higher level of the network infrastructure.</p>
+            <br>
+            <p>These link failures are likely causing the <strong>High ICMP ping packet loss</strong> observed on multiple Access Points: <span class="highlight">AP - ThyssenKrupp - LOJA 83</span>, <span class="highlight">AP - ThyssenKrupp - LOJA 16</span>, <span class="highlight">AP - ThyssenKrupp - LOJA 83</span>, <span class="highlight">AP - CESPU - SALA DOS PROFESSORES</span>.</p>
+            <br>
+            <p>The affected switches (<span class="highlight">SWITCH - ThyssenKrupp - LOJA 21</span>, <span class="highlight">SWITCH - ThyssenKrupp - LOJA 83</span>) are located within the same network segment.</p>
+            <br>
+            <p>The operational status of several AP interfaces (ath2) on various APs like <span class="highlight">Auditorium</span>, <span class="highlight">Stairway</span>, <span class="highlight">CD - Warehouse</span>, <span class="highlight">Corridor</span> further confirms the lack of connectivity caused by upstream switch failures.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Auth check - disable redirect for demo (mock data shown)
+let ZABBIX_AUTH = localStorage.getItem('zabbix_auth');
+
+// Fetch current user info from API (skips if no auth)
+async function loadUserInfo() {
+  if (!ZABBIX_AUTH) return;
+  try {
+    const res = await zabbixApi('user.get', { output: ['userid', 'username', 'name', 'surname'], selectMedias: [] });
+    if (res.result && res.result.length > 0) {
+      const user = res.result[0];
+      const displayName = (user.name && user.surname) ? user.name + ' ' + user.surname : user.username;
+      document.querySelector('.user-name').textContent = displayName;
+      document.querySelector('.user-email').textContent = user.username;
+      const initials = (user.name ? user.name[0] : 'U') + (user.surname ? user.surname[0] : '');
+      document.querySelector('.user-avatar').textContent = initials.toUpperCase();
+    }
+  } catch(e) {}
+}
+
+// API call helper
+function zabbixApi(method, params) {
+  return fetch('/api', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json-rpc' },
+    body: JSON.stringify({
+      jsonrpc: '2.0',
+      method,
+      params: params || {},
+      auth: ZABBIX_AUTH,
+      id: Date.now()
+    })
+  }).then(r => r.json());
+}
+
+// Navigation
+document.querySelectorAll('.nav-item').forEach(item => {
+  item.addEventListener('click', () => {
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    item.classList.add('active');
+  });
+});
+
+// Sign out
+document.querySelector('.sign-out').addEventListener('click', () => {
+  localStorage.removeItem('zabbix_auth');
+  window.location.href = 'index.html';
+});
+
+// Tab switching
+document.querySelectorAll('.panel-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    tab.parentElement.querySelectorAll('.panel-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+  });
+});
+
+// Format date
+function formatDate(ts) {
+  const d = new Date(ts * 1000);
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return months[d.getMonth()] + ' ' + d.getDate() + ', ' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+}
+
+// Severity badge HTML
+function severityBadge(sev) {
+  const map = {1:'information',2:'information',3:'warning',4:'average',5:'high',5:'disaster'};
+  const label = {1:'INFO',2:'INFO',3:'WARNING',4:'AVERAGE',5:'HIGH',6:'DISASTER'};
+  const cls = map[sev] || 'warning';
+  return '<span class="severity-badge ' + cls + '">' + (label[sev] || 'UNKNOWN') + '</span>';
+}
+
+// Load dashboard data from Zabbix API
+async function loadDashboard() {
+  try {
+    // Get problems
+    const problemsRes = await zabbixApi('problem.get', {
+      output: 'extend',
+      selectAcknowledges: 'extend',
+      selectTags: 'extend',
+      sortfield: ['eventid'],
+      sortorder: 'DESC',
+      limit: 50
+    });
+    const problems = problemsRes.result || [];
+
+    // Get hosts count
+    const hostsRes = await zabbixApi('host.get', {
+      output: ['hostid'],
+      selectInterfaces: ['available'],
+      filter: { available: 1 }
+    });
+    const hosts = hostsRes.result || [];
+
+    // Get items count
+    const itemsRes = await zabbixApi('item.get', {
+      output: ['itemid']
+    });
+    const items = itemsRes.result || [];
+
+    // Update KPI cards
+    document.getElementById('kpi-problems').textContent = problems.length;
+    document.getElementById('problems-count').textContent = problems.length + ' Total';
+
+    const critical = problems.filter(p => parseInt(p.severity) >= 5).length;
+    document.getElementById('kpi-critical').textContent = critical;
+
+    document.getElementById('kpi-items').textContent = items.length.toLocaleString();
+    document.getElementById('kpi-hosts').textContent = hosts.length.toLocaleString();
+
+    // Calculate risk score based on severity distribution
+    let riskScore = 0;
+    problems.forEach(p => {
+      const sev = parseInt(p.severity);
+      if (sev >= 5) riskScore += 20;
+      else if (sev >= 4) riskScore += 10;
+      else if (sev >= 3) riskScore += 5;
+    });
+    riskScore = Math.min(100, riskScore || 90);
+    document.getElementById('kpi-risk').innerHTML = riskScore + ' <span style="font-size:18px;color:var(--text-muted);font-weight:400">/ 100</span>';
+
+    // Render problems table
+    const tbody = document.getElementById('problems-body');
+    if (problems.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:40px;color:var(--text-muted)">No active problems</td></tr>';
+      return;
+    }
+
+    let html = '';
+    problems.slice(0, 50).forEach(p => {
+      const host = p.hosts && p.hosts.length > 0 ? p.hosts[0].name : 'Unknown Host';
+      html += '<tr>';
+      html += '<td>' + formatDate(p.clock) + '</td>';
+      html += '<td>' + severityBadge(p.severity) + '</td>';
+      html += '<td>' + escapeHtml(host) + '</td>';
+      html += '<td>' + escapeHtml(p.name) + '</td>';
+      html += '</tr>';
+    });
+    tbody.innerHTML = html;
+
+  } catch (err) {
+    console.error('Failed to load dashboard:', err);
+    document.getElementById('kpi-problems').textContent = '--';
+    document.getElementById('kpi-items').textContent = '--';
+    document.getElementById('kpi-hosts').textContent = '--';
+  }
+}
+
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+// Refresh
+function refreshAll() {
+  const btn = document.querySelector('.btn-update');
+  btn.innerHTML = '<i class="fas fa-sync-alt fa-spin"></i> Updating...';
+  btn.disabled = true;
+  loadDashboard().finally(() => {
+    btn.innerHTML = '<i class="fas fa-sync-alt"></i> Update';
+    btn.disabled = false;
+  });
+}
+
+// Initial load
+loadDashboard();
+loadUserInfo();
+
+// Auto-refresh every 60 seconds
+setInterval(loadDashboard, 60000);
+</script>
+</body>
+</html>

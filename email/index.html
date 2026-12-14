@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="theme-color" content="#f2f2f4">
+
+    <!-- Primary SEO Meta Tags -->
+    <title>Gnoppix Suite — Email, Calendar, People, Tasks, Recordings &amp; AI on Linux</title>
+    <meta name="title" content="Gnoppix Suite — Email, Calendar, People, Tasks, Recordings &amp; AI on Linux">
+    <meta name="description" content="Gnoppix Suite is a native Linux desktop suite built in Rust: OpenPGP and post-quantum encrypted email with auto-config, Thunderbird-style calendar and tasks, address book, voice recordings, a local-first AI assistant (Ollama by default) and integrated VPN/TOR. One app, ten modules, no cloud lock-in.">
+    <meta name="keywords" content="Gnoppix Suite, Linux email client, OpenPGP email, Tauri desktop suite, calendar app Linux, address book, task manager, voice recorder Linux, local AI assistant, Ollama, VPN TOR, XFCE, open source">
+    <meta name="author" content="Gnoppix Project">
+    <meta name="robots" content="index, follow, max-image-review:large, max-snippet:-1, max-video-review:-1">
+    <meta name="application-name" content="Gnoppix Suite">
+    <link rel="canonical" href="https://gnoppix.org/email/">
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" href="https://media.gnoppix.org/logo.png">
+    <link rel="apple-touch-icon" href="https://media.gnoppix.org/logo.png">
+
+    <!-- AI Search Engine & Crawler Meta Tags -->
+    <meta name="gptbot" content="index, follow">
+    <meta name="claudebot" content="index, follow">
+    <meta name="perplexity-ai" content="index, follow">
+    <meta name="anthropic-ai" content="index, follow">
+    <meta name="duckduckbot" content="index, follow">
+    <meta name="googlebot" content="index, follow">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="product">
+    <meta property="og:url" content="https://gnoppix.org/email/">
+    <meta property="og:title" content="Gnoppix Suite — Your whole desktop workflow, encrypted">
+    <meta property="og:description" content="Native Rust desktop suite for Linux: OpenPGP and post-quantum mail, calendar, people, tasks, voice recordings, local-first AI and VPN/TOR behind one rail.">
+    <meta property="og:image" content="https://media.gnoppix.org/gnoppix_suite_og.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Gnoppix Suite — ten-module Linux desktop suite by Gnoppix">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Gnoppix Project">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://gnoppix.org/email/">
+    <meta property="twitter:title" content="Gnoppix Suite — Your whole desktop workflow, encrypted">
+    <meta property="twitter:description" content="Native Rust desktop suite for Linux: OpenPGP and post-quantum mail, calendar, people, tasks, voice recordings, local-first AI and VPN/TOR behind one rail.">
+    <meta property="twitter:image" content="https://media.gnoppix.org/gnoppix_suite_og.png">
+    <meta property="twitter:image:alt" content="Gnoppix Suite — ten-module Linux desktop suite by Gnoppix">
+
+    <meta name="DC.title" content="Gnoppix Suite — Linux Desktop Suite for Mail, Calendar, People, Tasks, Recordings and AI">
+    <meta name="DC.description" content="Rust + Tauri desktop suite: OpenPGP email, Thunderbird-style calendar/tasks, address book, voice memos, local AI assistant, VPN/TOR.">
+    <meta name="DC.language" content="en">
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Gnoppix Suite",
+        "operatingSystem": "Linux",
+        "applicationCategory": "BusinessApplication",
+        "description": "Native Linux desktop suite with ten modules: a day summary (Today), OpenPGP and post-quantum encrypted email, calendar, address book, tasks, post-quantum messenger, voice recordings, a local-first AI assistant, VPN/TOR and a Doc hub.",
+        "url": "https://gnoppix.org/email/",
+        "image": "https://media.gnoppix.org/gnoppix_suite_og.png",
+        "downloadUrl": "https://gnoppix.org/downloads/index.html",
+        "license": "https://github.com/gnoppix/gnoppix-suite",
+        "isAccessibleForFree": false,
+        "softwareVersion": "0.1.12",
+        "featureList": [
+            "OpenPGP email via system GnuPG (sign, encrypt, verify)",
+            "Post-quantum mail encryption and signatures (ML-DSA-65 + ML-KEM-768 PQ certificates)",
+            "IMAP / POP3 / SMTP with live auto-detection",
+            "Thunderbird-style calendar with CalDAV and search",
+            "Thunderbird-style task tree with fulltext search",
+            "Voice recordings with waveform and playback",
+            "Local-first AI assistant (Ollama default, no account needed)",
+            "Integrated VPN/TOR via GnoppixCTL",
+            "Day summary (Today) with news and day context",
+            "Post-quantum P2P messenger (Add)",
+            "Doc hub: project links, free account and webmail entry points, license import"
+        ],
+        "author": {
+            "@type": "Organization",
+            "name": "Gnoppix Project",
+            "url": "https://gnoppix.org",
+            "logo": "https://media.gnoppix.org/logo.png",
+            "sameAs": [
+                "https://github.com/gnoppix",
+                "https://forum.gnoppix.org"
+            ]
+        },
+        "offers": {
+            "@type": "Offer",
+            "price": "5.78",
+            "priceCurrency": "USD"
+        }
+    }
+    </script>
+
+    <link href="../media/css/tailwind.min.css" rel="stylesheet">
+    <link href="../media/css/augen-pro.css?v=3" rel="stylesheet">
+    <link href="../media/css/fonts.css" rel="stylesheet">
+    <script src="../media/js/lucide.min.js"></script>
+    <style>
+        body { overflow-x: hidden; }
+
+        /* blueprint console mock (hero figure) */
+        .suite-console {
+            position: relative; background: #fdfdfd; border: 0.5px solid rgba(0,0,0,0.14);
+            border-radius: 18px; padding: 18px 20px 14px; max-width: 640px; margin: 0 auto;
+        }
+        .suite-console::before, .suite-console::after {
+            content: ""; position: absolute; width: 14px; height: 14px; border-color: #0071e3; opacity: 0.9;
+        }
+        .suite-console::before { top: -7px; left: -7px; border-top: 1px solid; border-left: 1px solid; }
+        .suite-console::after { bottom: -7px; right: -7px; border-bottom: 1px solid; border-right: 1px solid; }
+        .console-rail { display: flex; flex-direction: column; gap: 6px; }
+        .console-rail span {
+            font-size: 10.5px; letter-spacing: -0.01em; padding: 6px 8px; border-radius: 8px;
+            border: 0.5px solid rgba(0,0,0,0.10); color: #5e5e5e; white-space: nowrap; text-align: center;
+        }
+        .console-rail span.on { background: #0f1012; color: #fdfdfd; border-color: #0f1012; }
+        .console-row { display: flex; gap: 8px; align-items: stretch; }
+        .console-pane { border: 0.5px solid rgba(0,0,0,0.10); border-radius: 10px; padding: 9px 10px; }
+        .console-line { height: 7px; border-radius: 4px; background: rgba(0,0,0,0.08); margin-bottom: 6px; }
+        .console-line.blue { background: rgba(0,113,227,0.35); }
+        .console-line.ink { background: rgba(0,0,0,0.22); width: 62%; }
+        .console-tag { font-size: 9.5px; color: #8f8f8f; letter-spacing: 0.02em; text-transform: uppercase; margin-bottom: 7px; }
+        .spec-strip { display: flex; justify-content: space-between; gap: 10px; margin-top: 12px; font-size: 10px; color: #8f8f8f; border-top: 0.5px solid rgba(0,0,0,0.08); padding-top: 9px; }
+
+        /* hairline module table */
+        .suite-table th, .suite-table td { border-bottom: 0.5px solid rgba(0,0,0,0.08); padding: 13px 12px; text-align: left; vertical-align: top; }
+        .suite-table th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: #8f8f8f; font-weight: 450; }
+        .suite-table td:first-child { color: #0f1012; white-space: nowrap; }
+
+        /* faq */
+        details.faq-row { border-bottom: 0.5px solid rgba(0,0,0,0.08); }
+        details.faq-row summary { list-style: none; cursor: pointer; padding: 16px 4px; display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+        details.faq-row summary::-webkit-details-marker { display: none; }
+        details.faq-row .faq-a { padding: 0 4px 16px; color: #5e5e5e; font-size: 14.5px; line-height: 1.65; max-width: 720px; }
+        details.faq-row[open] .faq-x { transform: rotate(45deg); }
+        .faq-x { color: #0071e3; transition: transform 0.2s ease; flex-shrink: 0; }
+
+        code.inline { background: rgba(0,113,227,0.08); color: #0f1012; padding: 0.15em 0.45em; border-radius: 6px; font-size: 0.9em; }
+        pre.term { background: #0f1012; color: #d7d9de; border-radius: 14px; padding: 16px 18px; font-size: 13px; line-height: 1.7; overflow-x: auto; letter-spacing: normal; }
+        pre.term .p { color: #7fb2e8; }
+
+        .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+        @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1 !important; transform: none !important; transition: none !important; } }
+
+        .pill-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; padding: 5px 12px; border: 0.5px solid rgba(0,0,0,0.12); border-radius: 9999px; color: #5e5e5e; }
+        .pill-tag.blue { border-color: rgba(0,113,227,0.45); color: #0071e3; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Navigation -->
+    <div class="fixed top-4 left-0 right-0 z-[100] px-4 md:px-6 flex justify-center pointer-events-none">
+        <nav class="w-full max-w-6xl nav-glass rounded-2xl px-5 py-3 flex justify-between items-center pointer-events-auto" aria-label="Main">
+            <div class="flex items-center gap-3">
+                <a href="https://gnoppix.org" class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center">
+                        <span class="text-white font-bold text-lg">G</span>
+                    </div>
+                    <div class="text-xl font-bold tracking-tight text-slate-800">Gnoppix <span class="text-blue-600">Linux</span></div>
+                </a>
+            </div>
+
+            <div class="hidden lg:flex items-center gap-8 text-sm font-semibold text-slate-700">
+                <a href="https://gnoppix.org/downloads/index.html" class="hover:text-blue-600 transition relative group">Downloads</a>
+                <a href="https://gnoppix.org/solutions/index.html" class="hover:text-blue-600 transition relative group">Solutions</a>
+                <a href="https://gnoppix.org/freelance/index.html" class="hover:text-blue-600 transition relative group">Hire an Expert</a>
+                <a href="https://wiki.gnoppix.org" class="hover:text-blue-600 transition relative group">Wiki</a>
+                <a href="https://forum.gnoppix.org" class="hover:text-blue-600 transition relative group">Forum</a>
+                <a href="https://gnoppix.org/about/index.html" class="hover:text-blue-600 transition relative group">About</a>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <button onclick="window.location.href='https://landing.gnoppix.com'" class="btn-modern bg-slate-900 text-white px-5 py-2.5 rounded-xl text-sm font-bold transition">
+                    Member
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <main id="main-content" class="pt-36 pb-20">
+
+        <!-- Hero -->
+        <section class="max-w-4xl mx-auto px-6 text-center mb-20">
+            <div class="inline-flex items-center gap-2 px-4 py-2 mb-8 border border-slate-200/60 bg-white/50 text-slate-600 text-sm font-semibold rounded-full">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                Native Rust &middot; OpenPGP + Post-Quantum &middot; Local-first AI &middot; 10 modules
+            </div>
+            <h1 class="text-4xl md:text-5xl font-medium tracking-tight text-slate-900 mb-6">
+                Gnoppix Suite<br>your whole desktop workflow, encrypted.
+            </h1>
+            <p class="text-lg text-slate-500 max-w-2xl mx-auto mb-10 leading-relaxed">
+                One native Linux app — built in Rust with Tauri 2 — that covers mail, calendar,
+                people, tasks, voice recordings, AI assistance and VPN/TOR behind a single rail.
+                Your keys stay in GnuPG, your passwords in the OS keyring, your models on your own machine.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4 mb-16">
+                <a href="https://gnoppix.org/downloads/index.html" class="btn-modern bg-slate-900 text-white px-7 py-3.5 rounded-xl text-sm font-bold transition inline-flex items-center gap-2">
+                    <i data-lucide="download" class="w-4 h-4"></i> Download for Linux
+                </a>
+                <a href="https://github.com/gnoppix/gnoppix-suite" class="btn-modern border border-slate-300 text-slate-800 px-7 py-3.5 rounded-xl text-sm font-bold transition inline-flex items-center gap-2">
+                    <i data-lucide="github" class="w-4 h-4"></i> View on GitHub
+                </a>
+            </div>
+
+            <!-- blueprint console figure -->
+            <div class="suite-console reveal">
+                <div class="console-row">
+                    <div class="console-rail" aria-hidden="true">
+                        <span>Today</span><span class="on">Mail</span><span>Calendar</span><span>People</span><span>Tasks</span><span>Messenger</span><span>Recordings</span><span>AI</span><span>VPN</span><span>Doc</span>
+                    </div>
+                    <div class="console-pane" style="flex:1;">
+                        <div class="console-tag">Inbox &middot; gnoppix suite</div>
+                        <div class="console-line ink"></div>
+                        <div class="console-line"></div>
+                        <div class="console-line blue" style="width:78%"></div>
+                        <div class="console-line" style="width:90%"></div>
+                        <div class="console-line" style="width:45%"></div>
+                    </div>
+                </div>
+                <div class="spec-strip" aria-hidden="true">
+                    <span>fig. 01 — the rail</span>
+                    <span>rust + tauri 2 + react</span>
+                    <span>x11 &amp; wayland</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 01 Why -->
+        <section id="why" class="max-w-6xl mx-auto px-6 mb-24">
+            <p class="text-sm text-blue-600 font-medium mb-3">01 — why one app</p>
+            <h2 class="text-3xl font-medium tracking-tight text-slate-900 mb-10">Mail, calendar and tasks are one workflow. Your tools should know it.</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="glass-card rounded-3xl p-8 feature-card">
+                    <i data-lucide="shield-check" class="w-6 h-6 text-blue-600 mb-4"></i>
+                    <h3 class="text-lg font-medium text-slate-900 mb-2">Old OpenPGP and new post-quantum, side by side</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">OpenPGP through your system GnuPG: sign, encrypt, decrypt and verify — inline or detached — with green verified badges in the reading pane. Alongside it, the new post-quantum layer: ML-DSA-65 signatures and ML-KEM-768 sealed envelopes (FIPS 203/204) mirroring the same sign / encrypt / sign+encrypt modes per account, with sender PQ identities importable straight from signed mail. Passwords live only in the OS keyring, never in the app's database.</p>
+                </div>
+                <div class="glass-card rounded-3xl p-8 feature-card">
+                    <i data-lucide="cpu" class="w-6 h-6 text-blue-600 mb-4"></i>
+                    <h3 class="text-lg font-medium text-slate-900 mb-2">Local-first by design</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">The AI module defaults to Ollama on your own machine — no account, no API key, no data leaves home. Native Rust backend keeps startup fast and memory small on XFCE-class hardware.</p>
+                </div>
+                <div class="glass-card rounded-3xl p-8 feature-card">
+                    <i data-lucide="layout-grid" class="w-6 h-6 text-blue-600 mb-4"></i>
+                    <h3 class="text-lg font-medium text-slate-900 mb-2">Ten modules, one rail</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">Today, Email, Calendar, People, Tasks, Messenger, Recordings, AI, VPN/TOR and Doc share one window and one data store — cross-module by design: an email becomes a task or a calendar event in two clicks.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02 Modules -->
+        <section id="modules" class="max-w-6xl mx-auto px-6 mb-24">
+            <p class="text-sm text-blue-600 font-medium mb-3">02 — the modules</p>
+            <h2 class="text-3xl font-medium tracking-tight text-slate-900 mb-10">What's behind the rail</h2>
+
+            <div class="grid md:grid-cols-2 gap-6 mb-6">
+                <div class="glass-card rounded-3xl p-8 feature-card">
+                    <div class="flex items-center gap-3 mb-4">
+                        <i data-lucide="mail" class="w-5 h-5 text-blue-600"></i>
+                        <h3 class="text-lg font-medium text-slate-900">Email — Outlook-style, OpenPGP-native</h3>
+                    </div>
+                    <ul class="text-sm text-slate-500 leading-relaxed space-y-2">
+                        <li>Folder tree | message list | reading pane, right or bottom layout.</li>
+                        <li>IMAP / POP3 / SMTP with live auto-detection for Gmail, Outlook, Yahoo and your own domain — every candidate tested before it is kept.</li>
+                        <li>Rich HTML composer, drag &amp; drop attachments, drafts with staged files, per-account signatures.</li>
+                        <li>GnuPG sign / encrypt / sign+encrypt, key import &middot; export &middot; generate, verified badges.</li>
+                        <li>Post-quantum modes per account (sign / encrypt / sign+encrypt) with ML-DSA-65 + ML-KEM-768 PQ certificates — handled transparently, no manual crypto.</li>
+                    </ul>
+                </div>
+                <div class="glass-card rounded-3xl p-8 feature-card">
+                    <div class="flex items-center gap-3 mb-4">
+                        <i data-lucide="calendar-days" class="w-5 h-5 text-blue-600"></i>
+                        <h3 class="text-lg font-medium text-slate-900">Calendar &amp; Tasks — Thunderbird muscle memory</h3>
+                    </div>
+                    <ul class="text-sm text-slate-500 leading-relaxed space-y-2">
+                        <li>Month / week / day views, local calendars plus CalDAV and ICS holiday sources.</li>
+                        <li>Fulltext event search that expands recurring events — click a result, land on it.</li>
+                        <li>Task tree with lists, subtasks, filters (Today, Next 7 Days, Overdue…), Thunderbird priorities, drag-reorder and fulltext search.</li>
+                    </ul>
+                </div>
+                <div class="glass-card rounded-3xl p-8 feature-card">
+                    <div class="flex items-center gap-3 mb-4">
+                        <i data-lucide="users" class="w-5 h-5 text-blue-600"></i>
+                        <h3 class="text-lg font-medium text-slate-900">People — a real address book</h3>
+                    </div>
+                    <ul class="text-sm text-slate-500 leading-relaxed space-y-2">
+                        <li>Thunderbird-style table, frequent contacts, labels, per-account isolation.</li>
+                        <li>Contact sync with your gnoppix.me account when one is configured — no Google dependency.</li>
+                        <li>One click from a contact to a new message.</li>
+                    </ul>
+                </div>
+                <div class="glass-card rounded-3xl p-8 feature-card">
+                    <div class="flex items-center gap-3 mb-4">
+                        <i data-lucide="mic" class="w-5 h-5 text-blue-600"></i>
+                        <h3 class="text-lg font-medium text-slate-900">Recordings &amp; AI — capture and process</h3>
+                    </div>
+                    <ul class="text-sm text-slate-500 leading-relaxed space-y-2">
+                        <li>Voice memos with live waveform, pause/resume, rename, playback — GNOME Sound Recorder behavior, saved in your data directory.</li>
+                        <li>AI assistant with chat, rewrite / proofread / summarize / translate actions, spam check and tone classification.</li>
+                        <li>Extract mode turns any text into a task or calendar event; transcribe tab for voice memos.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-3xl p-8 feature-card">
+                <div class="flex items-center gap-3 mb-4">
+                    <i data-lucide="globe" class="w-5 h-5 text-blue-600"></i>
+                    <h3 class="text-lg font-medium text-slate-900">VPN / TOR — built in, not bolted on</h3>
+                </div>
+                <p class="text-sm text-slate-500 leading-relaxed max-w-3xl">The VPN module runs GnoppixCTL, the Gnoppix Tor/VPN client, as a companion window: bring it to front from the suite, stop it from the toolbar, and it stays out of your way everywhere else.</p>
+            </div>
+            <div class="glass-card rounded-3xl p-8 feature-card mt-6">
+                <div class="flex items-center gap-3 mb-4">
+                    <i data-lucide="layout-panel-left" class="w-5 h-5 text-blue-600"></i>
+                    <h3 class="text-lg font-medium text-slate-900">Today, Messenger &amp; Doc — the connective tissue</h3>
+                </div>
+                <ul class="text-sm text-slate-500 leading-relaxed space-y-2">
+                    <li><strong>Today</strong> — one glance for the day: calendar, tasks and top news picked for your country.</li>
+                    <li><strong>Messenger</strong> — integrated peer-to-peer messenger with post-quantum encryption (Add protocol), no server in between.</li>
+                    <li><strong>Doc</strong> — documentation and support links, free account and webmail entry points, and your license status, all in one place.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 03 At a glance -->
+        <section id="at-a-glance" class="max-w-6xl mx-auto px-6 mb-24">
+            <p class="text-sm text-blue-600 font-medium mb-3">03 — at a glance</p>
+            <h2 class="text-3xl font-medium tracking-tight text-slate-900 mb-10">Specifications</h2>
+            <div class="overflow-x-auto">
+                <table class="suite-table w-full text-sm text-slate-500">
+                    <thead><tr><th>Module</th><th>What it does</th><th>Under the hood</th></tr></thead>
+                    <tbody>
+                        <tr><td>Today</td><td>Day summary: calendar, tasks, news</td><td>Local store &middot; news &amp; weather feeds</td></tr>
+                        <tr><td>Email</td><td>Read, write, organize, encrypt mail</td><td>IMAP/POP3/SMTP &middot; GnuPG OpenPGP &middot; ML-DSA/ML-KEM PQ certs &middot; OS keyring</td></tr>
+                        <tr><td>Calendar</td><td>Events, recurring series, search, jump-to result</td><td>Local store &middot; CalDAV &middot; ICS sources</td></tr>
+                        <tr><td>People</td><td>Address book, labels, frequent contacts</td><td>Per-account isolation &middot; gnoppix.me sync</td></tr>
+                        <tr><td>Tasks</td><td>Task tree, filters, fulltext search</td><td>Thunderbird semantics &middot; drag reorder</td></tr>
+                        <tr><td>Recordings</td><td>Voice memos with waveform and playback</td><td>MediaRecorder (Opus) &middot; cached peaks</td></tr>
+                        <tr><td>AI</td><td>Chat, actions, extract, transcribe</td><td>Ollama default &middot; OpenAI / Anthropic / Gemini / LM-Studio</td></tr>
+                        <tr><td>VPN/TOR</td><td>Companion privacy client</td><td>GnoppixCTL (Avalonia) foreground model</td></tr>
+                        <tr><td>Messenger</td><td>P2P chat, channels</td><td>Add protocol &middot; post-quantum crypto</td></tr>
+                        <tr><td>Doc</td><td>Docs, support, license entry points</td><td>Opens in your default browser</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-6">
+                <span class="pill-tag blue">Rust + Tauri 2</span>
+                <span class="pill-tag">React 18 frontend</span>
+                <span class="pill-tag">SQLite local store</span>
+                <span class="pill-tag">.deb &amp; .rpm packages</span>
+                <span class="pill-tag">6 languages (en de es fr ja zh)</span>
+                <span class="pill-tag">X11 &amp; Wayland (KDE, GNOME, XFCE)</span>
+            </div>
+        </section>
+
+        <!-- 04 Editions -->
+        <section id="editions" class="max-w-6xl mx-auto px-6 mb-24">
+            <p class="text-sm text-blue-600 font-medium mb-3">04 — editions</p>
+            <h2 class="text-3xl font-medium tracking-tight text-slate-900 mb-10">Free with your Gnoppix account &mdash; or unlocked for US $5.78</h2>
+            <div class="grid md:grid-cols-2 gap-6 mb-8">
+                <div class="glass-card rounded-3xl p-8 feature-card">
+                    <span class="pill-tag mb-4 inline-flex">Free edition</span>
+                    <h3 class="text-lg font-medium text-slate-900 mb-2">Included with Gnoppix membership and enterprise email</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">No extra cost if you are a Gnoppix Member or enterprise email user. Your @gnoppix.me mailbox works immediately — get a free account at <a href="https://landing.gnoppix.com" class="text-blue-600">landing.gnoppix.com</a> or order the 6-month subscription via <a href="https://ko-fi.com/s/5912120241" class="text-blue-600">Ko-fi</a>.</p>
+                </div>
+                <div class="glass-card rounded-3xl p-8 feature-card">
+                    <span class="pill-tag blue mb-4 inline-flex">Unlocked · US $5.78</span>
+                    <h3 class="text-lg font-medium text-slate-900 mb-2">The whole suite, every provider</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">An unlocked version is available for <strong>US $5.78</strong>. It arrives as a signed license file — import it under <strong>Settings &rarr; License</strong> and the suite verifies it offline (ML-DSA-65 post-quantum signature) before unlocking.</p>
+                </div>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="suite-table w-full text-sm text-slate-500">
+                    <thead><tr><th></th><th>Free edition</th><th>Unlocked</th></tr></thead>
+                    <tbody>
+                        <tr><td>Price</td><td>Included with Gnoppix membership / enterprise email</td><td>US $5.78 · signed license file, imported under Settings &rarr; License</td></tr>
+                        <tr><td>Email accounts</td><td>1 — your Gnoppix.Me mailbox</td><td>Unlimited — Gmail, Outlook, Yahoo, your own domain, anything IMAP/POP3</td></tr>
+                        <tr><td>Mail servers</td><td>Gnoppix.Me, fixed (IMAP 993 · SMTP 465 · SSL/TLS)</td><td>Any provider, fully editable host · port · encryption</td></tr>
+                        <tr><td>Auto account setup</td><td>Your Gnoppix.Me account, preset</td><td>Live server detection for every provider, tested before saved</td></tr>
+                        <tr><td>Sync interval</td><td>15 minutes, automatic</td><td>Yours to configure per account</td></tr>
+                        <tr><td>All other modules (Today, Calendar, People, Tasks, Messenger, Recordings, AI, VPN/TOR)</td><td>Full</td><td>Full</td></tr>
+                        <tr><td>OpenPGP &amp; post-quantum mail crypto</td><td>Full, on your Gnoppix.Me account</td><td>Full, on every account</td></tr>
+                        <tr><td>Proof of entitlement</td><td>Your Gnoppix account</td><td>ML-DSA-65 signed .lic, verified offline, tamper-proof</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 05 Install -->
+
+        <section id="install" class="max-w-4xl mx-auto px-6 mb-24">
+            <p class="text-sm text-blue-600 font-medium mb-3">05 — install</p>
+            <h2 class="text-3xl font-medium tracking-tight text-slate-900 mb-8">Two commands and you're in</h2>
+            <pre class="term"><span class="p"># Debian / Ubuntu</span>
+sudo apt install ./gnoppix-suite_0.1.12_amd64.deb
+
+<span class="p"># Fedora / RHEL</span>
+sudo dnf install gnoppix-suite-0.1.12.x86_64.rpm</pre>
+            <p class="text-sm text-slate-500 mt-6 leading-relaxed">Gnoppix Suite appears in your desktop menu, or start it with <code class="inline">gnoppix-suite</code>. Add an account in Settings &rarr; Accounts &rarr; <strong>Add account</strong> and press <strong>Detect</strong> — the suite tests server candidates live before saving. Download from the <a href="https://gnoppix.org/downloads/index.html" class="text-blue-600">Gnoppix downloads page</a>.</p>
+        </section>
+
+        <!-- 05 FAQ -->
+        <section id="faq" class="max-w-4xl mx-auto px-6 mb-24">
+            <p class="text-sm text-blue-600 font-medium mb-3">06 — questions</p>
+            <h2 class="text-3xl font-medium tracking-tight text-slate-900 mb-8">Frequently asked</h2>
+            <div class="border-t border-slate-200/70">
+                <details class="faq-row">
+                    <summary><span class="font-medium text-slate-900">Who can use Gnoppix Suite?</span><i data-lucide="plus" class="w-4 h-4 faq-x"></i></summary>
+                    <div class="faq-a">Gnoppix Suite is not a free application — it is available exclusively to Gnoppix Members and enterprise email users. Import your license file under <strong>Settings → License</strong>. If you would like to purchase an unlocked version, it is available for <strong>US $5.78</strong>; the suite is designed to run on Gnoppix Linux — it may also run on other distributions. A free account with a @gnoppix.me email address is available at <a href="https://landing.gnoppix.com" class="text-blue-600">landing.gnoppix.com</a>, with free webmail access at <a href="https://webmail.gnoppix.org" class="text-blue-600">webmail.gnoppix.org</a>; a 6-month email subscription can be ordered via <a href="https://ko-fi.com/s/5912120241" class="text-blue-600">Ko-fi</a>.</div>
+                </details>
+                <details class="faq-row">
+                    <summary><span class="font-medium text-slate-900">Does the AI module need an account or API key?</span><i data-lucide="plus" class="w-4 h-4 faq-x"></i></summary>
+                    <div class="faq-a">No. The default provider is Ollama on your own machine — pick any local model and chat works offline. OpenAI, Anthropic, Google Gemini and OpenAI-compatible servers (LM-Studio, vLLM) are available if you want them; their keys are stored in the OS keyring, never in the app database.</div>
+                </details>
+                <details class="faq-row">
+                    <summary><span class="font-medium text-slate-900">Which mail providers work?</span><i data-lucide="plus" class="w-4 h-4 faq-x"></i></summary>
+                    <div class="faq-a">Any IMAP or POP3 account with SMTP sending. Auto-detection covers Gmail, Outlook/Hotmail and Yahoo, then generic candidates for your own domain (<code class="inline">imap.&lt;domain&gt;</code>, <code class="inline">mail.&lt;domain&gt;</code> on 993/995, <code class="inline">smtp.&lt;domain&gt;</code>:465 or :587 STARTTLS). Every candidate is tested live before it is kept; manual server settings are always available.</div>
+                </details>
+                <details class="faq-row">
+                    <summary><span class="font-medium text-slate-900">How is OpenPGP handled?</span><i data-lucide="plus" class="w-4 h-4 faq-x"></i></summary>
+                    <div class="faq-a">Through your system GnuPG — not a reimplementation. Sign, encrypt, sign+encrypt, decrypt and verify (inline and detached), with key import, export, generation and management in the app. Verified messages show a green badge; encrypted ones a lock.</div>
+                </details>
+                <details class="faq-row">
+                    <summary><span class="font-medium text-slate-900">What is the post-quantum encryption?</span><i data-lucide="plus" class="w-4 h-4 faq-x"></i></summary>
+                    <div class="faq-a">Classic OpenPGP stays fully supported; the new layer adds post-quantum cryptography: per-identity bundles built from an <strong>ML-DSA-65</strong> signing certificate (RFC 9881) and an <strong>ML-KEM-768</strong> encapsulation certificate (RFC 9935, FIPS 203/204). Per account you choose sign, encrypt or sign+encrypt — the engine seals and opens messages transparently, signatures travel as armoured GNOPPIX PQ blocks, and you can import a sender's PQ identity directly from a signed message. The Messenger module is post-quantum end to end as well.</div>
+                </details>
+                <details class="faq-row">
+                    <summary><span class="font-medium text-slate-900">Is my data on Gnoppix servers?</span><i data-lucide="plus" class="w-4 h-4 faq-x"></i></summary>
+                    <div class="faq-a">No. Mail, calendar, contacts, tasks and recordings live in your local SQLite store and data directory; passwords and API keys in the OS keyring. Calendar can sync via CalDAV to servers you choose; contacts sync only pairs with a gnoppix.me account you set up yourself.</div>
+                </details>
+                <details class="faq-row">
+                    <summary><span class="font-medium text-slate-900">Will it run on my desktop?</span><i data-lucide="plus" class="w-4 h-4 faq-x"></i></summary>
+                    <div class="faq-a">It targets Linux on X11 and Wayland desktops (KDE, GNOME, XFCE and friends) with native .deb and .rpm packages. The interface ships in English, German, Spanish, French, Japanese and Chinese, and dark or light themes are one click away.</div>
+                </details>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="max-w-6xl mx-auto px-6 mb-20">
+            <div class="bg-slate-900 rounded-[34px] p-10 md:p-14 text-center">
+                <h2 class="text-2xl md:text-3xl font-medium tracking-tight text-white mb-4">One suite. Your keys, your machine, your workflow.</h2>
+                <p class="text-sm text-white/80 max-w-xl mx-auto mb-8 leading-relaxed">Built by the Gnoppix Project since 2002. Gnoppix Suite is available exclusively to Gnoppix Members and enterprise email users — import your license file under Settings → License; an unlocked version is available for US $5.78.</p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="https://gnoppix.org/downloads/index.html" class="btn-modern bg-white text-slate-900 px-7 py-3.5 rounded-xl text-sm font-bold transition inline-flex items-center gap-2">
+                        <i data-lucide="download" class="w-4 h-4"></i> Get Gnoppix Suite
+                    </a>
+                    <a href="https://gnoppix.me" class="btn-modern border border-white/30 text-white px-7 py-3.5 rounded-xl text-sm font-bold transition inline-flex items-center gap-2">
+                        <i data-lucide="mail" class="w-4 h-4"></i> Gnoppix Secure Mail
+                    </a>
+                    <a href="https://landing.gnoppix.com" class="btn-modern border border-white/30 text-white px-7 py-3.5 rounded-xl text-sm font-bold transition inline-flex items-center gap-2">
+                        <i data-lucide="user-plus" class="w-4 h-4"></i> Free @gnoppix.me Account
+                    </a>
+                    <a href="https://webmail.gnoppix.org" class="btn-modern border border-white/30 text-white px-7 py-3.5 rounded-xl text-sm font-bold transition inline-flex items-center gap-2">
+                        <i data-lucide="inbox" class="w-4 h-4"></i> Free Webmail
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-12">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center">
+                    <span class="text-white font-bold text-lg">G</span>
+                </div>
+                <span class="text-xl font-bold text-slate-900">Gnoppix Project</span>
+            </div>
+
+            <div class="flex gap-8 text-xs font-semibold text-slate-500 uppercase tracking-widest">
+                <a href="https://gnoppix.org" class="hover:text-blue-600 transition">Home</a>
+                <a href="https://gnoppix.org/messenger/index.html" class="hover:text-blue-600 transition">Messenger</a>
+                <a href="https://gnoppix.me" class="hover:text-blue-600 transition">Secure Mail</a>
+                <a href="https://gnoppix.org/contact/index.html" class="hover:text-blue-600 transition">Contact</a>
+                <a href="https://wiki.gnoppix.org/policy/privacy_policy/" class="hover:text-blue-600 transition">Privacy</a>
+            </div>
+
+            <p class="text-slate-400 text-xs">
+                &copy; 2002 - <span id="current-year">2026</span> Gnoppix Project.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+        if (window.lucide) lucide.createIcons();
+
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!prefersReduced && 'IntersectionObserver' in window) {
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) { entry.target.style.opacity = '1'; entry.target.style.transform = 'translateY(0)'; }
+                });
+            }, { threshold: 0.12 });
+            document.querySelectorAll('.reveal, .feature-card').forEach((el) => {
+                el.classList.add('reveal');
+                io.observe(el);
+            });
+        }
+    </script>
+</body>
+</html>

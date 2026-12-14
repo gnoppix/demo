@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="theme-color" content="#f2f2f4">
+
+    <!-- Primary SEO Meta Tags -->
+    <title>Add | Decentralized Post-Quantum Messenger — Gnoppix</title>
+    <meta name="title" content="Add | Decentralized Post-Quantum Messenger — Gnoppix">
+    <meta name="description" content="Add is a decentralized, post-quantum encrypted messenger. No phone, no email, no PII. Identity derived from GPG keys. ML-KEM (Kyber-768) encryption via GnuPG 2.5.20. BitTorrent-style P2P messaging with DHT.">
+    <meta name="keywords" content="Add, Post-Quantum Messenger, ML-KEM, Kyber-768, Decentralized Chat, P2P Messaging, GPG Encryption, Privacy Messenger, DHT, Gnoppix">
+    <meta name="author" content="Gnoppix Project">
+    <meta name="robots" content="index, follow, max-image-review:large, max-snippet:-1, max-video-review:-1">
+    <meta name="application-name" content="Add Messenger">
+    <link rel="canonical" href="https://messenger.gnoppix.org/">
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" href="https://media.gnoppix.org/logo.png">
+    <link rel="apple-touch-icon" href="https://media.gnoppix.org/logo.png">
+
+    <!-- AI Search Engine & Crawler Meta Tags -->
+    <meta name="gptbot" content="index, follow">
+    <meta name="claudebot" content="index, follow">
+    <meta name="perplexity-ai" content="index, follow">
+    <meta name="anthropic-ai" content="index, follow">
+    <meta name="duckduckbot" content="index, follow">
+    <meta name="googlebot" content="index, follow">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://messenger.gnoppix.org/">
+    <meta property="og:title" content="Add — Decentralized Post-Quantum Messenger">
+    <meta property="og:description" content="Decentralized, post-quantum encrypted messaging. No phone, no email, no PII. ML-KEM (Kyber-768) via GnuPG 2.5.20. BitTorrent-style P2P messaging.">
+    <meta property="og:image" content="https://media.gnoppix.org/gnoppix_messenger2.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Add — Decentralized Post-Quantum Encrypted Messenger by Gnoppix">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Gnoppix Project">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://messenger.gnoppix.org/">
+    <meta property="twitter:title" content="Add — Decentralized Post-Quantum Messenger">
+    <meta property="twitter:description" content="Decentralized, post-quantum encrypted messaging. No phone, no email, no PII. ML-KEM (Kyber-768) via GnuPG 2.5.20.">
+    <meta property="twitter:image" content="https://media.gnoppix.org/gnoppix_messenger2.png">
+    <meta property="twitter:image:alt" content="Add — Decentralized Post-Quantum Encrypted Messenger by Gnoppix">
+
+    <meta name="DC.title" content="Add — Decentralized Post-Quantum Encrypted Messenger">
+    <meta name="DC.description" content="Add privacy-first messenger: zero-knowledge identity, ML-KEM encryption, P2P + DHT architecture.">
+    <meta name="DC.language" content="en">
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Add",
+        "operatingSystem": "Linux",
+        "applicationCategory": "CommunicationApplication",
+        "description": "Decentralized, post-quantum encrypted messenger with zero-knowledge identity. No phone, no email, no PII.",
+        "url": "https://messenger.gnoppix.org/",
+        "image": "https://media.gnoppix.org/gnoppix_messenger2.png",
+        "screenshot": "https://media.gnoppix.org/gnoppix_messenger_4.png",
+        "downloadUrl": "https://github.com/gnoppix/Add",
+        "license": "https://github.com/gnoppix/Add",
+        "featureList": [
+            "Post-quantum encryption (ML-KEM-1024 / FIPS-203)",
+            "Post-quantum signatures (ML-DSA-87 / FIPS-204)",
+            "Zero-knowledge identity from local GPG key pair",
+            "Decentralized P2P messaging with DHT",
+            "No phone number, email, or PII required"
+        ],
+        "author": {
+            "@type": "Organization",
+            "name": "Gnoppix Project",
+            "url": "https://gnoppix.org",
+            "logo": "https://media.gnoppix.org/logo.png",
+            "sameAs": [
+                "https://github.com/gnoppix",
+                "https://forum.gnoppix.org"
+            ]
+        },
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        }
+    }
+    </script>
+
+    <link href="../media/css/tailwind.min.css" rel="stylesheet">
+    <link href="../media/css/augen-pro.css?v=3" rel="stylesheet">
+    <link href="../media/css/fonts.css" rel="stylesheet">
+    <script src="../media/js/lucide.min.js"></script>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #3b82f6, #6366f1, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% 200%;
+            animation: gradient 8s ease infinite;
+        }
+
+        @keyframes gradient {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .dark .glass-card {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        .os-wallpaper-blob-1 {
+            position: absolute; top: -5%; left: -5%; width: 50vw; height: 50vw;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.15) 0%, rgba(255,255,255,0) 70%);
+            filter: blur(80px); z-index: -1; pointer-events: none;
+        }
+
+        .dark .os-wallpaper-blob-1 { background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, rgba(15, 23, 42, 0) 70%); }
+
+        .nav-glass {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .dark .nav-glass {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-modern {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-modern::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-modern:hover::before { left: 100%; }
+        .btn-modern:hover { transform: translateY(-2px); }
+
+        .hero-glow {
+            background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+        }
+
+        .dark .hero-glow {
+            background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
+        }
+
+        #back-to-top.hidden-btn {
+            opacity: 0;
+            transform: translateY(40px) scale(0.5);
+            pointer-events: none;
+        }
+
+        /* Accessibility: Skip Link */
+        .skip-link {
+            position: absolute;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1e40af;
+            color: #ffffff;
+            padding: 12px 24px;
+            border-radius: 0 0 8px 8px;
+            font-weight: 600;
+            z-index: 9999;
+            text-decoration: none;
+            transition: top 0.3s;
+        }
+        .skip-link:focus,
+        .skip-link:focus-visible {
+            top: 0;
+            outline: 3px solid #fbbf24;
+            outline-offset: 2px;
+        }
+        a:focus-visible, button:focus-visible {
+            outline: 3px solid #3b82f6;
+            outline-offset: 2px;
+        }
+        .dark .text-slate-400 { color: #cbd5e1; }
+        .dark .text-slate-500 { color: #94a3b8; }
+
+        /* Code blocks */
+        pre {
+            background: #0B0E14;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            overflow-x: auto;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.875rem;
+            line-height: 1.7;
+            color: #cbd5e1;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        code {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        :not(pre) > code {
+            background: rgba(59, 130, 246, 0.1);
+            color: #60a5fa;
+            padding: 0.15em 0.4em;
+            border-radius: 0.375rem;
+            font-size: 0.875em;
+        }
+        .dark :not(pre) > code {
+            background: rgba(59, 130, 246, 0.15);
+            color: #93c5fd;
+        }
+
+        /* ASCII diagrams */
+        .ascii-diagram {
+            background: #0B0E14;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            overflow-x: auto;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            line-height: 1.5;
+            color: #94a3b8;
+            border: 1px solid rgba(255,255,255,0.05);
+            white-space: pre;
+        }
+
+        /* Feature icon boxes */
+        .feature-icon {
+            width: 3.5rem;
+            height: 3.5rem;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Section divider */
+        .section-divider {
+            border: none;
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(148, 163, 184, 0.3), transparent);
+            margin: 4rem 0;
+        }
+
+        /* Table styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.875rem;
+        }
+        th {
+            text-align: left;
+            padding: 0.75rem 1rem;
+            font-weight: 700;
+            color: #1e293b;
+            border-bottom: 2px solid rgba(148, 163, 184, 0.3);
+        }
+        .dark th { color: #e2e8f0; }
+        td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+            color: #475569;
+        }
+        .dark td { color: #94a3b8; }
+        tr:hover td { background: rgba(59, 130, 246, 0.03); }
+
+        /* TOC styling */
+        .toc-link {
+            display: block;
+            padding: 0.35rem 0;
+            color: #64748b;
+            text-decoration: none;
+            transition: all 0.2s;
+            font-size: 0.875rem;
+        }
+        .toc-link:hover { color: #2563eb; padding-left: 0.5rem; }
+        .dark .toc-link { color: #94a3b8; }
+        .dark .toc-link:hover { color: #60a5fa; }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200">
+
+    <div class="os-wallpaper-blob-1"></div>
+
+    <!-- Navigation -->
+    <div class="fixed top-4 left-0 right-0 z-[100] px-4 md:px-6 flex justify-center pointer-events-none">
+        <nav class="w-full max-w-6xl nav-glass shadow-lg rounded-2xl px-5 py-3 flex justify-between items-center pointer-events-auto">
+            <div class="flex items-center gap-3">
+                <a href="https://gnoppix.org" class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-600/20">
+                        <span class="text-white font-bold text-lg">G</span>
+                    </div>
+                    <div class="text-xl font-bold tracking-tight text-slate-800 dark:text-white">Gnoppix <span class="text-blue-600 dark:text-blue-400">Linux</span></div>
+                </a>
+            </div>
+
+            <div class="hidden lg:flex items-center gap-8 text-sm font-semibold text-slate-700 dark:text-slate-200">
+                <a href="https://gnoppix.org/downloads/index.html" class="hover:text-blue-600 dark:hover:text-blue-400 transition relative group">Downloads</a>
+                <a href="https://gnoppix.org/solutions/index.html" class="hover:text-blue-600 dark:hover:text-blue-400 transition relative group">Solutions</a>
+                <a href="https://gnoppix.org/freelance/index.html" class="hover:text-blue-600 dark:hover:text-blue-400 transition relative group">
+                    Hire an Expert
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 dark:bg-blue-400 transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <div class="relative group">
+                    <button class="hover:text-blue-600 dark:hover:text-blue-400 transition relative flex items-center gap-1">
+                        AI Agents
+                        <svg class="w-3 h-3 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 dark:bg-blue-400 transition-all duration-300 group-hover:w-full"></span>
+                    </button>
+                    <div class="absolute top-full left-0 mt-2 w-56 bg-white dark:bg-slate-800 rounded-xl shadow-xl border border-slate-200 dark:border-slate-700 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform origin-top-left z-50">
+                        <a href="https://wiki.gnoppix.org/development/framework/" class="block px-4 py-3 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-700 hover:text-blue-600 dark:hover:text-blue-400 transition rounded-t-xl">
+                            <span class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                                Agent Framework
+                            </span>
+                        </a>
+                        <a href="https://gnoppix.org/coding-agent/index.html" class="block px-4 py-3 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-700 hover:text-blue-600 dark:hover:text-blue-400 transition">
+                            <span class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                                Coding Agent
+                            </span>
+                        </a>
+                    </div>
+                </div>
+                <a href="https://wiki.gnoppix.org" class="hover:text-blue-600 dark:hover:text-blue-400 transition relative group">Wiki</a>
+                <a href="https://forum.gnoppix.org" class="hover:text-blue-600 dark:hover:text-blue-400 transition relative group">Forum</a>
+                <a href="https://gnoppix.org/about/index.html" class="hover:text-blue-600 dark:hover:text-blue-400 transition relative group">About</a>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <button id="theme-toggle" onclick="toggleTheme()" class="p-2.5 rounded-xl bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-yellow-400 hover:bg-slate-300 dark:hover:bg-slate-600 transition-colors hover:scale-110" aria-label="Toggle theme">
+                    <svg id="theme-icon-sun" class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 0116 0 4 4 0 01-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path></svg>
+                    <svg id="theme-icon-moon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                </button>
+                <button onclick="window.location.href='https://landing.gnoppix.com'" class="btn-modern bg-slate-900 dark:bg-blue-600 text-white px-5 py-2.5 rounded-xl text-sm font-bold transition">
+                    Member
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <main id="main-content" class="pt-36 pb-20">
+
+        <!-- Hero Section -->
+        <section class="max-w-4xl mx-auto px-6 text-center mb-16 hero-glow py-12">
+<div class="augen-hero-render"><img src="/media/img/hero-messenger.png" alt="Private post-quantum messenger — abstract connection render" onerror="this.parentElement.remove()"></div>
+            <div class="inline-flex items-center gap-2 px-4 py-2 mb-8 border border-slate-200/60 dark:border-slate-700/60 bg-white/50 dark:bg-slate-900/50 backdrop-blur-sm text-slate-600 dark:text-slate-400 text-sm font-semibold rounded-full shadow-sm">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                Post-Quantum Encrypted &middot; Decentralized &middot; Zero PII
+            </div>
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight text-slate-900 dark:text-white">
+                <span class="text-gradient">Gnoppix </span> Messenger
+            </h1>
+            <p class="text-lg md:text-xl text-slate-600 dark:text-slate-400 leading-relaxed font-medium max-w-3xl mx-auto mb-4">
+                NOW in Beta Test - Decentralized, post quantum encrypted P2P/Mesh Open Source Messenger - no phone, no email, no PII. Identity is derived entirely from a local GPG key pair; the server never sees a real-world identifier.
+            </p>
+            <p class="text-base text-slate-500 dark:text-slate-500 leading-relaxed max-w-2xl mx-auto mb-8">
+                Messages are encrypted with <strong class="text-slate-700 dark:text-slate-300">ML-KEM-1024</strong> (NIST FIPS-203) and signed with <strong class="text-slate-700 dark:text-slate-300">ML-DSA-87</strong> (FIPS-204) — implemented in-process in Rust, no external crypto dependency. Think of it as a BitTorrent for messaging.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+                <a href="https://github.com/gnoppix/add/" target="_blank" class="btn-modern px-8 py-3.5 bg-blue-600 text-white font-semibold rounded-xl hover:bg-blue-700 transition shadow-lg shadow-blue-600/20 text-center flex items-center justify-center gap-2">
+                    <i data-lucide="github" class="w-5 h-5"></i>
+                   Download Me 
+                </a>
+                <a href="https://wiki.gnoppix.org/development/chat/" class="btn-modern px-8 py-3.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white rounded-xl font-semibold hover:bg-slate-50 dark:hover:bg-slate-700 transition flex items-center gap-2 justify-center shadow-sm">
+                    <i data-lucide="terminal" class="w-5 h-5"></i>
+                    Quick Start
+                </a>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <img src="https://media.gnoppix.org/gnoppix_messenger2.png" alt="Gnoppix Messenger" class="w-full h-auto rounded-xl shadow-lg">
+            </div>
+        </section>
+
+        <!-- Threat Model / Why Add -->
+        <section class="max-w-4xl mx-auto px-6 mb-16">
+            <div class="glass-card rounded-[2.5rem] p-8 md:p-12 shadow-2xl">
+                <h2 class="text-2xl md:text-3xl font-bold mb-6 text-slate-900 dark:text-white">Why Post-Quantum Messaging?</h2>
+                <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                    Newer and faster computers will soon make it possible to decrypt today's messages on "normal" chat programs. Furthermore, with backdoors and decryption methods built into these platforms, mass worldwide surveillance becomes effortless.
+                </p>
+                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                    With <strong class="text-slate-800 dark:text-white">Add</strong>, that is impossible. There is no central server in between, and your messages aren't just strongly encrypted — they are <strong class="text-slate-800 dark:text-white">super strongly encrypted</strong>.
+                </p>
+            </div>
+        </section>
+
+        <hr class="section-divider max-w-4xl mx-auto">
+
+        <!-- Features Grid -->
+        <section class="max-w-6xl mx-auto px-6 mb-20">
+            <h2 class="text-3xl font-bold text-center mb-12 text-slate-900 dark:text-white">Core Features</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <div class="glass-card rounded-2xl p-8 flex flex-col gap-4">
+                    <div class="feature-icon bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400">
+                        <i data-lucide="fingerprint" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Zero-Knowledge Identity</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">8-character Null ID (<code>NN-XXXX-XXXX</code>) is a deterministic hash of your GPG fingerprint. No sign-up, no account.</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-8 flex flex-col gap-4">
+                    <div class="feature-icon bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400">
+                        <i data-lucide="lock" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Post-Quantum Encryption</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Every message encrypted with <strong class="text-slate-700 dark:text-white">ML-KEM-1024</strong> (FIPS-203) + AES-256, signed with <strong class="text-slate-700 dark:text-white">ML-DSA-87</strong> (FIPS-204) — all in-process, no external crypto binary.</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-8 flex flex-col gap-4">
+                    <div class="feature-icon bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400">
+                        <i data-lucide="key-round" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Forward Secrecy</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Double ratchet with per-message ephemeral keys. Past messages remain unreadable even if the long-term key is compromised.</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-8 flex flex-col gap-4">
+                    <div class="feature-icon bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400">
+                        <i data-lucide="network" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Peer-to-Peer Messaging</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Direct WebSocket connections when both peers are online. Handshake with proof-of-work + signature verification.</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-8 flex flex-col gap-4">
+                    <div class="feature-icon bg-cyan-100 dark:bg-cyan-900/30 text-cyan-600 dark:text-cyan-400">
+                        <i data-lucide="hard-drive" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">DHT Mailbox</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Encrypted messages stored in a Kademlia-style DHT when the recipient is offline. Retrieved on reconnect (polled every 30s).</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-8 flex flex-col gap-4">
+                    <div class="feature-icon bg-rose-100 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400">
+                        <i data-lucide="shield-check" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Anti-Spam PoW</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">DHT writes require difficulty 16 (~0.5s), P2P handshakes require difficulty 12 (~0.1s).</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-8 flex flex-col gap-4">
+                    <div class="feature-icon bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400">
+                        <i data-lucide="router" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">NAT Traversal</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">STUN + UDP hole punching for clients behind home routers. Listener binds a fixed port so the advertised address matches the real inbound socket.</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-8 flex flex-col gap-4">
+                    <div class="feature-icon bg-teal-100 dark:bg-teal-900/30 text-teal-600 dark:text-teal-400">
+                        <i data-lucide="git-merge" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Federated Relays</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Relays can peer with each other for cross-relay message delivery with HMAC-authenticated challenge-response.</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-8 flex flex-col gap-4">
+                    <div class="feature-icon bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                        <i data-lucide="monitor" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Desktop &amp; CLI</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Cross-platform desktop app (<code>add-desktop</code>) with local, privacy-preserving avatars — plus a full-featured terminal client for lean environments and automation.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feature Showcase Image -->
+        <section class="max-w-4xl mx-auto px-6 mb-20">
+            <img src="https://media.gnoppix.org/gnoppix_messenger_4.png" alt="Gnoppix Messenger" class="w-full h-auto rounded-xl shadow-lg">
+        </section>
+
+        <!-- Now Available -->
+        <section class="max-w-4xl mx-auto px-6 mb-20">
+            <div class="glass-card rounded-[2.5rem] p-8 md:p-12 border border-emerald-200/50 dark:border-emerald-800/30">
+                <h2 class="text-2xl font-bold mb-6 text-slate-900 dark:text-white flex items-center gap-3">
+                    <i data-lucide="check-circle-2" class="w-6 h-6 text-emerald-500"></i>
+                    Now Available
+                </h2>
+                <ul class="space-y-4">
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="monitor" class="w-5 h-5 text-emerald-500 mt-0.5 shrink-0"></i>
+                        <span class="text-slate-600 dark:text-slate-400"><strong class="text-slate-800 dark:text-white">Desktop UI</strong> — <code>add-desktop</code> (Electron + React). Local gradient Initials avatars, no third-party image requests. Install via the deb above.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="file-up" class="w-5 h-5 text-emerald-500 mt-0.5 shrink-0"></i>
+                        <span class="text-slate-600 dark:text-slate-400">File sharing — send files over the encrypted P2P channel.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="terminal-square" class="w-5 h-5 text-emerald-500 mt-0.5 shrink-0"></i>
+                        <span class="text-slate-600 dark:text-slate-400">CLI client — <code>add init</code>, <code>add send</code>, <code>add listen</code>, <code>add chat</code> and more.</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <hr class="section-divider max-w-4xl mx-auto">
+
+        <!-- Encrypted Communication Channel -->
+        <section id="encryption" class="max-w-4xl mx-auto px-6 mb-20">
+            <h2 class="text-3xl font-bold mb-6 text-slate-900 dark:text-white">How the Connection Is Encrypted</h2>
+            <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+                Encryption is not bolted on only at the message layer — the <strong class="text-slate-800 dark:text-white">entire communication channel</strong> is post-quantum from the first byte. Add uses a three-layer model so that both the transport session and every individual message are protected against a quantum adversary.
+            </p>
+
+            <div class="space-y-4 mb-8">
+                <div class="glass-card rounded-2xl p-6 flex flex-col gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="feature-icon bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 w-10 h-10">
+                            <i data-lucide="key-round" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">1 &middot; Post-Quantum Key Agreement (ML-KEM-1024)</h3>
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                        During the <code>p2p-hello</code> handshake each side runs an <strong class="text-slate-700 dark:text-white">ML-KEM-1024 encapsulation</strong>. The initiator encapsulates to the recipient's ML-KEM public key, establishing a shared secret that no quantum computer can recover (FIPS-203). This shared secret seeds the session.
+                    </p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 flex flex-col gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="feature-icon bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 w-10 h-10">
+                            <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">2 &middot; Forward-Secret Channel (Double Ratchet)</h3>
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                        The ML-KEM shared secret boots a <strong class="text-slate-700 dark:text-white">Double Ratchet</strong> session. Each frame derives a fresh AES-256-GCM key, so a compromised key exposes only a single message — past and future traffic stay sealed. The channel itself, not just the stored blob, is encrypted end-to-end.
+                    </p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 flex flex-col gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="feature-icon bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 w-10 h-10">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">3 &middot; Authenticated Frames (ML-DSA-87)</h3>
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                        Every handshake and message frame carries a detached <strong class="text-slate-700 dark:text-white">ML-DSA-87 signature</strong> (FIPS-204). The recipient verifies the signature against the peer's identity before any plaintext is processed — defeating MITM injection even before decryption.
+                    </p>
+                </div>
+            </div>
+
+            <h3 class="text-xl font-bold mb-4 text-slate-900 dark:text-white">Layered View</h3>
+            <div class="ascii-diagram">  APP MESSAGE
+      |
+      v
+  [ Double Ratchet ]  <- per-frame AES-256-GCM key (forward secrecy)
+      |                       seeded by ML-KEM-1024 shared secret
+      v
+  [ ML-DSA-87 signature ]  <- authenticates every frame (anti-MITM)
+      |
+      v
+  [ WebSocket transport ]  <- direct P2P (ws://) or relay (wss://)
+      |
+      v
+  wire
+
+  Post-quantum at TWO layers:
+    - key agreement:  ML-KEM-1024  (FIPS-203)
+    - authentication: ML-DSA-87    (FIPS-204)
+  Symmetric session crypto: AES-256-GCM (Double Ratchet)</div>
+            <p class="text-slate-500 dark:text-slate-500 text-sm mt-3">
+                In short: the connection is negotiated with post-quantum key exchange and kept confidential with a ratcheting symmetric cipher — message encryption is just the visible top of a fully post-quantum channel.
+            </p>
+        </section>
+
+        <hr class="section-divider max-w-4xl mx-auto">
+
+        <!-- Quick Start -->
+        <section id="quick-start" class="max-w-4xl mx-auto px-6 mb-20">
+            <h2 class="text-3xl font-bold mb-8 text-slate-900 dark:text-white">Quick Start</h2>
+            <h3 class="text-xl font-bold mb-4 text-slate-900 dark:text-white">Prerequisites</h3>
+            <ul class="space-y-3 mb-8 text-slate-600 dark:text-slate-400">
+                <li class="flex items-start gap-3">
+                    <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                    <span>Gnoppix Linux 26.7</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                    <span>Python 3.13+ (only for the legacy <code>set_key_trust</code> helper shown below)</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                    <span>All post-quantum crypto (ML-KEM-1024, ML-DSA-87) is built in — <strong class="text-slate-700 dark:text-white">no GnuPG install required</strong></span>
+                </li>
+            </ul>
+            <!-- Step 1 -->
+            <div class="glass-card rounded-2xl p-8 mb-6">
+                <h3 class="text-lg font-bold mb-4 text-slate-900 dark:text-white flex items-center gap-3">
+                    <span class="w-8 h-8 bg-blue-600 text-white rounded-lg flex items-center justify-center text-sm font-bold">1</span>
+                    Alice creates an identity
+                </h3>
+                <pre><code>add init
+# -> identity created: NN-P4DM-WZPF
+add id
+# -> Null ID:     NN-P4DM-WZPF
+# -> fingerprint: F5B0F201378A72EF973A88D170B7096AD5713AA7
+add export > alice_pub.asc</code></pre>
+            </div>
+            <!-- Step 2 -->
+            <div class="glass-card rounded-2xl p-8 mb-6">
+                <h3 class="text-lg font-bold mb-4 text-slate-900 dark:text-white flex items-center gap-3">
+                    <span class="w-8 h-8 bg-blue-600 text-white rounded-lg flex items-center justify-center text-sm font-bold">2</span>
+                    Bob creates an identity
+                </h3>
+                <pre><code>add init
+# -> identity created: NN-VJWY-YQMK
+add export > bob_pub.asc</code></pre>
+            </div>
+            <!-- Step 3 -->
+            <div class="glass-card rounded-2xl p-8 mb-6">
+                <h3 class="text-lg font-bold mb-4 text-slate-900 dark:text-white flex items-center gap-3">
+                    <span class="w-8 h-8 bg-blue-600 text-white rounded-lg flex items-center justify-center text-sm font-bold">3</span>
+                    Exchange public keys
+                </h3>
+                <pre><code># Alice imports Bob's key
+add import bob_pub.asc --alias NN-VJWY-YQMK
+
+# Bob imports Alice's key
+add import alice_pub.asc --alias NN-P4DM-WZPF</code></pre>
+                <div class="mt-4 p-4 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800/30 rounded-xl">
+                    <p class="text-amber-800 dark:text-amber-300 text-sm font-semibold flex items-start gap-2">
+                        <i data-lucide="alert-triangle" class="w-5 h-5 shrink-0 mt-0.5"></i>
+                        <span>Verify fingerprints out-of-band before trusting! Then set trust:</span>
+                    </p>
+                </div>
+                <pre class="mt-3"><code># Alice sets trust for Bob
+python3 -c "from crypto import set_key_trust; set_key_trust('BOB_FP', 'ultimate')"
+
+# Bob sets trust for Alice
+python3 -c "from crypto import set_key_trust; set_key_trust('ALICE_FP', 'ultimate')"</code></pre>
+            </div>
+            <!-- Step 4 -->
+            <div class="glass-card rounded-2xl p-8 mb-6">
+                <h3 class="text-lg font-bold mb-4 text-slate-900 dark:text-white flex items-center gap-3">
+                    <span class="w-8 h-8 bg-blue-600 text-white rounded-lg flex items-center justify-center text-sm font-bold">4</span>
+                    Start P2P listeners
+                </h3>
+                <pre><code># Alice
+add listen --port 9001
+
+# Bob (different terminal)
+add listen --port 9002</code></pre>
+            </div>
+            <!-- Step 5 -->
+            <div class="glass-card rounded-2xl p-8">
+                <h3 class="text-lg font-bold mb-4 text-slate-900 dark:text-white flex items-center gap-3">
+                    <span class="w-8 h-8 bg-blue-600 text-white rounded-lg flex items-center justify-center text-sm font-bold">5</span>
+                    Chat
+                </h3>
+                <pre><code># Alice sends to Bob
+add send NN-VJWY-YQMK "Hello post-quantum world!" --fingerprint BOB_FP
+
+# Or interactive chat
+add chat NN-VJWY-YQMK --fingerprint BOB_FP
+> Hello Bob!
+> /quit</code></pre>
+            </div>
+        </section>
+
+        <hr class="section-divider max-w-4xl mx-auto">
+
+        <!-- CLI Reference -->
+        <section id="cli-reference" class="max-w-4xl mx-auto px-6 mb-20">
+            <h2 class="text-3xl font-bold mb-8 text-slate-900 dark:text-white">CLI Reference</h2>
+            <div class="glass-card rounded-2xl p-2 overflow-x-auto mb-8">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Command</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><code>init</code></td><td>Generate a PQC identity (Kyber-768 + brainpoolP384r1)</td></tr>
+                        <tr><td><code>id</code></td><td>Show your Null ID and GPG fingerprint</td></tr>
+                        <tr><td><code>export</code></td><td>Print your armored PGP public key to stdout</td></tr>
+                        <tr><td><code>import &lt;file&gt;</code></td><td>Import a peer's public key from file (or stdin)</td></tr>
+                        <tr><td><code>import &lt;file&gt; --alias &lt;NID&gt;</code></td><td>Import and register as a contact</td></tr>
+                        <tr><td><code>contacts</code></td><td>List registered contacts (NID → fingerprint)</td></tr>
+                        <tr><td><code>listen --port N</code></td><td>Start P2P listener and advertise address in DHT</td></tr>
+                        <tr><td><code>send &lt;NID&gt; &lt;msg&gt;</code></td><td>Send a message to a peer (P2P or DHT mailbox)</td></tr>
+                        <tr><td><code>send &lt;NID&gt; &lt;msg&gt; --fingerprint &lt;FP&gt;</code></td><td>Send using explicit fingerprint</td></tr>
+                        <tr><td><code>chat &lt;NID&gt;</code></td><td>Interactive P2P chat session</td></tr>
+                        <tr><td><code>chat &lt;NID&gt; --fingerprint &lt;FP&gt;</code></td><td>Chat with explicit fingerprint</td></tr>
+                        <tr><td><code>register</code> / <code>register-all-bootstraps</code></td><td>Register identity with bootstrap DHT server(s)</td></tr>
+                        <tr><td><code>check-register</code></td><td>Check registration status across all bootstrap servers</td></tr>
+                        <tr><td><code>status</code></td><td>Show DHT status</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h3 class="text-xl font-bold mb-4 text-slate-900 dark:text-white">Environment Variables</h3>
+            <div class="glass-card rounded-2xl p-2 overflow-x-auto">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Variable</th>
+                            <th>Default</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><code>ADD_RELAY</code></td><td><code>wss://relay-us.gnoppix.org/ws</code></td><td>Relay URL (fallback only)</td></tr>
+                        <tr><td><code>GNUPGHOME</code></td><td><code>~/.gnupg</code></td><td>OpenPGP keyring directory (Sequoia, in-process)</td></tr>
+                        <tr><td><code>ADD_DHT_BOOTSTRAP</code></td><td>(DNS SRV auto-discovery)</td><td>Comma-separated bootstrap DHT seeds</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <hr class="section-divider max-w-4xl mx-auto">
+
+        <!-- P2P Node Section -->
+        <section id="p2p-node" class="max-w-4xl mx-auto px-6 mb-20">
+            <h2 class="text-3xl font-bold mb-6 text-slate-900 dark:text-white">P2P Node</h2>
+            <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+                When you run <code>listen</code>, the node starts a DHT node (joins the Kademlia network via bootstrap seeds), starts a P2P WebSocket listener on the specified port, advertises your address in the DHT, and polls your DHT mailbox every 30s for offline messages.
+            </p>
+            <pre><code>add listen --port 9001</code></pre>
+            <h3 class="text-xl font-bold mt-8 mb-4 text-slate-900 dark:text-white">Sending a Message</h3>
+            <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                The client tries direct P2P first. If the peer is unreachable, it falls back to storing an encrypted blob in the DHT mailbox:
+            </p>
+            <pre><code>add send NN-VJWY-YQMK "Hello!" --fingerprint BOB_FP</code></pre>
+            <h3 class="text-xl font-bold mt-8 mb-4 text-slate-900 dark:text-white">DHT Diagnostics</h3>
+            <pre><code># Look up a peer's address
+add status
+
+# Check your own registration
+add check-register</code></pre>
+        </section>
+
+        <hr class="section-divider max-w-4xl mx-auto">
+
+        <!-- Relay Deployment -->
+        <section id="relay" class="max-w-4xl mx-auto px-6 mb-20">
+            <h2 class="text-3xl font-bold mb-4 text-slate-900 dark:text-white">Legacy Relay Deployment</h2>
+            <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+                The relay is a <strong class="text-slate-800 dark:text-white">legacy fallback</strong> for environments where P2P is not possible. The primary architecture is P2P + DHT.
+            </p>
+            <h3 class="text-xl font-bold mb-4 text-slate-900 dark:text-white">Docker</h3>
+            <pre><code>docker build -t add-relay .
+docker run -d \
+  --name add-relay \
+  --restart unless-stopped \
+  -p 8765:8765 \
+  add-relay</code></pre>
+            <h3 class="text-xl font-bold mt-8 mb-4 text-slate-900 dark:text-white">Native</h3>
+            <pre><code>add relay --host 0.0.0.0 --port 8765 --verbose</code></pre>
+            <h3 class="text-xl font-bold mt-8 mb-4 text-slate-900 dark:text-white">Federation</h3>
+            <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                Relays can peer with each other for cross-relay message delivery:
+            </p>
+            <pre><code># On relay A: peer with relay B
+add relay --port 8765 --peer wss://relay-b.example.com:8765 --peer-secret SHARED_SECRET</code></pre>
+        </section>
+
+        <hr class="section-divider max-w-4xl mx-auto">
+
+        <!-- Architecture -->
+        <section id="architecture" class="max-w-4xl mx-auto px-6 mb-20">
+            <h2 class="text-3xl font-bold mb-8 text-slate-900 dark:text-white">Architecture</h2>
+            <h3 class="text-xl font-bold mb-4 text-slate-900 dark:text-white">End-to-End Message Flow</h3>
+            <div class="ascii-diagram">+--- ALICE'S MACHINE -----------------------------------------------------------+
+|                                                                              |
+|  +-------------+      1. generate_keypair()                                  |
+|  |  OpenPGP     |  -->  Sequoia: ML-DSA-87 signing key                     |
+|  |  keyring     |       +-- primary:   ML-DSA-87  [SC]                      |
+|  |  (secret)    |       +-- subkey:   ML-KEM-1024 [E]                      |
+|  +------+------+                                                           |
+|         | fingerprint: F5B0F201378A72EF...                                   |
+|         |                                                                     |
+|         v                                                                     |
+|  +--------------+      2. null_id(fingerprint)                               |
+|  |  Null ID      |  -->  blake2b(fingerprint, 8) -> base32[:8]               |
+|  |  NN-P4DM-WZPF |       +-- "NN-XXXX-XXXX" (8 chars, no PII)               |
+|  +--------------+                                                           |
+|                                                                              |
+|  +--------------+      3. export_pubkey()                                    |
+|  |  armored key  |  -->  Sequoia --armor --export                            |
+|  |  (PGP packet) |       +-- sent to peer out-of-band                        |
+|  +--------------+                                                           |
+|                                                                              |
+|  +--------------+      4. DHT lookup("NN-VJWY-YQMK")                       |
+|  |  DHT query    |  -->  Kademlia FIND_VALUE -> "wss://bob:9001"            |
+|  +--------------+                                                           |
+|                                                                              |
+|  +--------------+      5. P2P handshake (p2p-hello + PoW)                  |
+|  |  WebSocket    |  -->  direct connection to Bob                            |
+|  |  handshake    |       +-- both sides solve PoW puzzle                     |
+|  +------+-------+       +-- verify ML-DSA-87 signatures                      |
+|         |                                                                     |
+|         v                                                                     |
+|  +--------------+      6. Double ratchet encrypt                            |
+|  |  ciphertext   |  -->  fresh ML-KEM-1024 encapsulation per message         |
+|  |  (armored)    |       +-- AES-256 encrypts plaintext                      |
+|  +------+-------+       +-- sequence number + timestamp + hash               |
+|         |                                                                     |
+|         |  base64(ciphertext)                                                 |
+|         v                                                                     |
++---------+--------------------------------------------------------------------+
+          |
+          |  JSON envelope { type: "p2p-message", payload: { seq, ciphertext, msg_hash } }
+          |
+          v
++--- BOB'S MACHINE ----------------------------------------------------------+
+|                                                                            |
+|  +-------------+      7. verify hash, decrypt                              |
+|  |  OpenPGP     |  -->  ML-KEM-1024 decapsulation -> session key            |
+|  |  keyring     |       +-- AES-256 decrypt -> plaintext                     |
+|  +------+------+       +-- verify sequence number (anti-replay)             |
+|         |                                                                     |
+|         v                                                                     |
+|  +--------------+                                                            |
+|  |  plaintext    |                                                           |
+|  |  "Hello Bob!" |                                                           |
+|  +--------------+                                                            |
+|                                                                            |
++----------------------------------------------------------------------------+</div>
+
+            <h3 class="text-xl font-bold mt-10 mb-4 text-slate-900 dark:text-white">Identity and Key Exchange</h3>
+            <div class="ascii-diagram">ALICE                               BOB
+  |                                  |
+  |  add init                   |  add init
+  |  +-- Sequoia ML-DSA-87 signing key  |  +-- Sequoia ML-DSA-87 signing key
+  |     + ML-KEM-1024 subkey       |     + ML-KEM-1024 subkey
+  |                                  |
+  |  add export > key.asc          |
+  |  ------------------------------->|
+  |                                  |  add import key.asc
+  |                                  |  +-- Sequoia --import
+  |                                  |  +-- register_contact(NN-..., FP)
+  |                                  |
+  |  |                               |  add export > key.asc
+  |  <-------------------------------|  (verify fingerprint out-of-band!)
+  |  add import key.asc            |
+  |  +-- Sequoia --import            |
+  |  +-- register_contact(NN-..., FP)|
+  |  +-- set_key_trust(FP, ultimate) |
+  |                                  |
+  |  Now each side has the other's   |
+  |  public key, verified fingerprint|
+  |  and explicit trust.             |</div>
+            <h3 class="text-xl font-bold mt-10 mb-4 text-slate-900 dark:text-white">Wire Protocol (P2P)</h3>
+            <div class="ascii-diagram">ALICE (initiator)                    BOB (responder)
+  |                                        |
+  |  p2p-hello                             |
+  |  { public_key: base64(FP),             |
+  |    nonce: N, pow_bits: 12 }           |
+  |  sig: base64(gpg_sig)                  |
+  | ------------------------------------->|
+  |                                        |
+  |  p2p-hello-ack                         |
+  |  { public_key: base64(FP),             |
+  |    nonce: M, pow_bits: 12 }           |
+  |  sig: base64(gpg_sig)                  |
+  | <--------------------------------------|
+  |                                        |
+  |  p2p-message                           |
+  |  { seq: 0, ciphertext: base64(ct),     |
+  |    msg_hash: sha256_hex }              |
+  | ------------------------------------->|
+  |                                        |
+  |  p2p-ack                               |
+  |  { seq: 0, msg_hash: sha256_hex }     |
+  | <--------------------------------------|</div>
+            <h3 class="text-xl font-bold mt-10 mb-4 text-slate-900 dark:text-white">Wire Protocol (DHT Mailbox)</h3>
+            <div class="ascii-diagram">ALICE                                   DHT NETWORK
+  |                                        |
+  |  1. Encrypt message with Bob's key     |
+  |  2. Sign with Alice's key              |
+  |                                        |
+  |  dht-put                               |
+  |  { key: "NN-BOB-ID",                   |
+  |    value: base64(encrypted_blob),      |
+  |    salt: hex, seq: 1,                  |
+  |    ttl: 86400,                        |
+  |    nonce: pow_solution,                 |
+  |    publisher_fp: "ALICE_FP" }          |
+  | ------------------------------------->|
+  |                                        |
+  |  (DHT stores encrypted blob)           |
+  |                                        |
+  |                                        |
+BOB                                     DHT NETWORK
+  |                                        |
+  |  dht-get                               |
+  |  { key: "NN-BOB-ID" }                  |
+  | ------------------------------------->|
+  |                                        |
+  |  dht-found                             |
+  |  { key: "NN-BOB-ID",                   |
+  |    value: base64(encrypted_blob),      |
+  |    salt: hex, seq: 1 }                |
+  | <--------------------------------------|
+  |                                        |
+  |  3. Verify signature (Alice's FP)      |
+  |  4. Decrypt with Bob's secret key      |</div>
+            <h3 class="text-xl font-bold mt-10 mb-4 text-slate-900 dark:text-white">Key Material Flow</h3>
+            <div class="ascii-diagram">                      ALICE              P2P/RELAY           BOB
+                      -----              ---------           ---
+  Null ID             NN-ALICE           NN-ALICE            NN-ALICE
+  GPG fingerprint     F5B0F201...        -- (never sent)     F5B0F201...
+  Secret key          present            --                  -
+  Public key          present            --                  present
+  Plaintext           "Hello"            --                  "Hello"
+  Ciphertext (Kyber)  present            opaque blob        present
+  Session key (AES)   derived            --                  derived
+  IP address          present            present             present
+  Message timestamp   present            present             present</div>
+        </section>
+
+        <hr class="section-divider max-w-4xl mx-auto">
+
+        <!-- Network Topologies -->
+        <section id="topologies" class="max-w-4xl mx-auto px-6 mb-20">
+            <h2 class="text-3xl font-bold mb-8 text-slate-900 dark:text-white">Network Topologies</h2>
+            <h3 class="text-xl font-bold mb-4 text-slate-900 dark:text-white">1. P2P + DHT (Current Default)</h3>
+            <div class="ascii-diagram">  +----------+                        +----------+
+  |  Alice   |  WebSocket (direct)   |   Bob    |
+  |  :9001   |<--------------------->|  :9002   |
+  +----+-----+                        +----+-----+
+       |                                   |
+       |  DHT (store-and-forward)          |
+       |  +-----------+                    |
+       +->| DHT Node  |<------------------+
+          | :6881     |
+          +-----------+</div>
+            <p class="text-slate-600 dark:text-slate-400 text-sm mt-3 mb-8">
+                Each client runs a P2P node + DHT node. Messages flow directly when both peers are online. Offline messages are stored in the DHT. No relay needed. <span class="text-emerald-600 dark:text-emerald-400 font-semibold">Already implemented.</span>
+            </p>
+            <h3 class="text-xl font-bold mb-4 text-slate-900 dark:text-white">2. Legacy Relay (Fallback)</h3>
+            <div class="ascii-diagram">     +----------+
+     |  Relay   |
+     |  :8765   |
+     +----+-----+
+     +----+-----+
+     |    |     |
+  +--+-+ +-+-+ +-+-+
+  | A  | | B | | C |
+  +----+ +---+ +---+</div>
+            <p class="text-slate-600 dark:text-slate-400 text-sm mt-3 mb-8">
+                All clients register with one relay. The relay forwards messages to the right WebSocket. Offline messages are queued (max 100, TTL 300s). <span class="text-emerald-600 dark:text-emerald-400 font-semibold">Implemented in <code>add relay</code>.</span> Kept as fallback.
+            </p>
+            <h3 class="text-xl font-bold mb-4 text-slate-900 dark:text-white">3. Federated Relays</h3>
+            <div class="ascii-diagram">        +--------------+          inter-relay          +--------------+
+        |  Relay Alpha |  <------- WebSocket -------> |  Relay Beta  |
+        |  alice.net   |                                |  bob.io      |
+        +--+------+----+                                +--+------+----+
+      +----+      +----+                              +----+      +----+
+   +--+--+    +--+--+                              +--+--+    +--+--+
+   | A   |    | B   |                              | C   |    | D   |
+   +-----+    +-----+                              +-----+    +-----+</div>
+            <p class="text-slate-600 dark:text-slate-400 text-sm mt-3 mb-8">
+                Relays peer with each other over a separate inter-relay WebSocket. Routes gossiped every 60s. HMAC challenge-response authenticates peer connections. <span class="text-emerald-600 dark:text-emerald-400 font-semibold">Implemented in <code>add relay</code>.</span>
+            </p>
+            <h3 class="text-xl font-bold mb-4 text-slate-900 dark:text-white">4. Mesh (DHT Only, No Relays)</h3>
+            <div class="ascii-diagram">  +------+       +------+
+  |  A   |<----->|  B   |
+  +--+---+       +--+---+
+     |              |
+  +--+---+       +--+---+
+  |  C   |<----->|  D   |
+  +------+       +------+</div>
+            <p class="text-slate-600 dark:text-slate-400 text-sm mt-3 mb-8">
+                Every node runs a DHT client (Kademlia). To send a message: look up recipient in DHT, connect directly, handshake, exchange messages. <span class="text-emerald-600 dark:text-emerald-400 font-semibold">Implemented in <code>add</code> + DHT core.</span>
+            </p>
+            <h3 class="text-xl font-bold mt-8 mb-4 text-slate-900 dark:text-white">Topology Comparison</h3>
+            <div class="glass-card rounded-2xl p-2 overflow-x-auto">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Topology</th>
+                            <th>SPOF</th>
+                            <th>Offline Delivery</th>
+                            <th>Address Discovery</th>
+                            <th>Complexity</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>P2P + DHT</strong> (default)</td><td>No</td><td>Yes (DHT mailbox)</td><td>DHT</td><td>Medium</td></tr>
+                        <tr><td><strong>Legacy relay</strong></td><td>Yes</td><td>Yes (queue)</td><td>None (same URL)</td><td>Low</td></tr>
+                        <tr><td><strong>Federated relays</strong></td><td>No</td><td>Yes (per-relay queue)</td><td>Gossip or DHT</td><td>High</td></tr>
+                        <tr><td><strong>Mesh / DHT</strong></td><td>No</td><td>No</td><td>DHT</td><td>Medium</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Support CTA -->
+        <section class="max-w-4xl mx-auto px-6 mb-12">
+            <div class="glass-card rounded-[2.5rem] p-8 md:p-12 text-center border border-blue-200/50 dark:border-blue-800/30">
+                <h2 class="text-2xl font-bold mb-4 text-slate-900 dark:text-white">Support the Project</h2>
+                <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+                    Please consider supporting Add! The project cannot fund all of the required hosting servers on its own.
+                </p>
+                <a href="https://gnoppix.org/sponsor/index.html" class="btn-modern px-8 py-3.5 bg-blue-600 text-white font-semibold rounded-xl hover:bg-blue-700 transition shadow-lg shadow-blue-600/20 inline-flex items-center gap-2">
+                    <i data-lucide="heart" class="w-5 h-5"></i>
+                    Become a Sponsor
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 py-12">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg">
+                    <span class="text-white font-bold text-lg">G</span>
+                </div>
+                <span class="text-xl font-bold text-slate-900 dark:text-white">Gnoppix Project</span>
+            </div>
+
+            <div class="flex gap-8 text-xs font-semibold text-slate-500 uppercase tracking-widest">
+                <a href="https://gnoppix.org" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Home</a>
+                <a href="https://gnoppix.org/contact/index.html" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Contact</a>
+                <a href="https://wiki.gnoppix.org/policy/privacy_policy/" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Privacy</a>
+            </div>
+
+            <p class="text-slate-400 text-xs">
+                &copy; 2002 - <span id="current-year">2026</span> Gnoppix Project.
+            </p>
+        </div>
+    </footer>
+
+    <button id="back-to-top" class="hidden-btn fixed bottom-6 right-6 z-[150] w-12 h-12 flex items-center justify-center rounded-2xl bg-white/80 dark:bg-slate-800/80 backdrop-blur-xl border border-white/60 dark:border-slate-700/60 shadow-xl text-slate-800 dark:text-white hover:bg-blue-600 hover:text-white transition-all active:scale-95" aria-label="Scroll to top">
+        <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+
+    <script>
+        // Global toggle theme function
+        function toggleTheme() {
+            const html = document.documentElement;
+            const isDark = html.classList.contains('dark');
+            if (isDark) {
+                html.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.classList.remove('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+
+            const sun = document.getElementById('theme-icon-sun');
+            const moon = document.getElementById('theme-icon-moon');
+            const btn = document.getElementById('theme-toggle');
+            const nowDark = html.classList.contains('dark');
+
+            if (sun) sun.style.display = nowDark ? 'none' : 'block';
+            if (moon) moon.style.display = nowDark ? 'block' : 'none';
+            if (nowDark) {
+                btn.classList.remove('bg-slate-200', 'text-slate-700');
+                btn.classList.add('bg-slate-700', 'text-yellow-400');
+            } else {
+                btn.classList.remove('bg-slate-700', 'text-yellow-400');
+                btn.classList.add('bg-slate-200', 'text-slate-700');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+
+            const yearSpan = document.getElementById('current-year');
+            if (yearSpan) yearSpan.textContent = new Date().getFullYear();
+
+            const savedTheme = localStorage.getItem('theme');
+            const html = document.documentElement;
+            if (savedTheme === 'light') {
+                html.classList.remove('dark');
+            } else {
+                html.classList.remove('dark');
+            }
+
+            const isDark = html.classList.contains('dark');
+            const sun = document.getElementById('theme-icon-sun');
+            const moon = document.getElementById('theme-icon-moon');
+            const btn = document.getElementById('theme-toggle');
+
+            if (sun) sun.style.display = isDark ? 'none' : 'block';
+            if (moon) moon.style.display = isDark ? 'block' : 'none';
+            if (isDark) {
+                btn.classList.add('bg-slate-700', 'text-yellow-400');
+            } else {
+                btn.classList.add('bg-slate-200', 'text-slate-700');
+            }
+
+            // Back to top
+            const backToTopBtn = document.getElementById('back-to-top');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 400) {
+                    backToTopBtn.classList.remove('hidden-btn');
+                } else {
+                    backToTopBtn.classList.add('hidden-btn');
+                }
+            });
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>

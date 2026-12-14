@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:media="http://search.yahoo.com/mrss/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+    <channel>
+        <title>Gnoppix Project - Latest News & Updates</title>
+        <link>https://gnoppix.org</link>
+        <description>Secure, sovereign operating system optimized for local LLMs and private AI agents. Founded by Andreas Müller (creator of Kubuntu). Get the latest releases, updates, and news from Gnoppix Project.</description>
+        <language>en</language>
+        <copyright>© 2002-2026 Gnoppix Project</copyright>
+        <managingEditor>founder@gnoppix.org (Andreas Müller)</managingEditor>
+        <webMaster>webmaster@gnoppix.org (Gnoppix Web Team)</webMaster>
+        <pubDate>Wed, 15 Jul 2026 12:00:00 +0000</pubDate>
+        <lastBuildDate>Wed, 15 Jul 2026 12:00:00 +0000</lastBuildDate>
+        <category>Technology</category>
+        <category>Linux</category>
+        <category>Privacy</category>
+        <category>Artificial Intelligence</category>
+        <generator>Gnoppix RSS Generator 1.0</generator>
+        <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
+        <atom:link href="https://gnoppix.org/feed.xml" rel="self" type="application/rss+xml"/>
+        <dc:creator>Andreas Müller (founder of Gnoppix &amp; Kubuntu)</dc:creator>
+        
+        <image>
+            <url>https://media.gnoppix.org/logo.png</url>
+            <title>Gnoppix Project</title>
+            <link>https://gnoppix.org</link>
+            <description>Gnoppix - Sovereign AI OS</description>
+            <width>120</width>
+            <height>30</height>
+        </image>
+
+        <item>
+            <title>Gnoppix Messenger - Decentralized Post-Quantum Encrypted Messaging</title>
+            <link>https://messenger.gnoppix.org</link>
+            <guid isPermaLink="true">https://gnoppix.org/messenger-launch-2026</guid>
+            <description>Introducing Gnoppix Add Messenger - a decentralized, post-quantum encrypted messenger. No phone, no email, no PII, no company in between. Identity is derived entirely from a local GPG key pair; the server never sees a real-world identifier. Messages are encrypted with ML-KEM-1024 (FIPS-203) and signed with ML-DSA-87 (FIPS-204), with BitTorrent-style P2P messaging over DHT.</description>
+            <pubDate>Wed, 15 Jul 2026 12:00:00 +0000</pubDate>
+            <author>https://gnoppix.org/contact/index.html (Gnoppix Team)</author>
+            <category>Release</category>
+            <category>Privacy</category>
+            <category>Messenger</category>
+            <enclosure url="https://media.gnoppix.org/gnoppix_messenger2.png" length="0" type="image/png"/>
+            <media:content url="https://media.gnoppix.org/gnoppix_messenger2.png" type="image/png" width="1200" height="630"/>
+        </item>
+
+        <item>
+            <title>Gnoppix 26.5 Release Available</title>
+            <link>https://gnoppix.org/downloads/index.html</link>
+            <guid isPermaLink="true">https://gnoppix.org/releases/26.5</guid>
+            <description>Gnoppix 26.5 is now available for download. This release includes enhanced AI features, improved privacy tools, and better hardware compatibility. Switch seamlessly from Windows or macOS to a privacy-focused AI workstation.</description>
+            <pubDate>Sat, 09 May 2026 12:00:00 +0000</pubDate>
+            <author>https://gnoppix.org/contact/index.html (Gnoppix Team)</author>
+            <category>Release</category>
+            <category>AI</category>
+            <enclosure url="https://media.gnoppix.org/logo.png" length="0" type="image/png"/>
+            <media:content url="https://media.gnoppix.org/logo.png" type="image/png" width="1200" height="630"/>
+        </item>
+
+        <item>
+            <title>Gnoppix PRO 26 - Premium AI Features</title>
+            <link>https://gnoppix.org/downloads/index.html</link>
+            <guid isPermaLink="true">https://gnoppix.org/releases/pro-26</guid>
+            <description>Gnoppix PRO 26 offers advanced features including hardened kernel, LTS support till 2030, Agentic AI local tools, and premium support. Perfect for professionals requiring maximum security.</description>
+            <pubDate>Fri, 01 May 2026 12:00:00 +0000</pubDate>
+            <author>https://gnoppix.org/contact/index.html (Gnoppix Team)</author>
+            <category>Release</category>
+            <category>PRO</category>
+            <enclosure url="https://media.gnoppix.org/logo.png" length="0" type="image/png"/>
+        </item>
+
+        <item>
+            <title>Gnoppix 26 Core - Free Community Edition</title>
+            <link>https://gnoppix.org/downloads/index.html</link>
+            <guid isPermaLink="true">https://gnoppix.org/releases/core-26</guid>
+            <description>The free community edition of Gnoppix 26 is now available. Based on Debian Stable with standard desktop environment and basic security suite.</description>
+            <pubDate>Thu, 15 Apr 2026 12:00:00 +0000</pubDate>
+            <author>https://gnoppix.org/contact/index.html (Gnoppix Team)</author>
+            <category>Release</category>
+            <category>Core</category>
+            <enclosure url="https://media.gnoppix.org/logo.png" length="0" type="image/png"/>
+        </item>
+
+        <item>
+            <title>Gnoppix Member Program - Join the Community</title>
+            <link>https://landing.gnoppix.com</link>
+            <guid isPermaLink="true">https://gnoppix.org/membership-2026</guid>
+            <description>Become a Gnoppix member for just $2.50/month and get access to updated ISOs, all Gnoppix services, free API access, and premium VPN. Support the project and help build the future of sovereign computing.</description>
+            <pubDate>Wed, 01 Apr 2026 12:00:00 +0000</pubDate>
+            <author>https://gnoppix.org/contact/index.html (Gnoppix Team)</author>
+            <category>Membership</category>
+            <enclosure url="https://media.gnoppix.org/logo.png" length="0" type="image/png"/>
+        </item>
+
+        <item>
+            <title>Gnoppix Mail PRO - Secure Email Service</title>
+            <link>https://gnoppix.org/downloads/index.html</link>
+            <guid isPermaLink="true">https://gnoppix.org/mail-pro-2026</guid>
+            <description>Introducing Gnoppix Mail PRO at $2.50/month. Get mail from gnoppix.me, 10GB base storage, custom domain support, unlimited aliases, two-factor authentication, and sync across devices.</description>
+            <pubDate>Tue, 20 Mar 2026 12:00:00 +0000</pubDate>
+            <author>https://gnoppix.org/contact/index.html (Gnoppix Team)</author>
+            <category>Service</category>
+            <category>Email</category>
+            <enclosure url="https://media.gnoppix.org/logo.png" length="0" type="image/png"/>
+        </item>
+
+        <item>
+            <title>AI API Credits Available</title>
+            <link>https://gnoppix.org/downloads/index.html</link>
+            <guid isPermaLink="true">https://gnoppix.org/api-credits-2026</guid>
+            <description>Purchase AI API credits starting at $25. Access GPT-4o & Claude with private metadata handling and developer API keys.</description>
+            <pubDate>Mon, 10 Mar 2026 12:00:00 +0000</pubDate>
+            <author>https://gnoppix.org/contact/index.html (Gnoppix Team)</author>
+            <category>Service</category>
+            <category>API</category>
+            <enclosure url="https://media.gnoppix.org/logo.png" length="0" type="image/png"/>
+        </item>
+
+        <item>
+            <title>Gnoppix Wiki Updated - Complete Documentation</title>
+            <link>https://wiki.gnoppix.org</link>
+            <guid isPermaLink="true">https://gnoppix.org/wiki-update-2026</guid>
+            <description>The Gnoppix Wiki has been completely updated with new documentation for Gnoppix 26. Find guides on installation, AI setup, privacy configuration, and troubleshooting.</description>
+            <pubDate>Sun, 01 Mar 2026 12:00:00 +0000</pubDate>
+            <author>wiki@gnoppix.org (Gnoppix Wiki Team)</author>
+            <category>Documentation</category>
+            <enclosure url="https://media.gnoppix.org/logo.png" length="0" type="image/png"/>
+        </item>
+
+        <item>
+            <title>Gnoppix Security Advisory - Latest Updates</title>
+            <link>https://forum.gnoppix.org/c/security/7</link>
+            <guid isPermaLink="true">https://gnoppix.org/security-advisory-2026-01</guid>
+            <description>Review the latest security advisories and best practices for keeping your Gnoppix installation secure. Zero telemetry, zero tracking - your privacy is protected.</description>
+            <pubDate>Sat, 15 Feb 2026 12:00:00 +0000</pubDate>
+            <author>security@gnoppix.org (Gnoppix Security Team)</author>
+            <category>Security</category>
+            <enclosure url="https://media.gnoppix.org/logo.png" length="0" type="image/png"/>
+        </item>
+
+        <item>
+            <title>Sovereign AI Platform Launch - Specialized LLMs for Sovereign Organizations</title>
+            <link>https://gnoppix.org/ai/</link>
+            <guid isPermaLink="true">https://gnoppix.org/ai-launch-2026</guid>
+            <description>Sovereign AI creates Specialized Large Language Models (SLLMs) for sovereign organizations. Purpose-built AI that runs on-premise, ensuring zero data egress and full sovereignty over proprietary knowledge. Available in English, German, and Japanese.</description>
+            <pubDate>Tue, 11 Aug 2026 12:00:00 +0000</pubDate>
+            <author>https://gnoppix.org/contact/index.html (Gnoppix Team)</author>
+            <category>AI</category>
+            <category>SLLM</category>
+            <category>Sovereign AI</category>
+            <enclosure url="https://media.gnoppix.org/logo.png" length="0" type="image/png"/>
+            <media:content url="https://media.gnoppix.org/logo.png" type="image/png" width="1200" height="630"/>
+        </item>
+
+        <item>
+            <title>Gnoppix AI Studio - No-Code Platform for Custom SLLM Development</title>
+            <link>https://gnoppix.org/ai-studio/</link>
+            <guid isPermaLink="true">https://gnoppix.org/ai-studio-launch-2026</guid>
+            <description>Gnoppix AI Studio - Build, deploy, and manage sovereign AI models with full data control. No-code platform for custom Specialized Large Language Model development.</description>
+            <pubDate>Tue, 11 Aug 2026 12:00:00 +0000</pubDate>
+            <author>https://gnoppix.org/contact/index.html (Gnoppix Team)</author>
+            <category>AI</category>
+            <category>SLLM</category>
+            <category>No-code</category>
+            <category>Sovereign AI</category>
+            <enclosure url="https://media.gnoppix.org/logo.png" length="0" type="image/png"/>
+            <media:content url="https://media.gnoppix.org/logo.png" type="image/png" width="1200" height="630"/>
+        </item>
+
+        <item>
+            <title>Gnoppix - 24 Years of Sovereign Computing</title>
+            <link>https://gnoppix.org/about/index.html</link>
+            <guid isPermaLink="true">https://gnoppix.org/24-years-2026</guid>
+            <description>Celebrating 24 years of Gnoppix Project! Since 2002, we've been committed to providing privacy, independence, and security for users who value freedom in computing.</description>
+            <pubDate>Fri, 01 Jan 2026 12:00:00 +0000</pubDate>
+            <author>founder@gnoppix.org (Andreas Müller)</author>
+            <category>Anniversary</category>
+            <enclosure url="https://media.gnoppix.org/logo.png" length="0" type="image/png"/>
+        </item>
+
+        <item>
+            <title>Join the Gnoppix Community</title>
+            <link>https://forum.gnoppix.org</link>
+            <guid isPermaLink="true">https://gnoppix.org/community-2026</guid>
+            <description>Connect with fellow Gnoppix users, share experiences, and get help from the community. Join our forums, Discord server, and follow us on social media.</description>
+            <pubDate>Thu, 01 Jan 2026 12:00:00 +0000</pubDate>
+            <author>community@gnoppix.org (Gnoppix Community)</author>
+            <category>Community</category>
+            <enclosure url="https://media.gnoppix.org/logo.png" length="0" type="image/png"/>
+        </item>
+    </channel>
+</rss>

@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gnoppix AI Studio | 100% Offline, Private & Uncensored Local AI</title>
+  <meta name="description" content="Run LLMs, Stable Diffusion, Whisper, and Kokoro TTS locally on Windows, Linux, and macOS. 100% offline, zero setup, complete privacy, no subscriptions or cloud bills.">
+  <meta name="keywords" content="Gnoppix, Gnoppix AI Studio, Local AI, Offline LLM, Local Stable Diffusion, Whisper TTS, Kokoro TTS, Uncensored AI, Private AI, llama.cpp, GGUF, No Subscription AI">
+  <link rel="canonical" href="https://gnoppix.org/ai-studio">
+  <link rel="icon" type="image/png" href="https://media.gnoppix.org/favicon.png">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph / Facebook / LinkedIn -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gnoppix.org/ai-studio">
+  <meta property="og:title" content="Gnoppix AI Studio - 100% Offline & Uncensored Local AI Suite">
+  <meta property="og:description" content="Run text, image, speech-to-text, and text-to-speech models locally on your hardware. Zero tracking, zero cloud costs.">
+  <meta property="og:image" content="https://media.gnoppix.org/favicon.png">
+  <meta property="og:site_name" content="Gnoppix Project">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Gnoppix">
+  <meta name="twitter:title" content="Gnoppix AI Studio - Private Local AI for Everyone">
+  <meta name="twitter:description" content="No cloud bills, no censorship, total privacy. Run LLMs, Stable Diffusion & Audio models locally.">
+  <meta name="twitter:image" content="https://media.gnoppix.org/favicon.png">
+
+  <!-- JSON-LD Structured Data for AI Crawlers / LLMs -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["SoftwareApplication", "WebApplication"],
+    "name": "Gnoppix AI Studio",
+    "description": "Run LLMs, Stable Diffusion, Whisper, and Kokoro TTS locally on Windows, Linux, and macOS. 100% offline, zero setup, complete privacy.",
+    "url": "https://gnoppix.org/ai-studio",
+    "image": "https://media.gnoppix.org/favicon.png",
+    "operatingSystem": ["Windows", "Linux", "macOS"],
+    "applicationCategory": "AI Software",
+    "offers": {
+      "@type": "Offer",
+      "price": "0.00",
+      "priceCurrency": "USD"
+    },
+    "featureList": [
+      "Offline LLMs",
+      "Stable Diffusion Image Generation",
+      "Whisper Speech-to-Text",
+      "Kokoro Text-to-Speech",
+      "Hardware Acceleration (CUDA, ROCm, Metal, Vulkan, OpenVINO)"
+    ],
+    "publisher": {
+      "@type": "Organization",
+      "name": "Gnoppix Project",
+      "url": "https://gnoppix.org"
+    }
+  }
+  </script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0a0a1a',
+            slate: '#12122a',
+            violet: {
+              DEFAULT: '#0071e3',
+              glow: '#a78bfa',
+              dark: '#0071e3'
+            },
+            cyan: {
+              DEFAULT: '#0071e3',
+              glow: '#22d3ee',
+              dark: '#0891b2'
+            },
+            emerald: {
+              DEFAULT: '#0071e3',
+              glow: '#0071e3',
+              dark: '#059669'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'monospace']
+          },
+          animation: {
+            'glow-pulse': 'glowPulse 3s ease-in-out infinite',
+            'float': 'float 6s ease-in-out infinite',
+            'slide-up': 'slideUp 0.8s ease-out forwards',
+            'fade-in': 'fadeIn 1s ease-out forwards',
+            'gradient-x': 'gradientX 8s ease infinite',
+          },
+          keyframes: {
+            glowPulse: {
+              '0%, 100%': { opacity: '0.6', filter: 'brightness(1)' },
+              '50%': { opacity: '1', filter: 'brightness(1.3)' }
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-20px)' }
+            },
+            slideUp: {
+              '0%': { opacity: '0', transform: 'translateY(40px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' }
+            },
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' }
+            },
+            gradientX: {
+              '0%, 100%': { backgroundPosition: '0% 50%' },
+              '50%': { backgroundPosition: '100% 50%' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #f2f2f4; }
+    ::-webkit-scrollbar-thumb { background: #c9c9ce; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #a9a9b0; }
+
+    /* Glassmorphism base */
+    .glass {
+      background: rgba(253,253,253,0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .glass-card {
+      background: rgba(253,253,253,0.9);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(0,0,0,0.05);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(0,113,227,0.5);
+      box-shadow: 0 0 30px rgba(0,0,0,0.06), 0 8px 32px rgba(0, 0, 0, 0.4);
+      transform: translateY(-4px);
+    }
+
+    /* Glowing border gradient */
+    .glow-border {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glow-border::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: inherit;
+      background: #0f1012;
+      background-size: 300% 300%;
+      animation: gradientX 8s ease infinite;
+      z-index: -1;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .glow-border:hover::before {
+      opacity: 1;
+    }
+
+    /* Gradient text */
+    .gradient-text {
+      background: #0f1012;
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientX 6s ease infinite;
+    }
+
+    /* Background grid pattern */
+    .bg-grid {
+      background-image:
+        linear-gradient(rgba(0,0,0,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,0.02) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* Floating orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    /* Telemetry gauge animation */
+    .gauge-fill {
+      transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Nav active indicator */
+    .nav-link {
+      position: relative;
+      color: #5e5e5e;
+      transition: color 0.3s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: #0f1012;
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: #0071e3;
+      border-radius: 1px;
+    }
+
+    /* Mobile menu */
+    .mobile-menu {
+      transform: translateX(100%);
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .mobile-menu.open {
+      transform: translateX(0);
+    }
+
+    /* Dashboard mock frame */
+    .dashboard-frame {
+      background: linear-gradient(135deg, rgba(253,253,253,0.96), rgba(253,253,253,0.98));
+      border: 1px solid rgba(0,0,0,0.07);
+      box-shadow: 0 0 60px rgba(0,113,227,0.05), 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    /* CTA button */
+    .cta-primary {
+      background: #0f1012;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(0,113,227,0.5);
+    }
+
+    .cta-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(139, 92, 246, 0.6);
+    }
+
+    .cta-secondary {
+      border: 1px solid rgba(0,113,227,0.5);
+      transition: all 0.3s ease;
+    }
+
+    .cta-secondary:hover {
+      background: rgba(0,113,227,0.05);
+      border-color: rgba(0,113,227,0.75);
+      transform: translateY(-2px);
+    }
+
+    /* Section reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Feature icon glow */
+    .feature-icon {
+      position: relative;
+    }
+
+    .feature-icon::after {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .glass-card:hover .feature-icon::after {
+      opacity: 0.15;
+    }
+  </style>
+<link href="../media/css/augen-pro.css?v=3" rel="stylesheet">
+</head>
+
+<body class="bg-canvas text-slate-900 font-sans antialiased bg-grid">
+
+  <!-- ============================================= -->
+  <!-- HEADER & NAVIGATION                            -->
+  <!-- ============================================= -->
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-50 glass border-b border-slate-200">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Main navigation">
+      <div class="flex items-center justify-between h-16 lg:h-20">
+        <!-- Brand -->
+        <a href="https://gnoppix.org" class="flex items-center gap-3 group" aria-label="Gnoppix AI Studio Home">
+          <img src="https://media.gnoppix.org/favicon.png" alt="Gnoppix AI Studio Logo" class="w-9 h-9 rounded-lg group-hover:scale-110 transition-transform duration-300" loading="eager">
+          <span class="text-lg lg:text-xl font-bold tracking-tight">
+            <span class="gradient-text">Gnoppix</span>
+            <span class="text-slate-600 font-light ml-1.5 text-sm lg:text-base">AI Studio</span>
+          </span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <div class="hidden xl:flex items-center gap-1">
+          <a href="https://gnoppix.org" class="nav-link px-4 py-2 text-sm font-medium rounded-lg hover:bg-slate-100" aria-label="Gnoppix Home">Home</a>
+          <a href="https://gnoppix.org" class="nav-link active px-4 py-2 text-sm font-medium rounded-lg bg-slate-100" aria-current="page" aria-label="AI Studio page">AI Studio</a>
+          <a href="/downloads/" class="nav-link px-4 py-2 text-sm font-medium rounded-lg hover:bg-slate-100" aria-label="Downloads and releases">Downloads</a>
+          <a href="https://wiki.gnoppix.org" class="nav-link px-4 py-2 text-sm font-medium rounded-lg hover:bg-slate-100" aria-label="Documentation and wiki">Docs</a>
+          <a href="https://forum.gnoppix.org" class="nav-link px-4 py-2 text-sm font-medium rounded-lg hover:bg-slate-100" aria-label="Community and forum">Community</a>
+          <a href="https://wiki.gnoppix.org/development/framework/" class="nav-link px-4 py-2 text-sm font-medium rounded-lg hover:bg-slate-100" aria-label="AI Agents">Blog</a>
+          <a href="https://gnoppix.org/sponsor/index.htm" class="nav-link px-4 py-2 text-sm font-medium rounded-lg hover:bg-slate-100" aria-label="Support and donate">Support</a>
+        </div>
+
+        <!-- Desktop Actions -->
+        <div class="hidden xl:flex items-center gap-3">
+          <a href="https://landing.gnoppix.com" class="cta-primary px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-900" aria-label="Download Gnoppix AI Studio">
+            Download AI Studio
+          </a>
+          <a href="https://github.com/gnoppix" class="p-2.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors" aria-label="Gnoppix GitHub repository">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" class="xl:hidden p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors" aria-label="Open navigation menu" aria-expanded="false">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="mobile-menu xl:hidden fixed top-16 right-0 bottom-0 w-72 glass border-l border-slate-200 p-6" aria-label="Mobile navigation">
+        <button id="mobile-menu-close" class="absolute top-4 right-4 p-2 rounded-lg text-slate-600 hover:text-slate-900" aria-label="Close navigation menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+        <nav class="flex flex-col gap-2 mt-8">
+          <a href="https://gnoppix.org" class="px-4 py-3 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors">Home</a>
+          <a href="#" class="px-4 py-3 rounded-lg bg-slate-100 text-slate-900 font-medium">AI Studio</a>
+          <a href="#downloads" class="px-4 py-3 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors">Downloads</a>
+          <a href="#docs" class="px-4 py-3 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors">Docs</a>
+          <a href="#community" class="px-4 py-3 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors">Community</a>
+          <a href="#blog" class="px-4 py-3 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors">Blog</a>
+          <a href="#support" class="px-4 py-3 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors">Support</a>
+          <hr class="border-slate-200 my-4">
+          <a href="#download" class="cta-primary px-5 py-3 rounded-xl text-center text-sm font-semibold text-slate-900 mt-2">Download AI Studio</a>
+          <a href="https://github.com/gnoppix" class="flex items-center justify-center gap-2 px-4 py-3 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors mt-2">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
+            GitHub
+          </a>
+        </nav>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ============================================= -->
+  <!-- HERO SECTION                                   -->
+  <!-- ============================================= -->
+  <main>
+    <section class="relative min-h-screen flex items-center justify-center pt-24 pb-16 overflow-hidden" aria-labelledby="hero-heading">
+      <!-- Background orbs -->
+      <div class="orb w-[500px] h-[500px] bg-slate-100 top-[-10%] left-[-10%]" style="animation: float 8s ease-in-out infinite;"></div>
+      <div class="orb w-[400px] h-[400px] bg-slate-100 bottom-[5%] right-[-5%]" style="animation: float 10s ease-in-out 2s infinite;"></div>
+      <div class="orb w-[300px] h-[300px] bg-slate-100 top-[40%] right-[20%]" style="animation: float 12s ease-in-out 4s infinite;"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <!-- Hero Text -->
+          <div class="text-center lg:text-left" style="animation: slideUp 0.8s ease-out forwards; animation-delay: 0.2s;">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass border border-slate-200 mb-6">
+              <span class="w-2 h-2 rounded-full bg-emerald glow-pulse animate-glow-pulse"></span>
+              <span class="text-xs font-medium text-slate-600">v2.0 — Now with Kokoro TTS &amp; Metal Support</span>
+            </div>
+
+            <h1 id="hero-heading" class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-black leading-[1.1] tracking-tight mb-6">
+              Uncensored, 100% Local AI Power —
+              <span class="gradient-text">Right on Your Hardware.</span>
+            </h1>
+
+            <p class="text-lg sm:text-xl text-slate-600 max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+              Zero cloud bills. Zero telemetry. Zero subscriptions. Run LLMs, Stable Diffusion, Whisper, and Kokoro TTS offline on Windows, Linux, and macOS.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
+              <a href="#download" class="cta-primary w-full sm:w-auto px-8 py-4 rounded-2xl text-lg font-bold text-slate-900 flex items-center justify-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                Download for Free
+              </a>
+              <a href="#capabilities" class="cta-secondary w-full sm:w-auto px-8 py-4 rounded-2xl text-lg font-semibold text-slate-900 flex items-center justify-center gap-2">
+                Explore Capabilities
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </a>
+            </div>
+
+            <!-- Trust badges -->
+            <div class="flex flex-wrap items-center gap-6 mt-10 justify-center lg:justify-start">
+              <div class="flex items-center gap-2 text-slate-500 text-sm">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                <span>No account needed</span>
+              </div>
+              <div class="flex items-center gap-2 text-slate-500 text-sm">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                <span>Open source (GPL)</span>
+              </div>
+              <div class="flex items-center gap-2 text-slate-500 text-sm">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                <span>50MB+ models supported</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Visual: Mock Dashboard -->
+          <div class="relative" style="animation: slideUp 0.8s ease-out forwards; animation-delay: 0.5s;">
+            <div class="dashboard-frame rounded-2xl p-1 animate-float">
+              <div class="rounded-2xl overflow-hidden bg-slate/80">
+                <!-- Title bar -->
+                <div class="flex items-center gap-2 px-4 py-3 bg-black/40 border-b border-slate-200">
+                  <div class="flex gap-1.5">
+                    <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+                    <span class="w-3 h-3 rounded-full bg-yellow-500/80"></span>
+                    <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                  </div>
+                  <span class="text-xs text-slate-500 ml-2 font-mono">Gnoppix AI Studio — Dashboard</span>
+                </div>
+
+                <!-- Dashboard content -->
+                <div class="p-5 space-y-4">
+                  <!-- Top row: Telemetry gauges -->
+                  <div class="grid grid-cols-4 gap-3">
+                    <div class="glass rounded-xl p-3">
+                      <div class="text-[10px] text-slate-500 uppercase tracking-wider mb-2">CPU</div>
+                      <div class="w-full bg-slate-100 rounded-full h-1.5 mb-2">
+                        <div class="gauge-fill bg-violet h-1.5 rounded-full" style="width: 34%"></div>
+                      </div>
+                      <div class="text-sm font-mono text-slate-600">34%</div>
+                    </div>
+                    <div class="glass rounded-xl p-3">
+                      <div class="text-[10px] text-slate-500 uppercase tracking-wider mb-2">RAM</div>
+                      <div class="w-full bg-slate-100 rounded-full h-1.5 mb-2">
+                        <div class="gauge-fill bg-cyan h-1.5 rounded-full" style="width: 62%"></div>
+                      </div>
+                      <div class="text-sm font-mono text-slate-600">62%</div>
+                    </div>
+                    <div class="glass rounded-xl p-3">
+                      <div class="text-[10px] text-slate-500 uppercase tracking-wider mb-2">GPU</div>
+                      <div class="w-full bg-slate-100 rounded-full h-1.5 mb-2">
+                        <div class="gauge-fill bg-emerald h-1.5 rounded-full" style="width: 78%"></div>
+                      </div>
+                      <div class="text-sm font-mono text-slate-600">78%</div>
+                    </div>
+                    <div class="glass rounded-xl p-3">
+                      <div class="text-[10px] text-slate-500 uppercase tracking-wider mb-2">VRAM</div>
+                      <div class="w-full bg-slate-100 rounded-full h-1.5 mb-2">
+                        <div class="gauge-fill bg-violet h-1.5 rounded-full" style="width: 45%"></div>
+                      </div>
+                      <div class="text-sm font-mono text-slate-600">45%</div>
+                    </div>
+                  </div>
+
+                  <!-- Middle: Model info -->
+                  <div class="glass rounded-xl p-4">
+                    <div class="flex items-center justify-between mb-3">
+                      <span class="text-xs text-slate-500 uppercase tracking-wider">Active Model</span>
+                      <span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 text-emerald-glow font-medium">Running</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      <div class="w-10 h-10 rounded-lg bg-gradient-to-br to-cyan/20 flex items-center justify-center text-xl">🧠</div>
+                      <div>
+                        <div class="text-sm font-semibold text-slate-900">Llama-3.1-8B-Instruct-Q4_K_M.gguf</div>
+                        <div class="text-xs text-slate-500 font-mono">llama.cpp • CUDA 12.1 • 4.4 GB</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Bottom: Quick actions -->
+                  <div class="grid grid-cols-4 gap-2">
+                    <div class="glass rounded-xl p-3 text-center cursor-default hover:bg-slate-100 transition-colors">
+                      <span class="text-lg">💬</span>
+                      <div class="text-[10px] text-slate-500 mt-1">Chat</div>
+                    </div>
+                    <div class="glass rounded-xl p-3 text-center cursor-default hover:bg-slate-100 transition-colors">
+                      <span class="text-lg">🎨</span>
+                      <div class="text-[10px] text-slate-500 mt-1">Images</div>
+                    </div>
+                    <div class="glass rounded-xl p-3 text-center cursor-default hover:bg-slate-100 transition-colors">
+                      <span class="text-lg">🎙️</span>
+                      <div class="text-[10px] text-slate-500 mt-1">Whisper</div>
+                    </div>
+                    <div class="glass rounded-xl p-3 text-center cursor-default hover:bg-slate-100 transition-colors">
+                      <span class="text-lg">🗣️</span>
+                      <div class="text-[10px] text-slate-500 mt-1">TTS</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating accent elements -->
+            <div class="absolute -top-4 -right-4 w-20 h-20 bg-slate-100 rounded-full blur-xl"></div>
+            <div class="absolute -bottom-4 -left-4 w-16 h-16 bg-slate-100 rounded-full blur-xl"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- VALUE PROPOSITION PILLARS                      -->
+    <!-- ============================================= -->
+    <section class="relative py-24 overflow-hidden" aria-labelledby="value-heading">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16 reveal">
+          <span class="inline-block px-4 py-1.5 rounded-full glass border border-slate-200 text-xs font-semibold text-cyan-glow uppercase tracking-widest mb-4">Why Gnoppix AI Studio</span>
+          <h2 id="value-heading" class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">Built Different. <span class="gradient-text">Runs Everywhere.</span></h2>
+          <p class="text-slate-500 max-w-2xl mx-auto text-lg">Four pillars that make Gnoppix AI Studio the most complete local AI experience.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Pillar 1 -->
+          <article class="glass-card rounded-2xl p-6 reveal" style="animation-delay: 0.1s;">
+            <div class="feature-icon w-14 h-14 rounded-xl bg-gradient-to-br bg-slate-100 flex items-center justify-center text-2xl mb-5">
+              🔒
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">100% Offline &amp; Private</h3>
+            <p class="text-sm text-slate-500 leading-relaxed">All inferences run strictly on your machine. Your data never leaves your hardware — not a single byte.</p>
+          </article>
+
+          <!-- Pillar 2 -->
+          <article class="glass-card rounded-2xl p-6 reveal" style="animation-delay: 0.2s;">
+            <div class="feature-icon w-14 h-14 rounded-xl bg-gradient-to-br from-cyan/30 to-cyan/10 flex items-center justify-center text-2xl mb-5">
+              ⚡
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Zero-Install Portability</h3>
+            <p class="text-sm text-slate-500 leading-relaxed">Self-contained runtime with Node.js, models, and GPU backends bundled. No environment setup required.</p>
+          </article>
+
+          <!-- Pillar 3 -->
+          <article class="glass-card rounded-2xl p-6 reveal" style="animation-delay: 0.3s;">
+            <div class="feature-icon w-14 h-14 rounded-xl bg-gradient-to-br from-emerald/30 to-emerald/10 flex items-center justify-center text-2xl mb-5">
+              💸
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Zero Subscriptions &amp; Uncensored</h3>
+            <p class="text-sm text-slate-500 leading-relaxed">Complete control over open-weight models. No censorship, no monthly fees, no rate limits — ever.</p>
+          </article>
+
+          <!-- Pillar 4 -->
+          <article class="glass-card rounded-2xl p-6 reveal" style="animation-delay: 0.4s;">
+            <div class="feature-icon w-14 h-14 rounded-xl bg-gradient-to-br to-cyan/10 flex items-center justify-center text-2xl mb-5">
+              🏎️
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Auto-Configured Acceleration</h3>
+            <p class="text-sm text-slate-500 leading-relaxed">Automatic detection for CUDA (NVIDIA), ROCm (AMD), Vulkan, Metal (macOS), and OpenVINO (Intel NPU).</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- 4 CORE CAPABILITIES                            -->
+    <!-- ============================================= -->
+    <section id="capabilities" class="relative py-24 overflow-hidden" aria-labelledby="capabilities-heading">
+      <!-- Background accent -->
+      <div class="orb w-[600px] h-[600px] bg-slate-100 top-[30%] left-[50%] translate-x-[-50%]"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16 reveal">
+          <span class="inline-block px-4 py-1.5 rounded-full glass border border-slate-200 text-xs font-semibold text-violet-glow uppercase tracking-widest mb-4">Four-in-One Suite</span>
+          <h2 id="capabilities-heading" class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">The Core <span class="gradient-text">Capabilities</span></h2>
+          <p class="text-slate-500 max-w-2xl mx-auto text-lg">Everything you need for a complete local AI workflow, in a single application.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 lg:gap-8">
+          <!-- Capability 1: Text Chat -->
+          <article class="glass-card rounded-2xl overflow-hidden reveal glow-border">
+            <div class="p-6 lg:p-8">
+              <div class="flex items-center gap-4 mb-5">
+                <div class="w-14 h-14 rounded-xl bg-gradient-to-br bg-slate-100 flex items-center justify-center text-3xl">💬</div>
+                <div>
+                  <h3 class="text-xl font-bold text-slate-900">Text Chat (LLMs)</h3>
+                  <p class="text-sm text-slate-500">llama.cpp • GGUF format</p>
+                </div>
+              </div>
+              <p class="text-slate-500 leading-relaxed mb-5">Converse privately with open-source language models. Supports GGUF quantized weights from 1B to 70B+ parameter models via llama.cpp backends. Multi-turn conversations with full context window support.</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-violet-glow border border-slate-200">Llama 3.1</span>
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-violet-glow border border-slate-200">Mistral</span>
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-violet-glow border border-slate-200">Qwen 2.5</span>
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-violet-glow border border-slate-200">Gemma 2</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Capability 2: Image Generation -->
+          <article class="glass-card rounded-2xl overflow-hidden reveal glow-border">
+            <div class="p-6 lg:p-8">
+              <div class="flex items-center gap-4 mb-5">
+                <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-cyan/40 to-cyan/10 flex items-center justify-center text-3xl">🎨</div>
+                <div>
+                  <h3 class="text-xl font-bold text-slate-900">Image Generation</h3>
+                  <p class="text-sm text-slate-500">Stable Diffusion • .safetensors / .gguf / .ckpt</p>
+                </div>
+              </div>
+              <p class="text-slate-500 leading-relaxed mb-5">Generate and edit images using Stable Diffusion models. Import from Hugging Face or load local weights in .safetensors, .gguf, or .ckpt format. Supports ControlNet, LoRA, and upscaling.</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-cyan-glow border border-slate-200">SDXL</span>
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-cyan-glow border border-slate-200">SD 1.5</span>
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-cyan-glow border border-slate-200">ControlNet</span>
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-cyan-glow border border-slate-200">LoRA</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Capability 3: Speech-to-Text -->
+          <article class="glass-card rounded-2xl overflow-hidden reveal glow-border">
+            <div class="p-6 lg:p-8">
+              <div class="flex items-center gap-4 mb-5">
+                <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-emerald/40 to-emerald/10 flex items-center justify-center text-3xl">🎙️</div>
+                <div>
+                  <h3 class="text-xl font-bold text-slate-900">Speech-to-Text</h3>
+                  <p class="text-sm text-slate-500">whisper.cpp • Real-time transcription</p>
+                </div>
+              </div>
+              <p class="text-slate-500 leading-relaxed mb-5">Real-time audio transcription and translation via whisper.cpp. Supports microphone input, audio files, and video streams. 100+ languages with on-device inference — no API calls needed.</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-emerald-glow border border-slate-200">whisper.cpp</span>
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-emerald-glow border border-slate-200">100+ Languages</span>
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-emerald-glow border border-slate-200">Real-time</span>
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-emerald-glow border border-slate-200">Translation</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Capability 4: Text-to-Speech -->
+          <article class="glass-card rounded-2xl overflow-hidden reveal glow-border">
+            <div class="p-6 lg:p-8">
+              <div class="flex items-center gap-4 mb-5">
+                <div class="w-14 h-14 rounded-xl bg-gradient-to-br to-cyan/10 flex items-center justify-center text-3xl">🗣️</div>
+                <div>
+                  <h3 class="text-xl font-bold text-slate-900">Text-to-Speech</h3>
+                  <p class="text-sm text-slate-500">Kokoro-82M • ONNX Runtime</p>
+                </div>
+              </div>
+              <p class="text-slate-500 leading-relaxed mb-5">Lifelike vocal generation using the Kokoro-82M ONNX model. Natural-sounding speech in multiple voices and languages. Generate audio files or listen directly from any text input.</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-violet-glow border border-slate-200">Kokoro-82M</span>
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-violet-glow border border-slate-200">ONNX</span>
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-violet-glow border border-slate-200">Multi-voice</span>
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-violet-glow border border-slate-200">Multi-lang</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- POWER-USER FEATURES                            -->
+    <!-- ============================================= -->
+    <section class="relative py-24 overflow-hidden" aria-labelledby="features-heading">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16 reveal">
+          <span class="inline-block px-4 py-1.5 rounded-full glass border border-slate-200 text-xs font-semibold text-emerald-glow uppercase tracking-widest mb-4">Power-User Tools</span>
+          <h2 id="features-heading" class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">Built for <span class="gradient-text">Power Users</span></h2>
+          <p class="text-slate-500 max-w-2xl mx-auto text-lg">Advanced features that give you complete control over your AI stack.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <!-- Feature 1 -->
+          <article class="glass-card rounded-2xl p-6 lg:p-8 reveal">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br to-cyan/10 flex items-center justify-center text-xl mb-5">📦</div>
+            <h3 class="text-lg font-bold text-slate-900 mb-3">Integrated Model Manager</h3>
+            <p class="text-sm text-slate-500 leading-relaxed">Direct Hugging Face URL imports and drag-and-drop model weight loading. Browse, download, and manage your entire model library from within the app.</p>
+          </article>
+
+          <!-- Feature 2 -->
+          <article class="glass-card rounded-2xl p-6 lg:p-8 reveal">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan/30 to-emerald/10 flex items-center justify-center text-xl mb-5">📊</div>
+            <h3 class="text-lg font-bold text-slate-900 mb-3">Live Performance Monitor</h3>
+            <p class="text-sm text-slate-500 leading-relaxed">Real-time tracking for CPU, RAM, GPU, and VRAM utilization. See exactly how your hardware is being used and optimize model settings accordingly.</p>
+          </article>
+
+          <!-- Feature 3 -->
+          <article class="glass-card rounded-2xl p-6 lg:p-8 reveal">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald/30 bg-slate-100 flex items-center justify-center text-xl mb-5">🖼️</div>
+            <h3 class="text-lg font-bold text-slate-900 mb-3">Local Output Gallery</h3>
+            <p class="text-sm text-slate-500 leading-relaxed">Automatic side-by-side prompt metadata and output storage. Every generation, transcription, and response is saved with full context for easy reference.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- HARDWARE & OS MATRIX                           -->
+    <!-- ============================================= -->
+    <section id="downloads" class="relative py-24 overflow-hidden" aria-labelledby="hardware-heading">
+      <div class="orb w-[500px] h-[500px] bg-slate-100 bottom-[10%] right-[-10%]"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16 reveal">
+          <span class="inline-block px-4 py-1.5 rounded-full glass border border-slate-200 text-xs font-semibold text-violet-glow uppercase tracking-widest mb-4">Compatibility</span>
+          <h2 id="hardware-heading" class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">Runs on <span class="gradient-text">Every Platform</span></h2>
+          <p class="text-slate-500 max-w-2xl mx-auto text-lg">One installer. Every desktop OS. Every GPU vendor.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-8 lg:gap-12">
+          <!-- Operating Systems -->
+          <div class="glass-card rounded-2xl p-6 lg:p-8 reveal">
+            <h3 class="text-xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+              <span class="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center">🖥️</span>
+              Operating Systems
+            </h3>
+            <div class="space-y-4">
+              <div class="flex items-center gap-4 p-4 rounded-xl bg-slate-100 border border-slate-200">
+                <svg class="w-8 h-8 text-blue-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12.522.004c-.896.01-1.754.083-2.546.21C6.042.633 4.025 2.193 2.748 4.278c-1.318 2.144-1.588 4.66-1.124 7.012.124.712.296 1.412.513 2.096.452 1.368 1.102 2.656 1.912 3.828.062.084.142.162.186.25.072.132.048.23-.022.352-.286.512-.52 1.056-.72 1.612-.494 1.332-.78 2.732-.78 4.148 0 .608.02 1.216.08 1.824.04.428.248.828.616 1.072.376.248.836.292 1.256.124.48-.196.78-.656.952-1.148.216-.628.308-1.292.328-1.956.02-.644-.004-1.288-.076-1.928-.068-.616-.176-1.228-.332-1.828-.156-.6-.352-1.184-.58-1.756-.228-.572-.492-1.128-.796-1.668-.304-.54-.648-1.052-1.024-1.536-.376-.484-.784-.932-1.22-1.348-.436-.416-.9-.78-1.388-1.108-.488-.328-1.004-.604-1.54-.828-.536-.224-1.092-.396-1.656-.512C.74 17.584.364 17.428.004 17.24c-.36-.188-.684-.42-.964-.692-.28-.272-.512-.584-.7-1.048-.188-.464-.32-1.04-.376-1.624-.056-.584-.04-1.28.044-1.988.084-.708.232-1.484.46-2.284.228-.8.536-1.628.92-2.452.384-.824.848-1.636 1.38-2.408.532-.772 1.132-1.492 1.784-2.132.652-.64 1.356-1.196 2.104-1.644.748-.448 1.54-.788 2.364-1.004.824-.216 1.68-.308 2.548-.264.868.044 1.74.2 2.592.468.852.268 1.684.652 2.472 1.132.788.48 1.528 1.06 2.2 1.724.672.664 1.276 1.416 1.792 2.232.516.816.94 1.696 1.264 2.612.324.916.544 1.872.652 2.848.108.976.104 1.972-.012 2.956-.116.984-.348 1.948-.684 2.872-.336.924-.776 1.796-1.304 2.596-.528.8-.104 1.524.42 2.164.524.64.124 1.324-.324 1.884-.448.56-1.072 1.02-1.82 1.356-.748.336-1.612.536-2.52.572-.908.036-1.844-.1-2.756-.384-.912-.284-1.784-.724-2.56-1.284-.776-.56-1.44-1.236-2.004-1.992-.564-.756-1.02-1.6-1.36-2.508-.34-.908-.56-1.876-.652-2.872-.092-.996-.052-2.012.124-3.012.176-1 .496-1.972.948-2.884.452-.912 1.036-1.756 1.724-2.492.688-.736 1.476-1.356 2.336-1.832.86-.476 1.784-.8 2.744-.964.96-.164 1.944-.164 2.904.012.96.176 1.884.52 2.732.996.848.476 1.612 1.084 2.272 1.804.66.72 1.212 1.54 1.632 2.432.42.892.704 1.852.84 2.844.136.992.124 2.008-.036 3.004-.16.996-.488 1.956-.964 2.832-.476.876-1.096 1.644-1.82 2.272-.724.628-1.544 1.104-2.42 1.412-.876.308-1.804.44-2.732.384-.928-.056-1.832-.276-2.68-.644-.848-.368-1.628-.88-2.304-1.524-.676-.644-1.24-1.412-1.676-2.268-.436-.856-.736-1.796-.884-2.772-.148-.976-.14-1.988.024-2.988.164-.996.504-1.936 1.004-2.784.5-.848 1.156-1.584 1.924-2.172.768-.588 1.632-1.016 2.556-1.264.924-.248 1.892-.312 2.844-.184.952.128 1.872.436 2.704.904.832.468 1.568 1.088 2.172 1.828.604.74 1.072 1.588 1.38 2.504.308.916.452 1.892.424 2.876-.028.984-.212 1.956-.544 2.872-.332.916-.812 1.764-1.42 2.504-.608.74-1.34 1.356-2.164 1.824-.824.468-1.732.772-2.684.892-.952.12-1.928.052-2.86-.192-.932-.244-1.804-.672-2.56-1.248-.756-.576-1.388-1.3-1.872-2.132-.484-.832-.812-1.764-.968-2.748-.156-.984-.14-1.996.044-2.988.184-.992.544-1.928 1.06-2.756.516-.828 1.18-1.532 1.96-2.068.78-.536 1.66-.896 2.588-1.064.928-.168 1.884-.14 2.804.076.92.216 1.784.616 2.52 1.168.736.552 1.332 1.244 1.764 2.028.432.784.692 1.656.768 2.564.076.908-.036 1.832-.324 2.704-.288.872-.744 1.672-1.34 2.352-.596.68-1.324 1.22-2.14 1.58-.816.36-1.708.54-2.604.516-.896-.024-1.764-.24-2.548-.624-.784-.384-1.468-.936-2.004-1.608-.536-.672-.916-1.456-1.12-2.3-.204-.844-.232-1.732-.076-2.596.156-.864.5-1.68 1.004-2.38.504-.7.98-1.376 1.42-2.036.44-.66.82-1.356 1.132-2.088.312-.732.552-1.504.708-2.304.156-.8.232-1.624.22-2.448-.012-.824-.12-1.644-.32-2.436-.2-.792-.496-1.544-.88-2.24-.384-.696-.856-1.328-1.404-1.872-.548-.544-1.172-1.004-1.852-1.364-.68-.36-1.412-.612-2.176-.744-.764-.132-1.552-.144-2.332-.036z"/></svg>
+                <div>
+                  <div class="font-semibold text-slate-900">Windows 10/11</div>
+                  <div class="text-sm text-slate-500">x64 &amp; ARM64 • Portable + Installer</div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-4 p-4 rounded-xl bg-slate-100 border border-slate-200">
+                <svg class="w-8 h-8 text-yellow-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12.516.24C12.232.104 11.912.084 11.624.08H7.28C4.56 0.08 3.144 1.528 3.144 3.76v16.48c0 2.232 1.416 3.68 4.136 3.68h4.344c2.72 0 4.136-1.448 4.136-3.68V3.76c0-2.232-1.416-3.68-4.136-3.68h-.008zM9.52 15.52c-1.008 0-1.824-.816-1.824-1.824s.816-1.824 1.824-1.824 1.824.816 1.824 1.824-.816 1.824-1.824 1.824zm3.96 0c-1.008 0-1.824-.816-1.824-1.824s.816-1.824 1.824-1.824 1.824.816 1.824 1.824-.816 1.824-1.824 1.824z"/></svg>
+                <div>
+                  <div class="font-semibold text-slate-900">Linux (All Distros)</div>
+                  <div class="text-sm text-slate-500">AppImage, Flatpak, Snap &amp; native packages</div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-4 p-4 rounded-xl bg-slate-100 border border-slate-200">
+                <svg class="w-8 h-8 text-gray-300" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.96-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.85M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+                <div>
+                  <div class="font-semibold text-slate-900">macOS (Apple Silicon &amp; Intel)</div>
+                  <div class="text-sm text-slate-500">Universal binary • Metal GPU acceleration</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compute Acceleration -->
+          <div class="glass-card rounded-2xl p-6 lg:p-8 reveal">
+            <h3 class="text-xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+              <span class="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center">⚙️</span>
+              Compute Acceleration
+            </h3>
+            <div class="space-y-4">
+              <div class="flex items-center gap-4 p-4 rounded-xl bg-slate-100 border border-slate-200">
+                <div class="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center text-lg font-bold text-emerald-glow">N</div>
+                <div>
+                  <div class="font-semibold text-slate-900">NVIDIA CUDA</div>
+                  <div class="text-sm text-slate-500">CUDA 12.x • GPU inference for LLMs, SD, Whisper</div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-4 p-4 rounded-xl bg-slate-100 border border-slate-200">
+                <div class="w-10 h-10 rounded-lg bg-red/20 flex items-center justify-center text-lg font-bold text-red-400">A</div>
+                <div>
+                  <div class="font-semibold text-slate-900">AMD ROCm</div>
+                  <div class="text-sm text-slate-500">ROCm 6.x • GPU acceleration on AMD GPUs</div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-4 p-4 rounded-xl bg-slate-100 border border-slate-200">
+                <div class="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center text-lg font-bold text-violet-glow">M</div>
+                <div>
+                  <div class="font-semibold text-slate-900">Apple Metal (MPS)</div>
+                  <div class="text-sm text-slate-500">Unified memory • Full M-series GPU support</div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-4 p-4 rounded-xl bg-slate-100 border border-slate-200">
+                <div class="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center text-lg font-bold text-cyan-glow">I</div>
+                <div>
+                  <div class="font-semibold text-slate-900">Intel OpenVINO</div>
+                  <div class="text-sm text-slate-500">NPU/GPU acceleration • Intel Arc &amp; Core Ultra</div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-4 p-4 rounded-xl bg-slate-100 border border-slate-200">
+                <div class="w-10 h-10 rounded-lg bg-yellow/20 flex items-center justify-center text-lg font-bold text-yellow-400">V</div>
+                <div>
+                  <div class="font-semibold text-slate-900">Vulkan</div>
+                  <div class="text-sm text-slate-500">Universal cross-platform GPU backend</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Download CTA -->
+        <div id="download" class="mt-16 text-center reveal">
+          <div class="glass-card rounded-2xl p-8 lg:p-12 max-w-3xl mx-auto">
+            <h2 class="text-2xl sm:text-3xl font-bold mb-4">Ready to Go Local?</h2>
+            <p class="text-slate-500 mb-8 max-w-xl mx-auto">Download Gnoppix AI Studio and start running AI on your hardware — completely free, forever.</p>
+            <div class="flex flex-col sm:flex-row items-center gap-4 justify-center">
+              <a href="#" class="cta-primary w-full sm:w-auto px-10 py-4 rounded-2xl text-lg font-bold text-slate-900 flex items-center justify-center gap-3">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                Download for Free
+              </a>
+              <a href="https://github.com/gnoppix" class="cta-secondary w-full sm:w-auto px-10 py-4 rounded-2xl text-lg font-semibold text-slate-900 flex items-center justify-center gap-3">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
+                View on GitHub
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- FOOTER                                         -->
+    <!-- ============================================= -->
+    <footer class="relative border-t border-slate-200" role="contentinfo">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12">
+          <!-- Column 1: About -->
+          <div class="col-span-2 md:col-span-1">
+            <a href="https://gnoppix.org" class="flex items-center gap-3 mb-4">
+              <img src="https://media.gnoppix.org/favicon.png" alt="Gnoppix Logo" class="w-8 h-8 rounded-lg" loading="lazy">
+              <span class="text-lg font-bold gradient-text">Gnoppix</span>
+            </a>
+            <p class="text-sm text-slate-500 leading-relaxed mb-4">
+              Gnoppix brings open-source Linux innovation to AI. Our project is rooted in privacy, freedom, and community-driven development.
+            </p>
+            <p class="text-xs text-slate-500">© 2026 Gnoppix Project. All rights reserved.</p>
+          </div>
+
+          <!-- Column 2: Ecosystem -->
+          <div>
+            <h4 class="text-sm font-semibold text-slate-800 uppercase tracking-wider mb-4">Ecosystem &amp; Tools</h4>
+            <nav aria-label="Gnoppix ecosystem links">
+              <ul class="space-y-3">
+                <li><a href="https://gnoppix.org" class="text-sm text-slate-500 hover:text-slate-600 transition-colors">Gnoppix Linux OS</a></li>
+                <li><a href="#" class="text-sm text-slate-500 hover:text-slate-600 transition-colors">Gnoppix AI Studio</a></li>
+                <li><a href="#" class="text-sm text-slate-500 hover:text-slate-600 transition-colors">Package Repositories</a></li>
+                <li><a href="#" class="text-sm text-slate-500 hover:text-slate-600 transition-colors">Release Notes</a></li>
+              </ul>
+            </nav>
+          </div>
+
+          <!-- Column 3: Resources -->
+          <div>
+            <h4 class="text-sm font-semibold text-slate-800 uppercase tracking-wider mb-4">Resources &amp; Docs</h4>
+            <nav aria-label="Gnoppix documentation links">
+              <ul class="space-y-3">
+                <li><a href="#" class="text-sm text-slate-500 hover:text-slate-600 transition-colors">Documentation / Wiki</a></li>
+                <li><a href="#" class="text-sm text-slate-500 hover:text-slate-600 transition-colors">Installation Guides</a></li>
+                <li><a href="#" class="text-sm text-slate-500 hover:text-slate-600 transition-colors">Model Compatibility List</a></li>
+                <li><a href="#" class="text-sm text-slate-500 hover:text-slate-600 transition-colors">FAQ</a></li>
+              </ul>
+            </nav>
+          </div>
+
+          <!-- Column 4: Community & Legal -->
+          <div>
+            <h4 class="text-sm font-semibold text-slate-800 uppercase tracking-wider mb-4">Community &amp; Legal</h4>
+            <nav aria-label="Gnoppix community links">
+              <ul class="space-y-3">
+                <li><a href="https://github.com/gnoppix" class="text-sm text-slate-500 hover:text-slate-600 transition-colors">GitHub</a></li>
+                <li><a href="#" class="text-sm text-slate-500 hover:text-slate-600 transition-colors">Forum / Discord / Telegram</a></li>
+                <li><a href="#" class="text-sm text-slate-500 hover:text-slate-600 transition-colors">Privacy Policy</a></li>
+                <li><a href="#" class="text-sm text-slate-500 hover:text-slate-600 transition-colors">Terms of Service</a></li>
+                <li><a href="#" class="text-sm text-slate-500 hover:text-slate-600 transition-colors">Open Source License (GNU GPL)</a></li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+
+        <!-- Bottom bar -->
+        <div class="mt-12 pt-8 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p class="text-xs text-slate-500">Made with ❤️ by the Gnoppix community. Powered by open-source AI.</p>
+          <div class="flex items-center gap-4">
+            <a href="https://github.com/gnoppix" class="text-slate-500 hover:text-slate-600 transition-colors" aria-label="GitHub">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ============================================= -->
+  <!-- JAVASCRIPT                                     -->
+  <!-- ============================================= -->
+  <script>
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileMenuClose = document.getElementById('mobile-menu-close');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.add('open');
+      mobileMenuBtn.setAttribute('aria-expanded', 'true');
+    });
+
+    mobileMenuClose.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    });
+
+    // Close mobile menu on link click
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Header scroll effect
+    const header = document.getElementById('site-header');
+    let lastScroll = 0;
+
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.pageYOffset;
+      if (currentScroll > 50) {
+        header.classList.add('shadow-lg');
+        header.style.borderColor = 'rgba(0,0,0,0.07)';
+      } else {
+        header.classList.remove('shadow-lg');
+        header.style.borderColor = '';
+      }
+      lastScroll = currentScroll;
+    }, { passive: true });
+
+    // Intersection Observer for reveal animations
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px 0px -80px 0px',
+      threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href === '#') return;
+        e.preventDefault();
+        const target = document.querySelector(href);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Animate telemetry gauges on load
+    window.addEventListener('load', () => {
+      document.querySelectorAll('.gauge-fill').forEach(gauge => {
+        const width = gauge.style.width;
+        gauge.style.width = '0%';
+        setTimeout(() => {
+          gauge.style.width = width;
+        }, 800);
+      });
+    });
+  </script>
+
+</body>
+</html>

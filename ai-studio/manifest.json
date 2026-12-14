@@ -1,0 +1,41 @@
+{
+  "name": "Gnoppix AI Studio",
+  "short_name": "AI Studio",
+  "description": "Gnoppix AI Studio - Build, deploy, and manage sovereign AI models with full data control. No-code platform for custom SLLM development.",
+  "start_url": "/ai-studio/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#C4956A",
+  "orientation": "portrait-primary",
+  "scope": "/ai-studio/",
+  "icons": [
+    {
+      "src": "/assets/favicon-16x16.png",
+      "sizes": "16x16",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["technology", "business", "productivity", "developer"],
+  "lang": "en",
+  "dir": "ltr",
+  "prefer_related_applications": false
+}

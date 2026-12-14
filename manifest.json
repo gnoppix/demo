@@ -1,0 +1,51 @@
+{
+    "name": "Gnoppix Linux - Sovereign AI Operating System",
+    "short_name": "Gnoppix Linux",
+    "description": "A secure, sovereign operating system optimized for local LLMs and private AI agents. Includes Sovereign AI platform for specialized SLLM deployment.",
+    "start_url": "https://gnoppix.org",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#C4956A",
+    "orientation": "portrait-primary",
+    "icons": [
+        {
+            "src": "/assets/favicon-16x16.png",
+            "sizes": "16x16",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "/assets/favicon-32x32.png",
+            "sizes": "32x32",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "/assets/apple-touch-icon.png",
+            "sizes": "180x180",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "/assets/favicon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "https://media.gnoppix.org/logo.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "https://media.gnoppix.org/logo.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ],
+    "categories": ["utilities", "security", "developer tools", "artificial intelligence"],
+    "lang": "en",
+    "scope": "https://gnoppix.org/"
+}

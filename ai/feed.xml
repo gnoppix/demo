@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Gnoppix Sovereign AI</title>
+    <link>https://gnoppix.org/ai/</link>
+    <description>Sovereign AI creates Specialized Large Language Models (SLLMs) for sovereign organizations. Purpose-built AI that runs on-premise, ensuring zero data egress and full sovereignty over proprietary knowledge.</description>
+    <language>en</language>
+    <copyright>Copyright 2022-2026 Gnoppix Sovereign AI</copyright>
+    <lastBuildDate>Tue, 11 Aug 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://gnoppix.org/ai/feed.xml" rel="self" type="application/rss+xml"/>
+    <image>
+      <url>https://media.gnoppix.org/logo.png</url>
+      <title>Gnoppix Sovereign AI</title>
+      <link>https://gnoppix.org/ai/</link>
+      <width>1200</width>
+      <height>630</width>
+    </image>
+    <item>
+      <title>Sovereign AI Platform Launch</title>
+      <link>https://gnoppix.org/ai/</link>
+      <guid isPermaLink="true">https://gnoppix.org/ai/</guid>
+      <description>Sovereign AI creates Specialized Large Language Models (SLLMs) for sovereign organizations. Purpose-built AI that runs on-premise, ensuring zero data egress and full sovereignty over proprietary knowledge.</description>
+      <pubDate>Tue, 11 Aug 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Gnoppix Sovereign AI</dc:creator>
+      <category>AI</category>
+      <category>SLLM</category>
+      <category>Sovereign AI</category>
+    </item>
+    <item>
+      <title>Japanese Language Support Added</title>
+      <link>https://gnoppix.org/ai/jp/</link>
+      <guid isPermaLink="true">https://gnoppix.org/ai/jp/</guid>
+      <description>Sovereign AI platform now available in Japanese with full business professional localization.</description>
+      <pubDate>Tue, 11 Aug 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Gnoppix Sovereign AI</dc:creator>
+      <category>AI</category>
+      <category>Localization</category>
+      <category>Japanese</category>
+    </item>
+    <item>
+      <title>New SLLM Models for Financial Services and Legal</title>
+      <link>https://gnoppix.org/ai/models/</link>
+      <guid isPermaLink="true">https://gnoppix.org/ai/models/</guid>
+      <description>Introducing FIN-SLLM and LEX-SLLM - specialized models for financial services and legal sectors with full data sovereignty.</description>
+      <pubDate>Tue, 11 Aug 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Gnoppix Sovereign AI</dc:creator>
+      <category>AI</category>
+      <category>Models</category>
+      <category>Financial Services</category>
+      <category>Legal</category>
+    </item>
+    <item>
+      <title>Model Categories Overview Released</title>
+      <link>https://gnoppix.org/ai/index2.html</link>
+      <guid isPermaLink="true">https://gnoppix.org/ai/index2.html</guid>
+      <description>New overview page showing finetuned model categories including BFSI, Defense, Healthcare, Legal, and Custom Models.</description>
+      <pubDate>Tue, 11 Aug 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Gnoppix Sovereign AI</dc:creator>
+      <category>AI</category>
+      <category>Models</category>
+      <category>Overview</category>
+    </item>
+    <item>
+      <title>BFSI Models Detailed</title>
+      <link>https://gnoppix.org/ai/models/bfsi.html</link>
+      <guid isPermaLink="true">https://gnoppix.org/ai/models/bfsi.html</guid>
+      <description>Detailed information about Banking, Financial Services & Insurance finetuned models including financial analysis, risk assessment, and fraud detection.</description>
+      <pubDate>Tue, 11 Aug 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Gnoppix Sovereign AI</dc:creator>
+      <category>AI</category>
+      <category>Models</category>
+      <category>BFSI</category>
+    </item>
+  </channel>
+</rss>

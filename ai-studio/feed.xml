@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Gnoppix AI Studio</title>
+    <link>https://gnoppix.org/ai-studio/</link>
+    <description>Gnoppix AI Studio - Build, deploy, and manage sovereign AI models with full data control. No-code platform for custom SLLM development.</description>
+    <language>en</language>
+    <copyright>Copyright 2022-2026 Gnoppix AI Studio</copyright>
+    <lastBuildDate>Tue, 11 Aug 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://gnoppix.org/ai-studio/feed.xml" rel="self" type="application/rss+xml"/>
+    <image>
+      <url>https://media.gnoppix.org/logo.png</url>
+      <title>Gnoppix AI Studio</title>
+      <link>https://gnoppix.org/ai-studio/</link>
+      <width>1200</width>
+      <height>630</width>
+    </image>
+    <item>
+      <title>Gnoppix AI Studio Platform Launch</title>
+      <link>https://gnoppix.org/ai-studio/</link>
+      <guid isPermaLink="true">https://gnoppix.org/ai-studio/</guid>
+      <description>Gnoppix AI Studio - Build, deploy, and manage sovereign AI models with full data control. No-code platform for custom SLLM development.</description>
+      <pubDate>Tue, 11 Aug 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Gnoppix AI Studio</dc:creator>
+      <category>AI</category>
+      <category>SLLM</category>
+      <category>No-code</category>
+      <category>Sovereign AI</category>
+    </item>
+  </channel>
+</rss>

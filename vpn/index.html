@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="theme-color" content="#f2f2f4">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://media.gnoppix.org/logo.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="https://media.gnoppix.org/logo.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://media.gnoppix.org/logo.png">
+    <link rel="manifest" href="https://gnoppix.org/manifest.json">
+    
+    <!-- Security Headers -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Permissions-Policy" content="accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()">
+    
+    <!-- Performance Hints -->
+                <link rel="dns-prefetch" href="https://media.gnoppix.org">
+    <link rel="preconnect" href="https://media.gnoppix.org" crossorigin>
+    
+    <!-- Primary SEO Meta Tags -->
+    <title>Gnoppix VPN | No-Log Privacy VPN for Maximum Anonymity</title>
+    <meta name="title" content="Gnoppix VPN | No-Log Privacy VPN for Maximum Anonymity">
+    <meta name="description" content="Gnoppix VPN is a no-log, maximum privacy VPN service. Anonymous accounts, encrypted tunnels, and zero tracking. Free the internet with Gnoppix VPN.">
+    <meta name="keywords" content="Gnoppix VPN, privacy VPN, no-log VPN, secure VPN, anonymous VPN, encrypted VPN, VPN service, private internet, Gnoppix">
+    <meta name="author" content="Gnoppix Project">
+    <meta name="copyright" content="© 2002-2026 Gnoppix Project">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="googlebot" content="index, follow">
+    <meta name="googlebot-news" content="index, follow">
+    <meta name="bingbot" content="index, follow">
+    <meta name="applebot" content="index, follow">
+    <meta name="yd bot" content="index, follow">
+    <meta name="baiduspider" content="index, follow">
+    <link rel="sitemap" type="application/xml" href="https://gnoppix.org/sitemap.xml">
+    <link rel="alternate" type="application/rss+xml" title="Gnoppix RSS Feed" href="https://gnoppix.org/feed.xml">
+    <link rel="canonical" href="https://gnoppix.org/vpn/">
+
+    <!-- AI Search Engine & Crawler Meta Tags -->
+    <meta name="gptbot" content="index, follow">
+    <meta name="claudebot" content="index, follow">
+    <meta name="ccbot" content="index, follow">
+    <meta name="googlebot-ai" content="index, follow">
+    <meta name="perplexity-ai" content="index, follow">
+    <meta name="anthropic-ai" content="index, follow">
+    <meta name="cohere-ai" content="index, follow">
+    <meta name="metaAI-bot" content="index, follow">
+    <meta name="duckduckbot" content="index, follow">
+    <meta name="youbot" content="index, follow">
+    <meta name="sydneybot" content="index, follow">
+
+    <!-- Open Graph / Facebook / LinkedIn -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://gnoppix.org/vpn/">
+    <meta property="og:title" content="Gnoppix VPN | No-Log Privacy VPN for Maximum Anonymity">
+    <meta property="og:description" content="Gnoppix VPN is a no-log, maximum privacy VPN service. Anonymous accounts, encrypted tunnels, and zero tracking. Free the internet with Gnoppix VPN.">
+    <meta property="og:image" content="https://media.gnoppix.org/logo.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Gnoppix VPN - No-Log Privacy VPN Service">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Gnoppix Project">
+
+    <!-- Twitter Card -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://gnoppix.org/vpn/">
+    <meta property="twitter:title" content="Gnoppix VPN | No-Log Privacy VPN for Maximum Anonymity">
+    <meta property="twitter:description" content="Gnoppix VPN is a no-log, maximum privacy VPN service. Anonymous accounts, encrypted tunnels, and zero tracking.">
+    <meta property="twitter:image" content="https://media.gnoppix.org/logo.png">
+    <meta property="twitter:image:alt" content="Gnoppix VPN">
+    <meta property="twitter:site" content="@gnoppix">
+    <meta property="twitter:creator" content="@gnoppix">
+
+    <!-- LinkedIn -->
+    <meta property="linkedin:owner" content="Gnoppix Project">
+    <meta property="linkedin:card" content="summary_large_image">
+
+    <!-- Pinterest -->
+    <meta name="pinterest-rich-pin" content="true">
+
+    <!-- Apple Mobile Web App -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Gnoppix VPN">
+    <link rel="apple-touch-icon" href="https://media.gnoppix.org/logo.png">
+
+    <!-- Microsoft -->
+    <meta name="msapplication-TileColor" content="#2563eb">
+    <meta name="msapplication-tileimage" content="https://media.gnoppix.org/logo.png">
+
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#f2f2f4">
+    <meta name="theme-color" content="#f2f2f4" media="(prefers-color-scheme: dark)">
+
+    <!-- Dublin Core Metadata -->
+    <meta name="DC.title" content="Gnoppix VPN | No-Log Privacy VPN">
+    <meta name="DC.creator" content="Gnoppix Project">
+    <meta name="DC.description" content="No-log, maximum privacy VPN service from Gnoppix Project">
+    <meta name="DC.publisher" content="Gnoppix Project">
+    <meta name="DC.rights" content="© 2002-2026 Gnoppix Project">
+    <meta name="DC.language" content="en">
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "name": "Gnoppix VPN",
+        "provider": {
+            "@type": "Organization",
+            "name": "Gnoppix Project",
+            "url": "https://gnoppix.org",
+        "founder": {
+            "@type": "Person",
+            "name": "Andreas Müller"
+        }
+        },
+        "description": "No-log, maximum privacy VPN service with encrypted tunnels, anonymous accounts, and zero tracking.",
+        "areaServed": "Worldwide",
+        "category": "VPN Service"
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "What is Gnoppix VPN?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Gnoppix VPN is a no-log, maximum privacy VPN service. We encrypt your traffic, hide your IP address, and never log your activity."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Does Gnoppix VPN keep logs?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. Gnoppix VPN operates a strict no-log policy. We do not track, monitor, or store any of your online activity."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Is Gnoppix VPN anonymous?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. We do not require any personal information to create an account. Anonymous payments are supported."
+                }
+            }
+        ]
+    }
+    </script>
+
+    <link href="../media/css/tailwind.min.css" rel="stylesheet">
+    <link href="../media/css/augen-pro.css?v=3" rel="stylesheet">
+    <link href="../media/css/fonts.css" rel="stylesheet">
+    <script src="../media/js/lucide.min.js"></script>
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            overflow-x: hidden; 
+            transition: background-color 0.3s ease, color 0.3s ease; 
+        }
+        
+        /.skip-link {
+            position: absolute;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1e40af;
+            color: #ffffff;
+            padding: 12px 24px;
+            border-radius: 0 0 8px 8px;
+            font-weight: 600;
+            z-index: 9999;
+            text-decoration: none;
+            transition: top 0.3s;
+        }
+        .skip-link:focus,
+        .skip-link:focus-visible {
+            top: 0;
+            outline: 3px solid #fbbf24;
+            outline-offset: 2px;
+        }
+
+        .dark .text-slate-400 { color: #cbd5e1; }
+        .dark .text-slate-500 { color: #94a3b8; }
+        
+        a:focus-visible, button:focus-visible {
+            outline: 3px solid #3b82f6;
+            outline-offset: 2px;
+        }
+        
+        .code-font { font-family: 'JetBrains Mono', monospace; }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #3b82f6, #6366f1, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% 200%;
+            animation: gradient 8s ease infinite;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .dark .glass-card {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        .vpn-blob-1 {
+            position: absolute; top: -10%; left: -10%; width: 50vw; height: 50vw;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, rgba(255,255,255,0) 70%);
+            filter: blur(80px); z-index: -1; pointer-events: none;
+        }
+        .vpn-blob-2 {
+            position: absolute; top: 20%; right: -20%; width: 60vw; height: 60vw;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, rgba(255,255,255,0) 70%);
+            filter: blur(100px); z-index: -1; pointer-events: none;
+        }
+        
+        .dark .vpn-blob-1 { background: radial-gradient(circle, rgba(16, 185, 129, 0.1) 0%, rgba(15, 23, 42, 0) 70%); }
+        .dark .vpn-blob-2 { background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, rgba(15, 23, 42, 0) 70%); }
+
+        .footer-link {
+            transition: all 0.2s ease;
+            color: #64748b; 
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .footer-link:hover { color: #2563eb; padding-left: 4px; }
+        .dark .footer-link:hover { color: #60a5fa; }
+
+        .modal-container { transition: opacity 0.3s ease, visibility 0.3s ease; }
+        .modal-container.hidden { opacity: 0; visibility: hidden; display: none; }
+
+        #back-to-top {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            bottom: 2rem;
+            right: 2rem;
+        }
+        #back-to-top.hidden-btn {
+            opacity: 0;
+            transform: translateY(40px) scale(0.5);
+            pointer-events: none;
+        }
+
+        .btn-modern {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .btn-modern::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-modern:hover::before {
+            left: 100%;
+        }
+        
+        .btn-modern:hover {
+            transform: translateY(-2px);
+        }
+
+        .feature-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        .hero-glow {
+            background: radial-gradient(ellipse at center, rgba(16, 185, 129, 0.1) 0%, transparent 70%);
+        }
+        
+        .dark .hero-glow {
+            background: radial-gradient(ellipse at center, rgba(16, 185, 129, 0.15) 0%, transparent 70%);
+        }
+
+        .nav-glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        
+        .dark .nav-glass {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .pricing-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .pricing-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #3b82f6, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="selection:bg-emerald-200 selection:text-emerald-900 bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200">
+
+    <div class="vpn-blob-1"></div>
+    <div class="vpn-blob-2"></div>
+
+    <!-- Top Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 nav-glass px-6 py-4 flex justify-between items-center">
+        <div class="flex items-center gap-3 shrink-0">
+            <div class="w-10 h-10 bg-gradient-to-br from-emerald-600 to-blue-600 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-600/20">
+                <span class="text-white font-bold text-lg">G</span>
+            </div>
+            <div class="text-xl font-bold tracking-tight text-slate-800 dark:text-white">Gnoppix <span class="text-emerald-600 dark:text-emerald-400">VPN</span></div>
+        </div>
+        
+        <div class="hidden lg:flex items-center gap-8 text-sm font-semibold text-slate-700 dark:text-slate-200">
+            <a href="https://gnoppix.org/downloads/index.html" class="hover:text-blue-600 dark:hover:text-blue-400 transition relative group">
+                Downloads
+                <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 dark:bg-blue-400 transition-all duration-300 group-hover:w-full"></span>
+            </a>
+            <a href="https://wiki.gnoppix.org" class="hover:text-blue-600 dark:hover:text-blue-400 transition relative group">
+                Wiki
+                <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 dark:bg-blue-400 transition-all duration-300 group-hover:w-full"></span>
+            </a>
+            <a href="https://forum.gnoppix.org" class="hover:text-blue-600 dark:hover:text-blue-400 transition relative group">
+                Forum
+                <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 dark:bg-blue-400 transition-all duration-300 group-hover:w-full"></span>
+            </a>
+            <a href="https://gnoppix.org/solutions/index.html" class="hover:text-blue-600 dark:hover:text-blue-400 transition relative group">
+                Services
+                <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 dark:bg-blue-400 transition-all duration-300 group-hover:w-full"></span>
+            </a>
+            <a href="https://gnoppix.org/freelance/index.html" class="hover:text-blue-600 dark:hover:text-blue-400 transition relative group">
+                Hire an Expert
+                <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 dark:bg-blue-400 transition-all duration-300 group-hover:w-full"></span>
+            </a>
+            <div class="relative group">
+                <button class="hover:text-blue-600 dark:hover:text-blue-400 transition relative flex items-center gap-1">
+                    AI Agents
+                    <svg class="w-3 h-3 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 dark:bg-blue-400 transition-all duration-300 group-hover:w-full"></span>
+                </button>
+                <div class="absolute top-full left-0 mt-2 w-56 bg-white dark:bg-slate-800 rounded-xl shadow-xl border border-slate-200 dark:border-slate-700 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform origin-top-left z-50">
+                    <a href="https://wiki.gnoppix.org/development/framework/" class="block px-4 py-3 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-700 hover:text-blue-600 dark:hover:text-blue-400 transition rounded-t-xl">
+                        <span class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                            Agent Framework
+                        </span>
+                    </a>
+                    <a href="https://gnoppix.org/coding-agent/index.html" class="block px-4 py-3 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-700 hover:text-blue-600 dark:hover:text-blue-400 transition">
+                        <span class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                            Coding Agent
+                        </span>
+                    </a>
+                </div>
+            </div>
+            <a href="https://gnoppix.org/vpn/protocol.html" class="hover:text-blue-600 dark:hover:text-blue-400 transition relative group">
+                About Gnoppix VPN
+                <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 dark:bg-blue-400 transition-all duration-300 group-hover:w-full"></span>
+            </a>
+            <a href="https://gnoppix.org/vpn/country.html" class="hover:text-blue-600 dark:hover:text-blue-400 transition relative group">
+                Countries
+                <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 dark:bg-blue-400 transition-all duration-300 group-hover:w-full"></span>
+            </a>
+        </div>
+        
+        <div class="flex items-center gap-2 sm:gap-4 shrink-0">
+            <button id="theme-toggle" class="p-2.5 rounded-xl bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-yellow-400 hover:bg-slate-300 dark:hover:bg-slate-600 transition-colors hover:scale-110" aria-label="Toggle theme">
+                <svg id="theme-icon-light" class="w-5 h-5 hidden dark:block" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path></svg>
+                <svg id="theme-icon-dark" class="w-5 h-5 block dark:hidden" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+            </button>
+
+            <a href="https://gnoppix.org/support/index.html" class="hidden sm:block text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition">Support</a>
+            
+            <button onclick="window.location.href='https://ko-fi.com/gnoppix/tiers'" class="btn-modern bg-slate-900 dark:bg-emerald-600 text-white px-4 sm:px-5 py-2.5 rounded-xl hover:bg-slate-800 dark:hover:bg-emerald-500 transition shadow-lg shadow-slate-200 dark:shadow-none text-sm font-bold">
+                Get VPN
+            </button>
+        </div>
+    </nav>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="hidden-btn fixed z-[100] w-12 h-12 flex items-center justify-center rounded-2xl bg-white/80 dark:bg-slate-800/80 backdrop-blur-xl border border-white/60 dark:border-slate-700/60 shadow-xl text-slate-800 dark:text-white hover:bg-emerald-600 hover:text-white transition-all active:scale-95" aria-label="Scroll to top">
+        <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+
+    <main id="main-content" class="pt-32 pb-20">
+        <!-- Hero Section -->
+        <header class="relative max-w-6xl mx-auto px-6 flex flex-col items-center text-center hero-glow py-12">
+            <div class="inline-flex items-center gap-2 px-4 py-2 mb-8 border border-slate-200/60 dark:border-slate-700/60 bg-white/50 dark:bg-slate-900/50 backdrop-blur-sm text-slate-600 dark:text-slate-400 text-sm font-semibold rounded-full shadow-sm hover:shadow-md transition-shadow">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                No-Log · Maximum Privacy · Zero Tracking
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-6 leading-[1.1] tracking-tight text-slate-900 dark:text-white">
+                Free the Internet.<br>
+                <span class="text-gradient">With Gnoppix VPN.</span>
+            </h1>
+
+            <p class="max-w-2xl text-lg md:text-xl text-slate-600 dark:text-slate-400 mb-10 leading-relaxed font-medium">
+                Your IP address is used to identify you, track you, and map your online life. 
+                Mask it with Gnoppix VPN — a no-log, maximum privacy VPN that puts your anonymity first.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 mb-16">
+                <a href="https://ko-fi.com/gnoppix/tiers" class="btn-modern px-8 py-3.5 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition shadow-lg shadow-emerald-600/20 text-center flex items-center justify-center gap-2">
+                    <i data-lucide="shield" class="w-5 h-5"></i>
+                    Get Gnoppix VPN
+                </a>
+                <a href="https://wiki.gnoppix.org/features/vpn-setup/" class="btn-modern px-8 py-3.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white rounded-xl font-semibold hover:bg-slate-50 dark:hover:bg-slate-700 transition flex items-center gap-2 justify-center shadow-sm">
+                    <i data-lucide="book-open" class="w-5 h-5"></i>
+                    Documentation
+                </a>
+            </div>
+
+            <!-- Dashboard Mockup -->
+            <div class="w-full max-w-4xl mx-auto glass-card rounded-2xl os-window overflow-hidden transform transition hover:-translate-y-1">
+                <div class="bg-gradient-to-b from-slate-50/90 to-slate-100/90 dark:from-slate-800 dark:to-slate-900 border-b border-slate-200/80 dark:border-slate-700/80 px-4 py-3 flex items-center justify-between select-none rounded-t-2xl">
+                    <div class="flex gap-2">
+                        <div class="w-3 h-3 rounded-full bg-red-400 border border-red-500/20 shadow-inner"></div>
+                        <div class="w-3 h-3 rounded-full bg-amber-400 border border-amber-500/20 shadow-inner"></div>
+                        <div class="w-3 h-3 rounded-full bg-emerald-400 border border-emerald-500/20 shadow-inner"></div>
+                    </div>
+                    <div class="text-[13px] font-semibold text-slate-600 dark:text-slate-400 flex items-center gap-2 uppercase tracking-tight">
+                        <i data-lucide="lock" class="w-4 h-4 text-emerald-400"></i>
+                        gnoppix-vpn — Encrypted Tunnel Active
+                    </div>
+                    <div class="w-16"></div>
+                </div>
+                <div class="p-6 bg-[#0B0E14] text-left code-font text-sm md:text-base min-h-[260px] text-slate-300">
+                    <div class="flex gap-3 mb-2">
+                        <span class="text-emerald-400 font-bold">➜</span>
+                        <span class="text-white">gnoppix-vpn connect --secure</span>
+                    </div>
+                    <div class="text-slate-400 mb-4">[INFO] Initializing encrypted tunnel... WireGuard protocol active.</div>
+                    <div class="text-emerald-400 mb-2">✔ Server: Tokyo (JP) — Handshake complete</div>
+                    <div class="text-emerald-400 mb-2">✔ IP: 203.0.113.42 (Masked)</div>
+                    <div class="text-emerald-400 mb-2">✔ DNS: Encrypted (No Leak)</div>
+                    <div class="text-emerald-400 mb-6">✔ Status: PROTECTED — No logs. Zero tracking.</div>
+                    <div class="flex gap-3 text-white">
+                        <span class="text-emerald-400 font-bold">➜</span>
+                        <span class="text-emerald-400 font-bold">You are anonymous.</span>
+                        <span class="animate-pulse font-bold">_</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats Bar -->
+        <section class="max-w-6xl mx-auto px-6 py-16">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 glass-card rounded-2xl p-10">
+                <div class="text-center">
+                    <div class="stat-value">50+</div>
+                    <div class="text-sm text-slate-500 dark:text-slate-400 font-medium mt-1">Server Locations</div>
+                </div>
+                <div class="text-center">
+                    <div class="stat-value">Zero</div>
+                    <div class="text-sm text-slate-500 dark:text-slate-400 font-medium mt-1">Activity Logs</div>
+                </div>
+                <div class="text-center">
+                    <div class="stat-value">AES-256</div>
+                    <div class="text-sm text-slate-500 dark:text-slate-400 font-medium mt-1">Encryption</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section class="max-w-6xl mx-auto px-6 py-16">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white mb-4">What is a VPN?</h2>
+                <p class="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">The short version. Your privacy matters, here's how Gnoppix VPN protects it.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glass-card rounded-2xl p-8 text-center">
+                    <div class="w-16 h-16 bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <i data-lucide="fingerprint" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Your IP Identifies You</h3>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-sm">
+                        Your IP address is a digital ID card. ISPs, advertisers, and governments use it to map your entire online life.
+                    </p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-8 text-center">
+                    <div class="w-16 h-16 bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <i data-lucide="eye-off" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">ISPs Track Everything</h3>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-sm">
+                        Your internet provider logs every site you visit. In many countries this is required by law — and your data gets sold.
+                    </p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-8 text-center">
+                    <div class="w-16 h-16 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <i data-lucide="shield" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">VPN Masks You</h3>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-sm">
+                        Gnoppix VPN encrypts your traffic and routes it through our servers. Your ISP sees nothing. Your identity stays hidden.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="max-w-6xl mx-auto px-6 py-16">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white mb-4">Designed for Maximum Privacy</h2>
+                <p class="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">Every feature is built with one goal: keep you anonymous.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="feature-card glass-card rounded-2xl p-8 flex flex-col gap-4">
+                    <div class="w-14 h-14 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 rounded-xl flex items-center justify-center">
+                        <i data-lucide="user-x" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Anonymous Account</h3>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-sm">No personal info required. Not even your email. Pay anonymously with cash or crypto.</p>
+                </div>
+
+                <div class="feature-card glass-card rounded-2xl p-8 flex flex-col gap-4">
+                    <div class="w-14 h-14 bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 rounded-xl flex items-center justify-center">
+                        <i data-lucide="file-x" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Strict No-Log Policy</h3>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-sm">We do not log, track, monitor, or store your activity. Your data is yours. Period.</p>
+                </div>
+
+                <div class="feature-card glass-card rounded-2xl p-8 flex flex-col gap-4">
+                    <div class="w-14 h-14 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-xl flex items-center justify-center">
+                        <i data-lucide="shield-check" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Externally Audited</h3>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-sm">Our infrastructure undergoes regular independent security audits for transparency.</p>
+                </div>
+
+                <div class="feature-card glass-card rounded-2xl p-8 flex flex-col gap-4">
+                    <div class="w-14 h-14 bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 rounded-xl flex items-center justify-center">
+                        <i data-lucide="globe" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Global Servers</h3>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-sm">50+ servers worldwide. Route your traffic through multiple jurisdictions for added privacy.</p>
+                </div>
+
+                <div class="feature-card glass-card rounded-2xl p-8 flex flex-col gap-4">
+                    <div class="w-14 h-14 bg-cyan-100 dark:bg-cyan-900/30 text-cyan-600 dark:text-cyan-400 rounded-xl flex items-center justify-center">
+                        <i data-lucide="network" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Multi-Hop Routing</h3>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-sm">Route traffic through two or more servers across different locations and legal jurisdictions.</p>
+                </div>
+
+                <div class="feature-card glass-card rounded-2xl p-8 flex flex-col gap-4">
+                    <div class="w-14 h-14 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 rounded-xl flex items-center justify-center">
+                        <i data-lucide="lock" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Quantum-Resistant Tunnels</h3>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-sm">Future-proof encryption. Our WireGuard tunnels support post-quantum resistant ciphers.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Defense Against AI Traffic Analysis -->
+        <section class="max-w-6xl mx-auto px-6 py-16">
+            <div class="glass-card rounded-3xl p-10 md:p-14 flex flex-col md:flex-row items-center gap-10">
+                <div class="flex-1">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 mb-6 border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-300 text-xs font-bold rounded-full">
+                        NEW TECHNOLOGY
+                    </div>
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white mb-4">Defense Against AI-Guided Traffic Analysis</h2>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+                        Even encrypted traffic can be analyzed by advanced AI. Gnoppix VPN's DAITA technology masks your traffic patterns to defeat AI-guided traffic analysis — keeping you anonymous even against sophisticated adversaries.
+                    </p>
+                    <a href="https://wiki.gnoppix.org" class="text-emerald-600 dark:text-emerald-400 font-semibold text-sm hover:underline inline-flex items-center gap-1">
+                        Learn about DAITA
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+                <div class="w-32 h-32 md:w-48 md:h-48 bg-gradient-to-br from-emerald-400 to-blue-500 rounded-[2rem] flex items-center justify-center shrink-0 rotate-3 hover:rotate-0 transition-transform">
+                    <i data-lucide="brain" class="w-16 h-16 text-white"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing -->
+        <section class="max-w-6xl mx-auto px-6 py-16">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white mb-4">Simple Pricing. Maximum Privacy.</h2>
+                <p class="text-slate-600 dark:text-slate-400 max-w-xl mx-auto">One price. All features. No tiers, no upsells, no tracking.</p>
+            </div>
+
+            <div class="max-w-md mx-auto">
+                <div class="pricing-card glass-card rounded-3xl p-10 text-center relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-500/5 rounded-full -translate-y-1/2 translate-x-1/2"></div>
+                    <div class="text-5xl font-extrabold text-slate-900 dark:text-white mb-2">
+                        $ 2.50<span class="text-2xl text-slate-500 dark:text-slate-400 font-medium">/month</span>
+                    </div>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm mb-8">One account. Unlimited bandwidth. All features included.</p>
+                    <ul class="text-left space-y-4 mb-10">
+                        <li class="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-300">
+                            <i data-lucide="check" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                            Privacy-focused VPN with no logging
+                        </li>
+                        <li class="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-300">
+                            <i data-lucide="check" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                            Anonymous account — no email required
+                        </li>
+                        <li class="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-300">
+                            <i data-lucide="check" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                            50+ servers worldwide
+                        </li>
+                        <li class="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-300">
+                            <i data-lucide="check" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                            Multi-hop & quantum-resistant tunnels
+                        </li>
+                        <li class="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-300">
+                            <i data-lucide="check" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                            Connect to Iceland, Malaysia, Panama or Japan
+                        </li>
+                    </ul>
+                    <a href="https://ko-fi.com/gnoppix/tiers" class="btn-modern block w-full py-4 bg-emerald-600 text-white font-bold rounded-2xl hover:bg-emerald-700 transition text-center">
+                        Get Started
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="max-w-4xl mx-auto px-6 py-16">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white mb-4">FAQ</h2>
+                <p class="text-slate-600 dark:text-slate-400">Questions? We've got answers. <a href="https://gnoppix.org/contact/index.html" class="text-emerald-600 dark:text-emerald-400 hover:underline">Contact us</a> if you need more.</p>
+            </div>
+
+            <div class="space-y-4">
+                <div class="glass-card rounded-2xl p-6">
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">How many devices can I use the VPN?</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Use a single Gnoppix VPN account on unlimited devices.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-6">
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Do you log my activity?</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Absolutely not. Gnoppix VPN operates a strict no-log policy. We do not track, monitor, or store your browsing activity, connection timestamps, or bandwidth usage.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-6">
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Do you support port forwarding?</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">No, port forwarding is not supported. This is a deliberate design choice to prevent potential abuse and protect your privacy.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-6">
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Do I get a dedicated or shared IP?</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">All Gnoppix VPN users share IP addresses. Shared IPs provide better privacy as your traffic is mixed with other users.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-6">
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">How fast are your connections?</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">All connections are 1 Gbps. Try it! Gnoppix lightweight technology makes it superfast compared to other VPNs.</p>
+                </div>
+            </div>
+            <div class="text-center mt-10">
+                <a href="https://wiki.gnoppix.org/features/vpn/#fortifying-your-digital-fortress-why-privacy-and-security-on-linux-are-non-negotiable" class="text-emerald-600 dark:text-emerald-400 font-semibold text-sm hover:underline inline-flex items-center gap-1">
+                    View all FAQs
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="max-w-4xl mx-auto px-6 py-16 text-center">
+            <h2 class="text-3xl md:text-5xl font-extrabold text-slate-900 dark:text-white mb-6 leading-tight">
+                You the people have the power.<br>
+                <span class="text-gradient">Free the internet.</span>
+            </h2>
+            <a href="https://ko-fi.com/gnoppix/tiers" class="btn-modern inline-flex px-10 py-4 bg-emerald-600 text-white font-bold rounded-xl hover:bg-emerald-700 transition shadow-lg shadow-emerald-600/20 items-center gap-2 mt-4">
+                <i data-lucide="shield" class="w-5 h-5"></i>
+                Get Gnoppix VPN
+            </a>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 pt-16 pb-12 transition-colors">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-12 mb-16">
+                <!-- Branding -->
+                <div class="col-span-2 md:col-span-1">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 bg-gradient-to-br from-emerald-600 to-blue-600 rounded-xl flex items-center justify-center shadow-lg">
+                            <span class="text-white font-bold text-lg">G</span>
+                        </div>
+                        <span class="text-xl font-bold text-slate-900 dark:text-white">Gnoppix VPN</span>
+                    </div>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed mb-6">
+                        Sovereign privacy for the connected world. Gnoppix VPN is a project of Gnoppix Project located in Panama.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="https://x.com/gnoppixlinux" target="_blank" aria-label="Follow on X" class="text-slate-400 hover:text-blue-500 transition hover:scale-110 inline-block">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                        <a href="https://github.com/gnoppix" target="_blank" aria-label="GitHub" class="text-slate-400 hover:text-slate-900 dark:hover:text-white transition hover:scale-110 inline-block">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                        </a>
+                        <a href="https://www.youtube.com/@gnoppixlinux" target="_blank" aria-label="YouTube" class="text-slate-400 hover:text-red-500 transition hover:scale-110 inline-block">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        </a>
+                        <a href="https://linkedin.com/company/gnoppix" target="_blank" aria-label="LinkedIn" class="text-slate-400 hover:text-blue-700 transition hover:scale-110 inline-block">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Product -->
+                <div>
+                    <h3 class="text-slate-900 dark:text-white font-bold mb-5 text-sm uppercase tracking-wider">Product</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="https://gnoppix.org/vpn/index.html" class="footer-link">Gnoppix VPN</a></li>
+                        <li><a href="https://gnoppix.org/downloads/index.html" class="footer-link">Download VPN App</a></li>
+                        <li><a href="https://gnoppix.org/solutions/index.html" class="footer-link">Enterprise Solutions</a></li>
+                        <li><a href="https://gnoppix.org/pricing/index.html" class="footer-link">Pricing</a></li>
+                    </ul>
+                </div>
+
+                <!-- Resources -->
+                <div>
+                    <h3 class="text-slate-900 dark:text-white font-bold mb-5 text-sm uppercase tracking-wider">Resources</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="https://wiki.gnoppix.org" class="footer-link">Documentation</a></li>
+                        <li><a href="https://forum.gnoppix.org" class="footer-link">Community Forum</a></li>
+                        <li><a href="https://forum.gnoppix.org/c/security/7" class="footer-link">Security Advisories</a></li>
+                        <li><a href="https://github.com/gnoppix/gnoppix_mediakit" class="footer-link" target="_blank">Media Kit</a></li>
+                    </ul>
+                </div>
+
+                <!-- Project -->
+                <div>
+                    <h3 class="text-slate-900 dark:text-white font-bold mb-5 text-sm uppercase tracking-wider">Project</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="https://gnoppix.org/about/index.html" class="footer-link">About Gnoppix</a></li>
+                        <li><a href="https://gnoppix.org/support/index.html" class="footer-link">Professional Support</a></li>
+                        <li><a href="https://gnoppix.org/contact/index.html" class="footer-link">Contact</a></li>
+                        <li><a href="https://gnoppix.org/sponsor/index.html" class="footer-link">Sponsors and Supporter</a></li>
+                    </ul>
+                </div>
+
+                <!-- Legal -->
+                <div>
+                    <h3 class="text-slate-900 dark:text-white font-bold mb-5 text-sm uppercase tracking-wider">Legal</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li><a id="cookie-link" class="footer-link">Cookie Policy</a></li>
+                        <li><a id="vpn-policy-link" class="footer-link">VPN Privacy Policy</a></li>
+                        <li><a href="https://wiki.gnoppix.org/policy/terms_of_service/" class="footer-link">Terms of Use</a></li>
+                        <li><a href="https://wiki.gnoppix.org/policy/privacy_policy/" class="footer-link">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Line -->
+            <div class="pt-8 border-t border-slate-100 dark:border-slate-800 flex flex-col md:flex-row justify-between items-center gap-6 text-center md:text-left">
+                <p class="text-slate-400 dark:text-slate-500 text-xs tracking-wide md:w-1/3">
+                    &copy; 2002 - <span id="current-year">2026</span> Gnoppix Project. Built for privacy, powered by encryption.
+                </p>
+                
+                <div class="flex items-center justify-center md:w-1/3">
+                    <span class="flex items-center gap-2 text-xs text-emerald-500 font-medium bg-emerald-500/5 px-3 py-1.5 rounded-full border border-emerald-500/20">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> 
+                        All systems operational
+                    </span>
+                </div>
+
+                <div class="hidden md:block md:w-1/3"></div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <!-- Cookie Modal -->
+    <div id="cookie-modal" class="modal-container fixed inset-0 z-[200] hidden flex-col items-center justify-center p-4">
+        <div class="modal-backdrop absolute inset-0 bg-slate-900/40 dark:bg-black/60 backdrop-blur-md"></div>
+        <div class="relative bg-white dark:bg-slate-900 w-full max-w-lg rounded-[2.5rem] shadow-2xl overflow-hidden border border-white dark:border-slate-800 transform scale-100 transition-transform">
+            <div class="p-12 text-center">
+                <div class="w-16 h-16 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-2xl flex items-center justify-center mx-auto mb-8">
+                    <i data-lucide="cookie" class="w-8 h-8"></i>
+                </div>
+                <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white mb-4">Your Privacy Matters</h2>
+                <p class="text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
+                    Gnoppix VPN <span class="font-bold text-slate-900 dark:text-white">does not track</span>, monitor, or profile your activity. We use minimal cookies only for service functionality.
+                </p>
+                
+                <div class="space-y-4 mb-10 text-left bg-slate-50 dark:bg-slate-950/50 p-6 rounded-3xl border border-slate-100 dark:border-slate-800">
+                    <div class="flex items-start gap-3">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                        <span class="text-sm text-slate-600 dark:text-slate-300"><span class="font-bold">Zero Telemetry:</span> No connection logs stored.</span>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                        <span class="text-sm text-slate-600 dark:text-slate-300"><span class="font-bold">Zero Tracking:</span> No cookies, no fingerprints.</span>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                        <span class="text-sm text-slate-600 dark:text-slate-300"><span class="font-bold">Maximum Privacy:</span> Your data stays yours.</span>
+                    </div>
+                </div>
+
+                <button class="close-modal w-full py-4 bg-slate-900 dark:bg-emerald-600 text-white font-bold rounded-2xl hover:opacity-90 transition">
+                    I Understand
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- VPN Policy Modal -->
+    <div id="vpn-policy-modal" class="modal-container fixed inset-0 z-[200] hidden flex-col items-center justify-center p-4">
+        <div class="modal-backdrop absolute inset-0 bg-slate-900/40 dark:bg-black/60 backdrop-blur-md"></div>
+        <div class="relative bg-white dark:bg-slate-900 w-full max-w-lg rounded-[2.5rem] shadow-2xl overflow-hidden border border-white dark:border-slate-800">
+            <div class="p-12">
+                <div class="w-16 h-16 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 rounded-2xl flex items-center justify-center mb-8">
+                    <i data-lucide="file-shield" class="w-8 h-8"></i>
+                </div>
+                <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white mb-4 leading-tight">VPN Privacy<br>& No-Log Policy</h2>
+                
+                <div class="space-y-6 text-slate-600 dark:text-slate-400 mb-10 leading-relaxed text-sm">
+                    <p>Gnoppix VPN operates a strict no-logging policy. We are committed to your privacy:</p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-4">
+                            <span class="font-bold text-slate-900 dark:text-white text-lg">1.</span>
+                            <p>We do not log your browsing activity, connection timestamps, DNS queries, or bandwidth usage.</p>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <span class="font-bold text-slate-900 dark:text-white text-lg">2.</span>
+                            <p>We do not require any personal information to create an account. Anonymous payments accepted.</p>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <span class="font-bold text-slate-900 dark:text-white text-lg">3.</span>
+                            <p>Our infrastructure is independently audited to verify our no-logging claims.</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <button class="close-modal w-full py-4 bg-emerald-600 text-white font-bold rounded-2xl hover:opacity-90 transition">
+                    I Agree
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        const yearSpan = document.getElementById('current-year');
+        if (yearSpan) yearSpan.textContent = new Date().getFullYear();
+
+        // Theme Toggle
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const htmlElement = document.documentElement;
+
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light') {
+            htmlElement.classList.remove('dark');
+        } else {
+            htmlElement.classList.remove('dark');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            if (htmlElement.classList.contains('dark')) {
+                htmlElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                htmlElement.classList.remove('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+
+        // Back to Top
+        const backToTopBtn = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) {
+                backToTopBtn.classList.remove('hidden-btn');
+            } else {
+                backToTopBtn.classList.add('hidden-btn');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Modal Logic
+        const modals = {
+            cookie: { link: document.getElementById('cookie-link'), modal: document.getElementById('cookie-modal') },
+            vpnPolicy: { link: document.getElementById('vpn-policy-link'), modal: document.getElementById('vpn-policy-modal') },
+        };
+
+        function toggleModal(modalEl, show) {
+            if (show) {
+                modalEl.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            } else {
+                modalEl.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+        }
+
+        Object.values(modals).forEach(m => {
+            if(m.link) {
+                m.link.addEventListener('click', (e) => { 
+                    if (!m.link.href || m.link.href.startsWith('#') || m.link.id === 'vpn-policy-link') {
+                        e.preventDefault(); 
+                        toggleModal(m.modal, true); 
+                    }
+                });
+            }
+            
+            const closer = m.modal.querySelector('.close-modal');
+            const backdrop = m.modal.querySelector('.modal-backdrop');
+            
+            closer.addEventListener('click', () => toggleModal(m.modal, false));
+            backdrop.addEventListener('click', () => toggleModal(m.modal, false));
+        });
+
+        // Intersection Observer
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card, .pricing-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>

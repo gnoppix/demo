@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alert Monitor AI - Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg-primary:#f2f2f4;
+  --bg-secondary:#fdfdfd;
+  --bg-card:#fdfdfd;
+  --bg-input:#fdfdfd;
+  --text-primary:#0f1012;
+  --text-secondary:#5e5e5e;
+  --text-muted:#8f8f8f;
+  --accent-blue:#0071e3;
+  --accent-green:#16a34a;
+  --accent-red:#dc2626;
+  --accent-purple:#0071e3;
+  --border-color:#e8e8ec;
+}
+html.light{--bg-primary:#f2f2f4;--bg-secondary:#fdfdfd;--bg-card:#fdfdfd;--bg-sidebar:#0f1012;--bg-input:#fdfdfd;--hover-bg:rgba(12,13,15,0.04);--text-primary:#0f1012;--text-secondary:#5e5e5e;--text-muted:#8f8f8f;--accent-blue:#0071e3;--accent-green:#16a34a;--accent-red:#dc2626;--accent-orange:#d97706;--accent-purple:#0071e3;--border-color:#e8e8ec;}
+body{font-family:'Inter',sans-serif;background:var(--bg-primary);color:var(--text-primary);display:flex;min-height:100vh;overflow:hidden}
+
+.sidebar{width:240px;background:var(--bg-secondary);display:flex;flex-direction:column;border-right:1px solid var(--border-color);flex-shrink:0}
+.sidebar-header{padding:20px 24px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border-color)}
+.sidebar-logo{width:40px;height:40px;background:#0f1012;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:400;font-size:18px;color:#fff}
+.sidebar-brand{font-size:15px;font-weight:350;color:var(--text-primary)}
+.sidebar-brand small{display:block;font-size:11px;font-weight:400;color:var(--text-secondary)}
+.sidebar-nav{flex:1;padding:16px 12px}
+.nav-item{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:8px;color:var(--text-muted);font-size:14px;font-weight:350;margin-bottom:4px;cursor:not-allowed;opacity:0.5}
+.nav-item i{width:20px;text-align:center;font-size:16px}
+.sidebar-footer{padding:16px 20px;border-top:1px solid var(--border-color);font-size:11px;color:var(--text-muted)}
+
+.main-content{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.top-bar{padding:20px 32px;border-bottom:1px solid var(--border-color);flex-shrink:0;display:flex;justify-content:space-between;align-items:center}
+.top-bar h1{font-size:22px;font-weight:350;color:var(--text-primary)}
+.top-bar p{font-size:13px;color:var(--text-secondary);margin-top:2px}
+.top-bar .about-link{font-size:13px;font-weight:350;color:var(--accent-blue);text-decoration:none;display:flex;align-items:center;gap:6px;transition:all .2s}
+.top-bar .about-link:hover{color:#0f1012}
+
+.content{flex:1;overflow-y:auto;padding:40px 32px;display:flex;justify-content:center;align-items:flex-start}
+
+.login-card{width:100%;max-width:440px;background:var(--bg-card);border:1px solid var(--border-color);border-radius:26px;padding:40px;position:relative;overflow:hidden}
+.login-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:transparent}
+.login-icon{width:64px;height:64px;background:#0f1012;border-radius:26px;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;font-size:28px;color:#fff}
+.login-card h2{text-align:center;font-size:20px;font-weight:350;margin-bottom:6px}
+.login-card .subtitle{text-align:center;font-size:13px;color:var(--text-secondary);margin-bottom:32px}
+
+.form-group{margin-bottom:24px}
+.form-group label{display:block;font-size:12px;font-weight:350;color:var(--text-secondary);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px}
+.input-wrapper{position:relative}
+.input-wrapper i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:14px}
+.form-group input{width:100%;padding:12px 14px 12px 42px;border-radius:10px;border:0.5px solid var(--border-color);background:var(--bg-input);color:var(--text-primary);font-size:14px;font-family:'Inter',sans-serif;transition:all .2s;outline:none}
+.form-group input::placeholder{color:var(--text-muted)}
+.form-group input:focus{border-color:var(--accent-blue);box-shadow:0 0 0 3px rgba(0,113,227,0.15)}
+.toggle-visibility{position:absolute;right:14px;top:50%;transform:translateY(-50%);cursor:pointer;color:var(--text-muted);font-size:14px;background:none;border:none;padding:0}
+.toggle-visibility:hover{color:var(--text-primary)}
+
+.btn-login{width:100%;padding:12px;border-radius:26px;border:none;background:#0f1012;color:#fdfdfd;font-size:14px;font-weight:400;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .2s}
+.btn-login:hover{background:#020201}
+.btn-login:disabled{opacity:0.6;cursor:not-allowed}
+
+.login-footer{text-align:center;margin-top:24px;padding-top:20px;border-top:1px solid var(--border-color)}
+.login-footer p{font-size:12px;color:var(--text-muted)}
+.login-footer a{color:var(--accent-blue);text-decoration:none}
+
+.status-msg{text-align:center;padding:10px;border-radius:8px;margin-bottom:16px;font-size:13px;display:none}
+.status-msg.error{display:block;background:rgba(220,38,38,0.1);border:1px solid rgba(220,38,38,0.2);color:var(--accent-red)}
+.status-msg.success{display:block;background:rgba(22,163,74,0.1);border:1px solid rgba(22,163,74,0.2);color:var(--accent-green)}
+.status-msg.loading{display:block;background:rgba(0,113,227,0.1);border:1px solid rgba(74,108,247,0.2);color:var(--accent-blue)}
+</style>
+<link href="../media/css/augen-pro.css?v=3" rel="stylesheet">
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">A</div>
+    <div class="sidebar-brand">Alert Monitor AI<small>Gnoppix Smart Monitoring</small></div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-item"><i class="fas fa-th-large"></i>Dashboard</div>
+    <div class="nav-item"><i class="fas fa-chart-bar"></i>Host Analytics</div>
+    <div class="nav-item"><i class="fas fa-comment-dots"></i>AI Analyst</div>
+    <div class="nav-item"><i class="fas fa-cog"></i>Settings</div>
+  </nav>
+  <div class="sidebar-footer">
+    <button id="theme-toggle" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:13px;display:flex;align-items:center;gap:6px;padding:4px 0;transition:color .2s" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-muted)'">
+      <i id="theme-icon" class="fas fa-moon"></i> <span id="theme-label">Light</span>
+    </button>
+    <div style="margin-top:8px">&copy; 2002-2026 Gnoppix AI Monitor</div>
+  </div>
+</aside>
+
+<div class="main-content">
+  <div class="top-bar">
+    <div>
+      <h1>System Overview</h1>
+      <p>Real-time predictive analytics & monitoring</p>
+    </div>
+    <a href="about_monitoring.html" class="about-link"><i class="fas fa-info-circle"></i> About AIOps</a>
+  </div>
+
+  <div class="content">
+    <div class="login-card">
+      <div class="login-icon"><i class="fas fa-key"></i></div>
+      <h2>API Key Authentication</h2>
+      <p class="subtitle">Enter your API key to access the dashboard</p>
+
+      <div id="status-msg" class="status-msg"></div>
+
+      <form id="login-form" autocomplete="off">
+        <div class="form-group">
+          <label>API Key</label>
+          <div class="input-wrapper">
+            <i class="fas fa-fingerprint"></i>
+            <input type="password" id="apikey" placeholder="Paste your Gnoppix API key" autocomplete="off">
+            <button type="button" class="toggle-visibility" onclick="toggleKey()">
+              <i class="fas fa-eye" id="eye-icon"></i>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-login" id="btn-login">
+          <span>Authenticate</span>
+          <i class="fas fa-arrow-right"></i>
+        </button>
+      </form>
+
+      <a href="dashboard.html" class="btn-demo" style="display:block;width:100%;padding:12px;border-radius:8px;border:1px solid var(--border-color);background:transparent;color:var(--text-secondary);font-size:14px;font-weight:350;text-align:center;text-decoration:none;margin-top:12px;transition:all .2s;font-family:'Inter',sans-serif" onmouseover="this.style.borderColor='var(--accent-blue)';this.style.color='var(--text-primary)'" onmouseout="this.style.borderColor='var(--border-color)';this.style.color='var(--text-secondary)'">
+        <i class="fas fa-play-circle" style="margin-right:6px"></i> Demo Dashboard
+      </a>
+
+      <div class="login-footer">
+        <p>Powered by <a href="https://gnoppix.org" target="_blank">Gnoppix</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const ZABBIX_API = '/api';
+
+function showStatus(msg, type) {
+  const el = document.getElementById('status-msg');
+  el.textContent = msg;
+  el.className = 'status-msg ' + type;
+}
+
+function toggleKey() {
+  const input = document.getElementById('apikey');
+  const icon = document.getElementById('eye-icon');
+  if (input.type === 'password') {
+    input.type = 'text';
+    icon.classList.replace('fa-eye', 'fa-eye-slash');
+  } else {
+    input.type = 'password';
+    icon.classList.replace('fa-eye-slash', 'fa-eye');
+  }
+}
+
+document.getElementById('login-form').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const apikey = document.getElementById('apikey').value.trim();
+  if (!apikey) return showStatus('Please enter your API key.', 'error');
+
+  const btn = document.getElementById('btn-login');
+  btn.disabled = true;
+  showStatus('Verifying API key...', 'loading');
+
+  try {
+    const res = await fetch(ZABBIX_API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json-rpc' },
+      body: JSON.stringify({
+        jsonrpc: '2.0',
+        method: 'user.get',
+        params: { output: ['userid'] },
+        auth: apikey,
+        id: 1
+      })
+    });
+    const data = await res.json();
+    if (data.error) {
+      const errMsg = data.error.data || data.error.message || 'Authentication failed';
+      showStatus('Invalid API key: ' + errMsg, 'error');
+      btn.disabled = false;
+      return;
+    }
+
+    localStorage.setItem('zabbix_auth', apikey);
+
+    showStatus('Authenticated! Redirecting...', 'success');
+    setTimeout(() => { window.location.href = 'dashboard.html'; }, 600);
+
+  } catch (err) {
+    showStatus('Connection failed: ' + err.message, 'error');
+    btn.disabled = false;
+  }
+});
+
+// Theme toggle
+(function() {
+  const html = document.documentElement;
+  const btn = document.getElementById('theme-toggle');
+  const icon = document.getElementById('theme-icon');
+  const label = document.getElementById('theme-label');
+
+  function setTheme(light) {
+    html.classList.toggle('light', light);
+    localStorage.setItem('monitor-theme', light ? 'light' : 'dark');
+    icon.className = light ? 'fas fa-sun' : 'fas fa-moon';
+    label.textContent = light ? 'Dark' : 'Light';
+  }
+
+  if (localStorage.getItem('monitor-theme') === 'light') {
+    setTheme(true);
+  }
+
+  btn.addEventListener('click', () => {
+    setTheme(!html.classList.contains('light'));
+  });
+})();
+
+// Already logged in?
+if (localStorage.getItem('zabbix_auth')) {
+  window.location.href = 'dashboard.html';
+}
+</script>
+</body>
+</html>
