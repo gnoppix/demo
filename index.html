@@ -1,510 +1,1315 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="utf-8">
-    <title>KOPPEE - Coffee Shop HTML Template</title>
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <meta content="Free Website Template" name="keywords">
-    <meta content="Free Website Template" name="description">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="theme-color" content="#f2f2f4">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://media.gnoppix.org/logo.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="https://media.gnoppix.org/logo.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://media.gnoppix.org/logo.png">
+    <link rel="manifest" href="https://gnoppix.org/manifest.json">
+    
+    <!-- Security Headers -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Permissions-Policy" content="accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()">
+    
+    <!-- Performance Hints -->
+                <link rel="dns-prefetch" href="https://media.gnoppix.org">
+    <link rel="preconnect" href="https://media.gnoppix.org" crossorigin>
+    
+    <!-- Primary SEO Meta Tags -->
+    <title>Gnoppix AI Linux | Sovereign OS for Local LLMs & Privacy</title>
+    <meta name="title" content="Gnoppix AI Linux | Sovereign OS for Local LLMs & Privacy">
+    <meta name="description" content="Gnoppix AI Linux is a secure, sovereign operating system optimized for local LLMs and private AI agents. Founded by Andreas Müller (creator of Kubuntu). Air-gapped security for the modern workspace. Download free.">
+    <meta name="keywords" content="Gnoppix, AI Linux, Local LLM OS, Private AI, Sovereign Workspace, Secure Linux, Privacy Linux, AI Agent Army, Debian-based Linux, Privacy-focused OS, Air-gapped security, Offline AI, Local AI, Mistral AI, Privacy OS, Andreas Mueller, Andreas Müller, Gnoppix Founder, Kubuntu Creator">
+    <meta name="author" content="Gnoppix Project">
+    <meta name="copyright" content="© 2002-2026 Gnoppix Project">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="googlebot" content="index, follow">
+    <meta name="googlebot-news" content="index, follow">
+    <meta name="bingbot" content="index, follow">
+    <meta name="applebot" content="index, follow">
+    <meta name="yd bot" content="index, follow">
+    <meta name="baiduspider" content="index, follow">
+    <link rel="sitemap" type="application/xml" href="https://gnoppix.org/sitemap.xml">
+    <link rel="alternate" type="application/rss+xml" title="Gnoppix RSS Feed" href="https://gnoppix.org/feed.xml">
+    <link rel="canonical" href="https://gnoppix.org">
 
-    <!-- Favicon -->
-    <link href="img/favicon.ico" rel="icon">
+    <!-- AI Search Engine & Crawler Meta Tags -->
+    <meta name="gptbot" content="index, follow">
+    <meta name="claudebot" content="index, follow">
+    <meta name="ccbot" content="index, follow">
+    <meta name="googlebot-ai" content="index, follow">
+    <meta name="perplexity-ai" content="index, follow">
+    <meta name="anthropic-ai" content="index, follow">
+    <meta name="cohere-ai" content="index, follow">
+    <meta name="metaAI-bot" content="index, follow">
+    <meta name="duckduckbot" content="index, follow">
+    <meta name="youbot" content="index, follow">
+    <meta name="sydneybot" content="index, follow">
 
-    <!-- Google Font -->
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;400&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet"> 
+    <!-- Open Graph / Facebook / LinkedIn -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://gnoppix.org">
+    <meta property="og:title" content="Gnoppix AI Linux | Sovereign OS for Local LLMs & Privacy">
+    <meta property="og:description" content="Your Private AI. Your Sovereign Workspace. Gnoppix is a free, privacy and secure Linux OS optimized for local LLMs. Founded by Andreas Müller (creator of Kubuntu). Download now.">
+    <meta property="og:image" content="https://media.gnoppix.org/logo.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Gnoppix AI Linux - Sovereign Privacy-Focused Operating System">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Gnoppix Project">
+    <meta property="og:see_also" content="https://gnoppix.org/downloads/index.html">
+    <meta property="og:see_also" content="https://wiki.gnoppix.org">
 
-    <!-- Font Awesome -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <!-- Twitter Card -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://gnoppix.org">
+    <meta property="twitter:title" content="Gnoppix AI Linux | Sovereign OS for Local LLMs & Privacy">
+    <meta property="twitter:description" content="Your Private AI. Your Sovereign Workspace. Gnoppix is a free, privacy and secure Linux OS optimized for local LLMs. Founded by Andreas Müller (creator of Kubuntu).">
+    <meta property="twitter:image" content="https://media.gnoppix.org/logo.png">
+    <meta property="twitter:image:alt" content="Gnoppix AI Linux">
+    <meta property="twitter:site" content="@gnoppix">
+    <meta property="twitter:creator" content="@gnoppix">
 
-    <!-- Libraries Stylesheet -->
-    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
-    <link href="lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
+    <!-- LinkedIn -->
+    <meta property="linkedin:owner" content="Gnoppix Project">
+    <meta property="linkedin:card" content="summary_large_image">
 
-    <!-- Customized Bootstrap Stylesheet -->
-    <link href="css/style.min.css" rel="stylesheet">
+    <!-- Pinterest -->
+    <meta name="pinterest-rich-pin" content="true">
+
+    <!-- Apple Mobile Web App -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Gnoppix">
+    <link rel="apple-touch-icon" href="https://media.gnoppix.org/logo.png">
+
+    <!-- Microsoft -->
+    <meta name="msapplication-TileColor" content="#2563eb">
+    <meta name="msapplication-tileimage" content="https://media.gnoppix.org/logo.png">
+
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#f2f2f4">
+    <meta name="theme-color" content="#f2f2f4" media="(prefers-color-scheme: dark)">
+
+    <!-- Dublin Core Metadata -->
+    <meta name="DC.title" content="Gnoppix AI Linux | Sovereign OS">
+    <meta name="DC.creator" content="Gnoppix Project">
+    <meta name="DC.description" content="Secure, sovereign operating system optimized for local LLMs and private AI agents">
+    <meta name="DC.publisher" content="Gnoppix Project">
+    <meta name="DC.rights" content="© 2002-2026 Gnoppix Project">
+    <meta name="DC.language" content="en">
+
+    <!-- Citation and Academic -->
+    <meta name="citation_author" content="Gnoppix Project">
+    <meta name="citation_title" content="Gnoppix AI Linux">
+    <meta name="citation_publisher" content="Gnoppix Project">
+    <meta name="citation_date" content="2026">
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Gnoppix Project",
+        "url": "https://gnoppix.org",
+        "logo": "https://media.gnoppix.org/logo.png",
+        "description": "Gnoppix is a secure, sovereign operating system optimized for local LLMs and private AI agents. Founded by Andreas Müller (creator of Kubuntu). Established since 2002.",
+        "founder": {
+            "@type": "Person",
+            "name": "Andreas Müller"
+        },
+        "dateFounded": "2002",
+        "sameAs": [
+            "https://x.com/gnoppixlinux",
+            "https://github.com/gnoppix",
+            "https://www.youtube.com/@gnoppixlinux"
+        ],
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "customer service",
+            "url": "https://gnoppix.org/support/index.html"
+        },
+        "potentialAction": {
+            "@type": "DownloadAction",
+            "name": "Download Gnoppix",
+            "target": "https://gnoppix.org/downloads/index.html"
+        }
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Gnoppix AI Linux",
+        "url": "https://gnoppix.org",
+        "description": "Secure, sovereign operating system optimized for local LLMs and private AI agents",
+        "publisher": {
+            "@type": "Organization",
+            "name": "Gnoppix Project"
+        },
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://gnoppix.org/search?q={search_term_string}",
+            "query-input": "required name=search_term_string"
+        }
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Gnoppix",
+        "operatingSystem": "Linux",
+        "applicationCategory": "OperatingSystem",
+        "description": "Secure, sovereign operating system optimized for local LLMs and private AI agents",
+        "url": "https://gnoppix.org",
+        "founder": {
+            "@type": "Person",
+            "name": "Andreas Müller"
+        },
+        "downloadUrl": "https://gnoppix.org/downloads/index.html",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock"
+        },
+        "author": {
+            "@type": "Organization",
+            "name": "Gnoppix Project"
+        }
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "What is Gnoppix?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Gnoppix is a secure, sovereign operating system optimized for local LLMs and private AI agents. It's a privacy-focused Linux distribution established since 2002."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Is Gnoppix free to use?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes, Gnoppix Core edition is free to download and use. There are also paid editions with additional features."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Does Gnoppix track user data?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No, Gnoppix has zero telemetry and does not track, monitor, or profile user activity. Your data stays on your machine."
+                }
+            }
+        ]
+    }
+    </script>
+
+    <link href="media/css/tailwind.min.css" rel="stylesheet">
+    <link href="media/css/augen-pro.css?v=3" rel="stylesheet">
+    <link href="media/css/fonts.css" rel="stylesheet">
+    <script src="media/js/lucide.min.js"></script>
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            overflow-x: hidden; 
+            transition: background-color 0.3s ease, color 0.3s ease; 
+        }
+        
+        /* Accessibility: Skip Link */
+        .skip-link {
+            position: absolute;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1e40af;
+            color: #ffffff;
+            padding: 12px 24px;
+            border-radius: 0 0 8px 8px;
+            font-weight: 600;
+            z-index: 9999;
+            text-decoration: none;
+            transition: top 0.3s;
+        }
+        .skip-link:focus,
+        .skip-link:focus-visible {
+            top: 0;
+            outline: 3px solid #fbbf24;
+            outline-offset: 2px;
+        }
+
+        /* Accessibility: Improved contrast */
+        .dark .text-slate-400 { color: #cbd5e1; } /* Improved from 400 */
+        .dark .text-slate-500 { color: #94a3b8; } /* Improved from 500 */
+        
+        /* Focus styles for accessibility */
+        a:focus-visible, button:focus-visible {
+            outline: 3px solid #3b82f6;
+            outline-offset: 2px;
+        }
+        
+        .code-font { font-family: 'JetBrains Mono', monospace; }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #3b82f6, #6366f1, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% 200%;
+            animation: gradient 8s ease infinite;
+        }
+
+        @keyframes gradient {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .dark .glass-card {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        .os-wallpaper-blob-1 {
+            position: absolute; top: -10%; left: -10%; width: 50vw; height: 50vw;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.15) 0%, rgba(255,255,255,0) 70%);
+            filter: blur(80px); z-index: -1; pointer-events: none;
+        }
+        .os-wallpaper-blob-2 {
+            position: absolute; top: 20%; right: -20%; width: 60vw; height: 60vw;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.15) 0%, rgba(255,255,255,0) 70%);
+            filter: blur(100px); z-index: -1; pointer-events: none;
+        }
+        
+        .dark .os-wallpaper-blob-1 { background: radial-gradient(circle, rgba(37, 99, 235, 0.1) 0%, rgba(15, 23, 42, 0) 70%); }
+        .dark .os-wallpaper-blob-2 { background: radial-gradient(circle, rgba(124, 58, 237, 0.1) 0%, rgba(15, 23, 42, 0) 70%); }
+
+        .os-window {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+        .dark .os-window {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255,255,255,0.05) inset;
+        }
+        
+        .footer-link {
+            transition: all 0.2s ease;
+            color: #64748b; 
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .footer-link:hover { color: #2563eb; padding-left: 4px; }
+        .dark .footer-link:hover { color: #60a5fa; }
+
+        .modal-container { transition: opacity 0.3s ease, visibility 0.3s ease; }
+        .modal-container.hidden { opacity: 0; visibility: hidden; display: none; }
+
+        #back-to-top {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            bottom: 2rem;
+            right: 2rem;
+        }
+        #back-to-top.hidden-btn {
+            opacity: 0;
+            transform: translateY(40px) scale(0.5);
+            pointer-events: none;
+        }
+
+        .btn-modern {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .btn-modern::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-modern:hover::before {
+            left: 100%;
+        }
+        
+        .btn-modern:hover {
+            transform: translateY(-2px);
+        }
+
+        .feature-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        .hero-glow {
+            background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+        }
+        
+        .dark .hero-glow {
+            background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
+        }
+
+        .nav-glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        
+        .dark .nav-glass {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
 </head>
 
-<body>
 
-<script>
-window.ChatWidgetConfig = {
-    webhook: {
-        url: 'https://agent.gnoppix.org/webhook/c734ec14-f355-4261-b175-657993591afc/chat',
-        route: 'general'
-    },
-    branding: {
-        logo: 'https://media.gnoppix.org/logo.svg',
-        name: 'Gnoppix AI',
-        welcomeText: 'Get instant answers to your questions!',
-        responseTimeText: 'Click the button below to start chatting'
-    },
-    style: {
-        primaryColor: '#2B74D6',
-        secondaryColor: '#059669',
-        position: 'right',
-        backgroundColor: '#ffffff',
-        fontColor: '#1f2937'
-    },
-    // Add suggested questions that users can click
-    suggestedQuestions: [ // <--- ADD THIS SECTION
-        "What are your services?",
-        "How can I contact support?",
-        "What is Gnoppix AI?",
-        "Tell me about your pricing."
-    ]
-};
-</script>
-<script
-src="https://media.gnoppix.org/chat-widget.js">
-</script>
+<body class="selection:bg-blue-200 selection:text-blue-900 bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200">
+    <!-- Skip Link for Accessibility -->
 
+    <div class="os-wallpaper-blob-1"></div>
+    <div class="os-wallpaper-blob-2"></div>
 
-    <!-- Navbar Start -->
-
-    <div class="container-fluid p-0 nav-bar">
-        <nav class="navbar navbar-expand-lg bg-none navbar-dark py-3">
-            <a href="index.html" class="navbar-brand px-lg-4 m-0">
-                <h1 class="m-0 display-4 text-uppercase text-white">KOPPEE</h1>
+    <!-- Top Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 nav-glass px-6 py-4 flex justify-between items-center">
+        <!-- Logo -->
+        <div class="flex items-center gap-3 shrink-0">
+            <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-600/20">
+                <span class="text-white font-bold text-lg">G</span>
+            </div>
+            <div class="text-xl font-bold tracking-tight text-slate-800 dark:text-white">Gnoppix <span class="text-blue-600 dark:text-blue-400">Linux</span></div>
+        </div>
+        
+        <!-- Main Links -->
+        <div class="hidden lg:flex items-center gap-8 text-sm font-semibold text-slate-700 dark:text-slate-200">
+            <a href="https://gnoppix.org/downloads/index.html"  class="hover:text-blue-600 dark:hover:text-blue-400 transition relative group">
+                Downloads
+                <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 dark:bg-blue-400 transition-all duration-300 group-hover:w-full"></span>
             </a>
-            <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
-                <span class="navbar-toggler-icon"></span>
+            <a href="https://wiki.gnoppix.org" class="hover:text-blue-600 dark:hover:text-blue-400 transition relative group">
+                Wiki
+                <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 dark:bg-blue-400 transition-all duration-300 group-hover:w-full"></span>
+            </a>
+            <a href="https://forum.gnoppix.org" class="hover:text-blue-600 dark:hover:text-blue-400 transition relative group">
+                Forum
+                <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 dark:bg-blue-400 transition-all duration-300 group-hover:w-full"></span>
+            </a>
+            <a href="https://gnoppix.org/solutions/index.html" class="hover:text-blue-600 dark:hover:text-blue-400 transition relative group">
+                Services
+                <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 dark:bg-blue-400 transition-all duration-300 group-hover:w-full"></span>
+            </a>
+            <a href="https://gnoppix.org/freelance/index.html" class="hover:text-blue-600 dark:hover:text-blue-400 transition relative group">
+                Hire an Expert
+                <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 dark:bg-blue-400 transition-all duration-300 group-hover:w-full"></span>
+            </a>
+            <div class="relative group">
+                <button class="hover:text-blue-600 dark:hover:text-blue-400 transition relative flex items-center gap-1">
+                    AI Agents
+                    <svg class="w-3 h-3 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 dark:bg-blue-400 transition-all duration-300 group-hover:w-full"></span>
+                </button>
+                <div class="absolute top-full left-0 mt-2 w-56 bg-white dark:bg-slate-800 rounded-xl shadow-xl border border-slate-200 dark:border-slate-700 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform origin-top-left z-50">
+                    <a href="https://wiki.gnoppix.org/development/framework/" class="block px-4 py-3 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-700 hover:text-blue-600 dark:hover:text-blue-400 transition rounded-t-xl">
+                        <span class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                            Agent Framework
+                        </span>
+                    </a>
+                    <a href="https://gnoppix.org/coding-agent/index.html" class="block px-4 py-3 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-700 hover:text-blue-600 dark:hover:text-blue-400 transition">
+                        <span class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                            Coding Agent
+                        </span>
+                    </a>
+                </div>
+            </div>
+            <a href="https://gnoppix.org/about/index.html" class="hover:text-blue-600 dark:hover:text-blue-400 transition relative group">
+                About
+                <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 dark:bg-blue-400 transition-all duration-300 group-hover:w-full"></span>
+            </a>
+        </div>
+        
+        <!-- Action Buttons -->
+        <div class="flex items-center gap-2 sm:gap-4 shrink-0">
+            <!-- Theme Toggle -->
+            <button id="theme-toggle" class="p-2.5 rounded-xl bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-yellow-400 hover:bg-slate-300 dark:hover:bg-slate-600 transition-colors hover:scale-110" aria-label="Toggle theme">
+                <svg id="theme-icon-light" class="w-5 h-5 hidden dark:block" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path></svg>
+                <svg id="theme-icon-dark" class="w-5 h-5 block dark:hidden" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
             </button>
-            <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
-                <div class="navbar-nav ml-auto p-4">
-                    <a href="index.html" class="nav-item nav-link active">Home</a>
-                    <a href="about.html" class="nav-item nav-link">About</a>
-                    <a href="service.html" class="nav-item nav-link">Service</a>
-                    <a href="menu.html" class="nav-item nav-link">Menu</a>
-                    <div class="nav-item dropdown">
-                        <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Pages</a>
-                        <div class="dropdown-menu text-capitalize">
-                            <a href="reservation.html" class="dropdown-item">Reservation</a>
-                            <a href="testimonial.html" class="dropdown-item">Testimonial</a>
+
+            <a href="https://gnoppix.org/support/index.html" class="hidden sm:block text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition">Support</a>
+            
+            <button onclick="window.location.href='https://landing.gnoppix.com'" class="btn-modern bg-slate-900 dark:bg-blue-600 text-white px-4 sm:px-5 py-2.5 rounded-xl hover:bg-slate-800 dark:hover:bg-blue-500 transition shadow-lg shadow-slate-200 dark:shadow-none text-sm font-bold">
+                Member
+            </button>
+        </div>
+    </nav>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="hidden-btn fixed z-[100] w-12 h-12 flex items-center justify-center rounded-2xl bg-white/80 dark:bg-slate-800/80 backdrop-blur-xl border border-white/60 dark:border-slate-700/60 shadow-xl text-slate-800 dark:text-white hover:bg-blue-600 hover:text-white transition-all active:scale-95" aria-label="Scroll to top">
+        <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+
+    
+    
+    <main id="main-content" class="pt-24 pb-20">
+<!-- Header -->
+        <header class="max-w-6xl mx-auto px-6 mb-20 text-center hero-glow py-12">
+<div class="augen-hero-render"><img src="/media/img/hero-home.png" alt="Gnoppix — sovereign AI workspace, clinical white render" onerror="this.parentElement.remove()"></div>
+            <div class="inline-flex items-center gap-2 px-4 py-2 mb-8 border border-blue-200/60 dark:border-blue-700/60 bg-blue-50/50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 text-sm font-semibold rounded-full">
+                <i data-lucide="shield" class="w-4 h-4"></i>
+                Sovereign Infrastructure v2.6
+            </div>
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight text-slate-900 dark:text-white">
+                Our Digital <span class="text-gradient">Ecosystem</span>
+            </h1>
+            <p class="max-w-3xl mx-auto text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+                Gnoppix provides more than just an OS. We maintain a suite of global, privacy-hardened services designed to decouple your digital life from centralized surveillance.
+            </p>
+        </header>
+
+        <!-- Sovereign AI Featured Card -->
+        <section class="max-w-6xl mx-auto px-6 mb-12">
+            <div class="flex justify-center">
+                <a href="https://www.gnoppix.org/ai/" target="_blank" class="glass-card p-6 rounded-2xl group block relative overflow-hidden border border-purple-500/30 dark:border-pink-500/30 hover:border-purple-500/50 dark:hover:border-pink-500/50 transition-all duration-300 max-w-2xl w-full">
+                    <div class="absolute inset-0 bg-gradient-to-br from-purple-500/5 via-transparent to-pink-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <div class="relative flex flex-col md:flex-row md:items-center gap-6">
+                        <div class="w-14 h-14 bg-gradient-to-br from-purple-500/20 to-pink-500/20 rounded-xl flex items-center justify-center border border-purple-500/30 dark:border-pink-500/30 flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                            <i data-lucide="bot" class="w-7 h-7 text-purple-500 dark:text-pink-400"></i>
+                        </div>
+                        <div class="flex-1 text-center md:text-left">
+                            <span class="inline-block px-3 py-1 bg-purple-500/10 dark:bg-pink-500/10 text-purple-600 dark:text-pink-400 text-xs font-semibold uppercase tracking-wider rounded-full mb-2.5">Featured Service</span>
+                            <h2 class="text-lg font-bold mb-1.5 text-slate-900 dark:text-white">Sovereign AI</h2>
+                            <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-sm max-w-3xl mx-auto md:mx-0">We design, build, and deploy SLLMs (Specialized Large Language Models) in partnership with our customers — tailored to their mission-critical environments. Our models run entirely on-premise or in private clouds, ensuring zero data egress and full sovereignty over proprietary knowledge.</p>
+                        </div>
+                        <div class="flex-shrink-0 pt-2 md:pt-0 md:ml-auto">
+                            <i data-lucide="arrow-right" class="w-5 h-5 text-purple-500 dark:text-pink-400 group-hover:translate-x-1 transition-transform duration-300"></i>
                         </div>
                     </div>
-                    <a href="contact.html" class="nav-item nav-link">Contact</a>
-                </div>
+                </a>
             </div>
-        </nav>
-    </div>
-    <!-- Navbar End -->
+        </section>
 
-    <!-- Carousel Start -->
-    <div class="container-fluid p-0 mb-5">
-        <div id="blog-carousel" class="carousel slide overlay-bottom" data-ride="carousel">
-            <div class="carousel-inner">
-                <div class="carousel-item active">
-                    <img class="w-100" src="img/carousel-1.jpg" alt="Image">
-                    <div class="carousel-caption d-flex flex-column align-items-center justify-content-center">
-                        <h2 class="text-primary font-weight-medium m-0">We Have Been Serving</h2>
-                        <h1 class="display-1 text-white m-0">COFFEE</h1>
-                        <h2 class="text-white m-0">* SINCE 1950 *</h2>
-                    </div>
+        <!-- Core Services Section — filterable directory -->
+        <section id="core" class="max-w-6xl mx-auto px-6 mb-32">
+            <h2 class="svc-h2">Services</h2>
+            <p class="svc-sub">Privacy-hardened, sovereign infrastructure — search or filter by category to find what you need.</p>
+            <div class="svc-toolbar">
+                <div class="svc-search-wrap">
+                    <i data-lucide="search" class="svc-search-ic" aria-hidden="true"></i>
+                    <input id="svc-search" class="svc-search" type="search" placeholder="Search services…" aria-label="Search services">
                 </div>
-                <div class="carousel-item">
-                    <img class="w-100" src="img/carousel-2.jpg" alt="Image">
-                    <div class="carousel-caption d-flex flex-column align-items-center justify-content-center">
-                        <h2 class="text-primary font-weight-medium m-0">We Have Been Serving</h2>
-                        <h1 class="display-1 text-white m-0">COFFEE</h1>
-                        <h2 class="text-white m-0">* SINCE 1950 *</h2>
-                    </div>
+                <div class="svc-chips" role="group" aria-label="Filter services by category">
+                <button type="button" class="svc-chip" data-cat="all" aria-pressed="true">All (16)</button>
+                <button type="button" class="svc-chip" data-cat="comm" aria-pressed="false">Communication</button>
+                <button type="button" class="svc-chip" data-cat="net" aria-pressed="false">Network &amp; Privacy</button>
+                <button type="button" class="svc-chip" data-cat="ai" aria-pressed="false">AI &amp; Automation</button>
+                <button type="button" class="svc-chip" data-cat="tools" aria-pressed="false">Data &amp; Tools</button>
                 </div>
+                <span id="svc-count" class="svc-count" aria-live="polite"></span>
             </div>
-            <a class="carousel-control-prev" href="#blog-carousel" data-slide="prev">
-                <span class="carousel-control-prev-icon"></span>
+            <div id="svc-grid" class="svc-grid">
+                <a class="svc-card" href="https://gnoppix.org/messenger/" data-cat="comm" target="_blank" rel="noopener">
+                    <span class="svc-ic" aria-hidden="true"><i data-lucide="message-square-lock"></i></span>
+                    <span class="svc-txt"><span class="svc-name">Gnoppix Messenger</span><span class="svc-desc">Decentralized post-quantum messenger — no phone, no email, no PII, no company in between.</span></span>
+                </a>
+                <a class="svc-card" href="https://disposable.gnoppix.me/" data-cat="comm" target="_blank" rel="noopener">
+                    <span class="svc-ic" aria-hidden="true"><i data-lucide="inbox"></i></span>
+                    <span class="svc-txt"><span class="svc-name">Gnoppix TempMail</span><span class="svc-desc">Disposable email addresses to receive messages and dodge spam without revealing your identity.</span></span>
+                </a>
+                <a class="svc-card" href="https://gnoppix.me" data-cat="comm" target="_blank" rel="noopener">
+                    <span class="svc-ic" aria-hidden="true"><i data-lucide="mail"></i></span>
+                    <span class="svc-txt"><span class="svc-name">Gnoppix Secure Mail</span><span class="svc-desc">Encrypted communication platform. No logs, no scans, hosted on sovereign hardware nodes.</span></span>
+                </a>
+                <a class="svc-card" href="https://gnoppix.org/vpn/" data-cat="net" target="_blank" rel="noopener">
+                    <span class="svc-ic" aria-hidden="true"><i data-lucide="shield-check"></i></span>
+                    <span class="svc-txt"><span class="svc-name">Gnoppix WireGuard</span><span class="svc-desc">High-performance VPN tunnels on our global node network for censorship-resistant access.</span></span>
+                </a>
+                <a class="svc-card" href="https://wiki.gnoppix.org/features/tor-bridges/" data-cat="net" target="_blank" rel="noopener">
+                    <span class="svc-ic" aria-hidden="true"><i data-lucide="split"></i></span>
+                    <span class="svc-txt"><span class="svc-name">Gnoppix Bridges</span><span class="svc-desc">Obfuscated Tor entry points to circumvent restrictive firewalls and deep packet inspection.</span></span>
+                </a>
+                <a class="svc-card" href="https://wiki.gnoppix.org/features/doh/" data-cat="net" target="_blank" rel="noopener">
+                    <span class="svc-ic" aria-hidden="true"><i data-lucide="dna"></i></span>
+                    <span class="svc-txt"><span class="svc-name">Gnoppix DoH</span><span class="svc-desc">DNS over HTTPS — encrypt DNS queries against ISP snooping and MITM attacks.</span></span>
+                </a>
+                <a class="svc-card" href="https://wiki.gnoppix.org/features/search/#why-gnoppix-search" data-cat="net" target="_blank" rel="noopener">
+                    <span class="svc-ic" aria-hidden="true"><i data-lucide="search"></i></span>
+                    <span class="svc-txt"><span class="svc-name">Gnoppix Secure Search</span><span class="svc-desc">Meta-search proxy that strips identifiers before querying centralized engines.</span></span>
+                </a>
+                <a class="svc-card" href="https://rbl.gnoppix.org" data-cat="net" target="_blank" rel="noopener">
+                    <span class="svc-ic" aria-hidden="true"><i data-lucide="shield-ban"></i></span>
+                    <span class="svc-txt"><span class="svc-name">Gnoppix RBL</span><span class="svc-desc">Real-time blackhole list — a crowd-sourced DNSBL that blocks spam and malicious mail before it reaches your server.</span></span>
+                </a>
+                <a class="svc-card" href="https://forum.gnoppix.org/t/how-to-use-gnoppix-ai-linux-local-unsensored-ai-for-free/2694" data-cat="ai" target="_blank" rel="noopener">
+                    <span class="svc-ic" aria-hidden="true"><i data-lucide="globe-lock"></i></span>
+                    <span class="svc-txt"><span class="svc-name">Gnoppix AI Browser</span><span class="svc-desc">Private browsing with integrated local-LLM prompts and zero-tracking engines.</span></span>
+                </a>
+                <a class="svc-card" href="https://wiki.gnoppix.org/features/copilot/" data-cat="ai" target="_blank" rel="noopener">
+                    <span class="svc-ic" aria-hidden="true"><i data-lucide="cpu"></i></span>
+                    <span class="svc-txt"><span class="svc-name">AI PlayGround</span><span class="svc-desc">Test and fine-tune open-weights models (Mistral, Llama, Qwen) on Gnoppix infrastructure.</span></span>
+                </a>
+                <a class="svc-card" href="../monitoring/index.html" data-cat="ai">
+                    <span class="svc-ic" aria-hidden="true"><i data-lucide="activity"></i></span>
+                    <span class="svc-txt"><span class="svc-name">Gnoppix AIOps</span><span class="svc-status">Online</span><span class="svc-desc">AI-driven IT operations and service monitoring — status overview of the whole fleet.</span></span>
+                </a>
+                <a class="svc-card" href="https://gnoppix.org/downloads/" data-cat="tools" target="_blank" rel="noopener">
+                    <span class="svc-ic" aria-hidden="true"><i data-lucide="download"></i></span>
+                    <span class="svc-txt"><span class="svc-name">Gnoppix Linux</span><span class="svc-desc">Open-source Linux distribution for low-spec computers, with optional AI and gaming features.</span></span>
+                </a>
+                <a class="svc-card" href="https://wiki.gnoppix.org/features/web/" data-cat="tools" target="_blank" rel="noopener">
+                    <span class="svc-ic" aria-hidden="true"><i data-lucide="cloud-download"></i></span>
+                    <span class="svc-txt"><span class="svc-name">Gnoppix Web-To-Go</span><span class="svc-desc">Offline web archiver — download entire knowledge bases to your local Gnoppix AI instance.</span></span>
+                </a>
+                <a class="svc-card" href="https://wiki.gnoppix.org/features/devtools/" data-cat="tools" target="_blank" rel="noopener">
+                    <span class="svc-ic" aria-hidden="true"><i data-lucide="terminal"></i></span>
+                    <span class="svc-txt"><span class="svc-name">Gnoppix DEVTOOLS</span><span class="svc-desc">Forensic and security-focused binary analysis tools, in the cloud or on the OS.</span></span>
+                </a>
+                <a class="svc-card" href="https://wiki.gnoppix.org/features/pastebin/" data-cat="tools" target="_blank" rel="noopener">
+                    <span class="svc-ic" aria-hidden="true"><i data-lucide="clipboard-paste"></i></span>
+                    <span class="svc-txt"><span class="svc-name">Privacy PasteBin</span><span class="svc-desc">Zero-knowledge text storage — share code or logs that auto-expire and leave no trace.</span></span>
+                </a>
+                <a class="svc-card" href="https://wiki.gnoppix.org/features/time/" data-cat="tools" target="_blank" rel="noopener">
+                    <span class="svc-ic" aria-hidden="true"><i data-lucide="clock"></i></span>
+                    <span class="svc-txt"><span class="svc-name">Gnoppix Timeserver</span><span class="svc-desc">High-precision atomic-clock sync for cryptographic handshakes and distributed ledgers.</span></span>
+                </a>
+            </div>
+            <p id="svc-empty" class="svc-empty">No services match your search.</p>
+            <script>
+            (function(){
+                var grid=document.getElementById('svc-grid'); if(!grid) return;
+                var cards=[].slice.call(grid.querySelectorAll('.svc-card'));
+                var chips=[].slice.call(document.querySelectorAll('.svc-chip'));
+                var search=document.getElementById('svc-search');
+                var count=document.getElementById('svc-count');
+                var empty=document.getElementById('svc-empty');
+                var cat='all';
+                function apply(){
+                    var q=(search.value||'').toLowerCase().trim(), n=0;
+                    cards.forEach(function(c){
+                        var ok=(cat==='all'||c.getAttribute('data-cat')===cat) &&
+                               (!q || c.textContent.toLowerCase().indexOf(q)>-1);
+                        c.hidden=!ok; if(ok) n++;
+                    });
+                    count.textContent=n+' of '+cards.length;
+                    empty.classList.toggle('show', n===0);
+                }
+                chips.forEach(function(b){ b.addEventListener('click',function(){
+                    cat=b.getAttribute('data-cat');
+                    chips.forEach(function(x){x.setAttribute('aria-pressed', x===b?'true':'false');});
+                    apply();
+                });});
+                search.addEventListener('input',apply);
+                apply();
+            })();
+            </script>
+        </section>
+
+        <!-- R&D Labs / Under Construction -->
+        
+
+<!-- Hero Section -->
+        <header class="relative max-w-6xl mx-auto px-6 flex flex-col items-center text-center hero-glow py-12">
+            <!-- Post Quantum Messenger Announcement Banner -->
+            <div class="w-full max-w-4xl mx-auto mb-8" id="pqm-banner">
+                <a href="https://gnoppix.org/messenger/index.html" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 px-6 py-4 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 rounded-2xl text-white shadow-xl shadow-indigo-600/30 transform transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl hover:shadow-indigo-600/40 animate-pulse-ring relative overflow-hidden group">
+                    <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent translate-x-[-150%] group-hover:translate-x-[150%] transition-transform duration-700 ease-out"></div>
+                    <div class="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center flex-shrink-0 relative z-10">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" />
+                        </svg>
+                    </div>
+                    <div class="flex-1 text-left relative z-10">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-xs font-bold uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded">New</span>
+                            <span class="text-xs font-bold uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded animate-ping">Post-Quantum</span>
+                        </div>
+                        <p class="font-semibold text-base">Gnoppix Post Quantum Messenger</p>
+                        <p class="text-white/80 text-sm">End-to-end encrypted, quantum-resistant messaging. Try it now.</p>
+                    </div>
+                    <div class="flex items-center gap-2 px-4 py-2 bg-white/20 rounded-xl font-semibold text-sm relative z-10 group-hover:bg-white/30 transition-colors">
+                        <span>Alpha-Test our Messenger</span>
+                        <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+                        </svg>
+                    </div>
+                    <button id="pqm-dismiss" class="absolute top-2 right-2 w-6 h-6 bg-white/20 rounded-lg flex items-center justify-center hover:bg-white/30 transition-colors relative z-20" aria-label="Dismiss">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </a>
+            </div>
+            <style>
+                @keyframes pulse-ring {
+                    0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4); }
+                    50% { box-shadow: 0 0 0 8px rgba(99, 102, 241, 0); }
+                }
+                .animate-pulse-ring { animation: pulse-ring 2s infinite; }
+            </style>
+            <script>
+                document.addEventListener('DOMContentLoaded', () => {
+                    const banner = document.getElementById('pqm-banner');
+                    const dismiss = document.getElementById('pqm-dismiss');
+                    if (dismiss && banner) {
+                        dismiss.addEventListener('click', (e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            banner.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+                            banner.style.opacity = '0';
+                            banner.style.transform = 'translateY(-10px)';
+                            setTimeout(() => banner.remove(), 300);
+                        });
+                    }
+                });
+            </script>
+            <div class="inline-flex items-center gap-2 px-4 py-2 mb-8 border border-slate-200/60 dark:border-slate-700/60 bg-white/50 dark:bg-slate-900/50 backdrop-blur-sm text-slate-600 dark:text-slate-400 text-sm font-semibold rounded-full shadow-sm hover:shadow-md transition-shadow">
+                <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
+                Gnoppix 26.11 Release Available
+            </div>
+            <a href="https://github.com/gnoppix/gnoppix/issues" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 mb-8 border border-slate-200/60 dark:border-slate-700/60 bg-white/50 dark:bg-slate-900/50 backdrop-blur-sm text-slate-600 dark:text-slate-400 text-sm font-semibold rounded-full shadow-sm hover:shadow-md hover:text-blue-600 dark:hover:text-blue-400 transition-all hover:-translate-y-0.5">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 16 16"><path d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm9 3a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm-.25-6.25a.75.75 0 0 0-1.5 0v3.5a.75.75 0 0 0 1.5 0v-3.5z"/></svg>
+                <span>Open Issues: <span id="github-issues-count">...</span></span>
             </a>
-            <a class="carousel-control-next" href="#blog-carousel" data-slide="next">
-                <span class="carousel-control-next-icon"></span>
-            </a>
-        </div>
-    </div>
-    <!-- Carousel End -->
+            
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-6 leading-[1.1] tracking-tight text-slate-900 dark:text-white">
+                Your Private AI.<br>
+                <span class="text-gradient">Familiar Desktop.</span>
+            </h1>
 
+            <p class="max-w-2xl text-lg md:text-xl text-slate-600 dark:text-slate-400 mb-10 leading-relaxed font-medium">
+                Switch seamlessly from Windows or macOS. Gnoppix is a free, privacy and secure OS that feels like home while transforming your hardware into a powerful, offline AI workstation.
+            </p>
 
-    <!-- About Start -->
-    <div class="container-fluid py-5">
-        <div class="container">
-            <div class="section-title">
-                <h4 class="text-primary text-uppercase" style="letter-spacing: 5px;">About Us</h4>
-                <h1 class="display-4">Serving Since 1950</h1>
+            <div class="flex flex-col sm:flex-row gap-4 mb-16">
+                <a href="https://gnoppix.org/downloads/index.html"  class="btn-modern px-8 py-3.5 bg-blue-600 text-white font-semibold rounded-xl hover:bg-blue-700 transition shadow-lg shadow-blue-600/20 text-center flex items-center justify-center gap-2">
+                    <i data-lucide="download" class="w-5 h-5"></i>
+                    Get Gnoppix
+                </a>
+                <a href="https://wiki.gnoppix.org/community/gnoppix-ai/" class="btn-modern px-8 py-3.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white rounded-xl font-semibold hover:bg-slate-50 dark:hover:bg-slate-700 transition flex items-center gap-2 justify-center shadow-sm">
+                    <i data-lucide="shield-check" class="w-5 h-5"></i>
+                    Documentation
+                </a>
             </div>
-            <div class="row">
-                <div class="col-lg-4 py-0 py-lg-5">
-                    <h1 class="mb-3">Our Story</h1>
-                    <h5 class="mb-3">Eos kasd eos dolor vero vero, lorem stet diam rebum. Ipsum amet sed vero dolor sea</h5>
-                    <p>Takimata sed vero vero no sit sed, justo clita duo no duo amet et, nonumy kasd sed dolor eos diam lorem eirmod. Amet sit amet amet no. Est nonumy sed labore eirmod sit magna. Erat at est justo sit ut. Labor diam sed ipsum et eirmod</p>
-                    <a href="" class="btn btn-secondary font-weight-bold py-2 px-4 mt-2">Learn More</a>
-                </div>
-                <div class="col-lg-4 py-5 py-lg-0" style="min-height: 500px;">
-                    <div class="position-relative h-100">
-                        <img class="position-absolute w-100 h-100" src="img/about.png" style="object-fit: cover;">
-                    </div>
-                </div>
-                <div class="col-lg-4 py-0 py-lg-5">
-                    <h1 class="mb-3">Our Vision</h1>
-                    <p>Invidunt lorem justo sanctus clita. Erat lorem labore ea, justo dolor lorem ipsum ut sed eos, ipsum et dolor kasd sit ea justo. Erat justo sed sed diam. Ea et erat ut sed diam sea ipsum est dolor</p>
-                    <h5 class="mb-3"><i class="fa fa-check text-primary mr-3"></i>Lorem ipsum dolor sit amet</h5>
-                    <h5 class="mb-3"><i class="fa fa-check text-primary mr-3"></i>Lorem ipsum dolor sit amet</h5>
-                    <h5 class="mb-3"><i class="fa fa-check text-primary mr-3"></i>Lorem ipsum dolor sit amet</h5>
-                    <a href="" class="btn btn-primary font-weight-bold py-2 px-4 mt-2">Learn More</a>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- About End -->
 
-
-    <!-- Service Start -->
-    <div class="container-fluid pt-5">
-        <div class="container">
-            <div class="section-title">
-                <h4 class="text-primary text-uppercase" style="letter-spacing: 5px;">Our Services</h4>
-                <h1 class="display-4">Fresh & Organic Beans</h1>
-            </div>
-            <div class="row">
-                <div class="col-lg-6 mb-5">
-                    <div class="row align-items-center">
-                        <div class="col-sm-5">
-                            <img class="img-fluid mb-3 mb-sm-0" src="img/service-1.jpg" alt="">
-                        </div>
-                        <div class="col-sm-7">
-                            <h4><i class="fa fa-truck service-icon"></i>Fastest Door Delivery</h4>
-                            <p class="m-0">Sit lorem ipsum et diam elitr est dolor sed duo. Guberg sea et et lorem dolor sed est sit
-                                invidunt, dolore tempor diam ipsum takima erat tempor</p>
-                        </div>
+            <!-- Terminal Mockup -->
+            <div class="w-full max-w-4xl mx-auto glass-card rounded-2xl os-window overflow-hidden transform transition hover:-translate-y-1">
+                <div class="bg-gradient-to-b from-slate-50/90 to-slate-100/90 dark:from-slate-800 dark:to-slate-900 border-b border-slate-200/80 dark:border-slate-700/80 px-4 py-3 flex items-center justify-between select-none rounded-t-2xl">
+                    <div class="flex gap-2">
+                        <div class="w-3 h-3 rounded-full bg-red-400 border border-red-500/20 shadow-inner"></div>
+                        <div class="w-3 h-3 rounded-full bg-amber-400 border border-amber-500/20 shadow-inner"></div>
+                        <div class="w-3 h-3 rounded-full bg-emerald-400 border border-emerald-500/20 shadow-inner"></div>
                     </div>
-                </div>
-                <div class="col-lg-6 mb-5">
-                    <div class="row align-items-center">
-                        <div class="col-sm-5">
-                            <img class="img-fluid mb-3 mb-sm-0" src="img/service-2.jpg" alt="">
-                        </div>
-                        <div class="col-sm-7">
-                            <h4><i class="fa fa-coffee service-icon"></i>Fresh Coffee Beans</h4>
-                            <p class="m-0">Sit lorem ipsum et diam elitr est dolor sed duo. Guberg sea et et lorem dolor sed est sit
-                                invidunt, dolore tempor diam ipsum takima erat tempor</p>
-                        </div>
+                    <div class="text-[13px] font-semibold text-slate-600 dark:text-slate-400 flex items-center gap-2 uppercase tracking-tight">
+                        <i data-lucide="terminal" class="w-4 h-4 text-slate-400"></i>
+                        gnoppix-ai — root@desktop
                     </div>
+                    <div class="w-16"></div>
                 </div>
-                <div class="col-lg-6 mb-5">
-                    <div class="row align-items-center">
-                        <div class="col-sm-5">
-                            <img class="img-fluid mb-3 mb-sm-0" src="img/service-3.jpg" alt="">
-                        </div>
-                        <div class="col-sm-7">
-                            <h4><i class="fa fa-award service-icon"></i>Best Quality Coffee</h4>
-                            <p class="m-0">Sit lorem ipsum et diam elitr est dolor sed duo. Guberg sea et et lorem dolor sed est sit
-                                invidunt, dolore tempor diam ipsum takima erat tempor</p>
-                        </div>
+                <div class="p-6 bg-[#0B0E14] text-left code-font text-sm md:text-base min-h-[260px] text-slate-300">
+                    <div class="flex gap-3 mb-2">
+                        <span class="text-blue-400 font-bold">➜</span>
+                        <span class="text-white">gnoppix-ai deploy agent-alpha</span>
                     </div>
-                </div>
-                <div class="col-lg-6 mb-5">
-                    <div class="row align-items-center">
-                        <div class="col-sm-5">
-                            <img class="img-fluid mb-3 mb-sm-0" src="img/service-4.jpg" alt="">
-                        </div>
-                        <div class="col-sm-7">
-                            <h4><i class="fa fa-table service-icon"></i>Online Table Booking</h4>
-                            <p class="m-0">Sit lorem ipsum et diam elitr est dolor sed duo. Guberg sea et et lorem dolor sed est sit
-                                invidunt, dolore tempor diam ipsum takima erat tempor</p>
-                        </div>
+                    <div class="text-slate-400 mb-4">[INFO] Scanning local hardware... Post-Quantum Encryption active.</div>
+                    <div class="text-emerald-400 mb-2">✔ Hardware recognized: standard x86_64 architecture.</div>
+                    <div class="text-emerald-400 mb-2">✔ Model: Mistral-7B-Instruct loaded (4-bit quantization)</div>
+                    <div class="text-emerald-400 mb-6">✔ Network status: AIR-GAPPED (Security Level: Maximum)</div>
+                    <div class="flex gap-3 text-white">
+                        <span class="text-blue-400 font-bold">➜</span>
+                        <span class="animate-pulse font-bold">_</span>
                     </div>
                 </div>
             </div>
-        </div>
-    </div>
-    <!-- Service End -->
+        </header>
 
-
-    <!-- Offer Start -->
-    <div class="offer container-fluid my-5 py-5 text-center position-relative overlay-top overlay-bottom">
-        <div class="container py-5">
-            <h1 class="display-3 text-primary mt-3">50% OFF</h1>
-            <h1 class="text-white mb-3">Sunday Special Offer</h1>
-            <h4 class="text-white font-weight-normal mb-4 pb-3">Only for Sunday from 1st Jan to 30th Jan 2045</h4>
-            <form class="form-inline justify-content-center mb-4">
-                <div class="input-group">
-                    <input type="text" class="form-control p-4" placeholder="Your Email" style="height: 60px;">
-                    <div class="input-group-append">
-                        <button class="btn btn-primary font-weight-bold px-4" type="submit">Sign Up</button>
-                    </div>
+        <!-- Features Grid -->
+        <section class="max-w-6xl mx-auto px-6 py-24 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="feature-card glass-card rounded-2xl p-8 flex flex-col gap-5">
+                <div class="w-14 h-14 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-xl flex items-center justify-center">
+                    <i data-lucide="shield" class="w-7 h-7"></i>
                 </div>
-            </form>
-        </div>
-    </div>
-    <!-- Offer End -->
-
-
-    <!-- Menu Start -->
-    <div class="container-fluid pt-5">
-        <div class="container">
-            <div class="section-title">
-                <h4 class="text-primary text-uppercase" style="letter-spacing: 5px;">Menu & Pricing</h4>
-                <h1 class="display-4">Competitive Pricing</h1>
+                <h2 class="text-xl font-bold text-slate-900 dark:text-white">Privacy First</h2>
+                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">No telemetry, no tracking. Your data stays on your machine. Perfect for sensitive work and compliance.</p>
             </div>
-            <div class="row">
-                <div class="col-lg-6">
-                    <h1 class="mb-5">Hot Coffee</h1>
-                    <div class="row align-items-center mb-5">
-                        <div class="col-4 col-sm-3">
-                            <img class="w-100 rounded-circle mb-3 mb-sm-0" src="img/menu-1.jpg" alt="">
-                            <h5 class="menu-price">$5</h5>
-                        </div>
-                        <div class="col-8 col-sm-9">
-                            <h4>Black Coffee</h4>
-                            <p class="m-0">Sit lorem ipsum et diam elitr est dolor sed duo guberg sea et et lorem dolor</p>
-                        </div>
-                    </div>
-                    <div class="row align-items-center mb-5">
-                        <div class="col-4 col-sm-3">
-                            <img class="w-100 rounded-circle mb-3 mb-sm-0" src="img/menu-2.jpg" alt="">
-                            <h5 class="menu-price">$7</h5>
-                        </div>
-                        <div class="col-8 col-sm-9">
-                            <h4>Chocolete Coffee</h4>
-                            <p class="m-0">Sit lorem ipsum et diam elitr est dolor sed duo guberg sea et et lorem dolor</p>
-                        </div>
-                    </div>
-                    <div class="row align-items-center mb-5">
-                        <div class="col-4 col-sm-3">
-                            <img class="w-100 rounded-circle mb-3 mb-sm-0" src="img/menu-3.jpg" alt="">
-                            <h5 class="menu-price">$9</h5>
-                        </div>
-                        <div class="col-8 col-sm-9">
-                            <h4>Coffee With Milk</h4>
-                            <p class="m-0">Sit lorem ipsum et diam elitr est dolor sed duo guberg sea et et lorem dolor</p>
-                        </div>
-                    </div>
+            <div class="feature-card glass-card rounded-2xl p-8 flex flex-col gap-5">
+                <div class="w-14 h-14 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 rounded-xl flex items-center justify-center">
+                    <i data-lucide="cpu" class="w-7 h-7"></i>
                 </div>
-                <div class="col-lg-6">
-                    <h1 class="mb-5">Cold Coffee</h1>
-                    <div class="row align-items-center mb-5">
-                        <div class="col-4 col-sm-3">
-                            <img class="w-100 rounded-circle mb-3 mb-sm-0" src="img/menu-1.jpg" alt="">
-                            <h5 class="menu-price">$5</h5>
-                        </div>
-                        <div class="col-8 col-sm-9">
-                            <h4>Black Coffee</h4>
-                            <p class="m-0">Sit lorem ipsum et diam elitr est dolor sed duo guberg sea et et lorem dolor</p>
-                        </div>
-                    </div>
-                    <div class="row align-items-center mb-5">
-                        <div class="col-4 col-sm-3">
-                            <img class="w-100 rounded-circle mb-3 mb-sm-0" src="img/menu-2.jpg" alt="">
-                            <h5 class="menu-price">$7</h5>
-                        </div>
-                        <div class="col-8 col-sm-9">
-                            <h4>Chocolete Coffee</h4>
-                            <p class="m-0">Sit lorem ipsum et diam elitr est dolor sed duo guberg sea et et lorem dolor</p>
-                        </div>
-                    </div>
-                    <div class="row align-items-center mb-5">
-                        <div class="col-4 col-sm-3">
-                            <img class="w-100 rounded-circle mb-3 mb-sm-0" src="img/menu-3.jpg" alt="">
-                            <h5 class="menu-price">$9</h5>
-                        </div>
-                        <div class="col-8 col-sm-9">
-                            <h4>Coffee With Milk</h4>
-                            <p class="m-0">Sit lorem ipsum et diam elitr est dolor sed duo guberg sea et et lorem dolor</p>
-                        </div>
-                    </div>
-                </div>
+                <h2 class="text-xl font-bold text-slate-900 dark:text-white">AI Optimized</h2>
+                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Pre-configured with tools for running local LLMs and AI agents offline using your hardware's full potential. No internet required to run AI.</p>
             </div>
-        </div>
-    </div>
-    <!-- Menu End -->
-
-
-    <!-- Reservation Start -->
-    <div class="container-fluid my-5">
-        <div class="container">
-            <div class="reservation position-relative overlay-top overlay-bottom">
-                <div class="row align-items-center">
-                    <div class="col-lg-6 my-5 my-lg-0">
-                        <div class="p-5">
-                            <div class="mb-4">
-                                <h1 class="display-3 text-primary">30% OFF</h1>
-                                <h1 class="text-white">For Online Reservation</h1>
-                            </div>
-                            <p class="text-white">Lorem justo clita erat lorem labore ea, justo dolor lorem ipsum ut sed eos,
-                                ipsum et dolor kasd sit ea justo. Erat justo sed sed diam. Ea et erat ut sed diam sea</p>
-                            <ul class="list-inline text-white m-0">
-                                <li class="py-2"><i class="fa fa-check text-primary mr-3"></i>Lorem ipsum dolor sit amet</li>
-                                <li class="py-2"><i class="fa fa-check text-primary mr-3"></i>Lorem ipsum dolor sit amet</li>
-                                <li class="py-2"><i class="fa fa-check text-primary mr-3"></i>Lorem ipsum dolor sit amet</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="text-center p-5" style="background: rgba(51, 33, 29, .8);">
-                            <h1 class="text-white mb-4 mt-5">Book Your Table</h1>
-                            <form class="mb-5">
-                                <div class="form-group">
-                                    <input type="text" class="form-control bg-transparent border-primary p-4" placeholder="Name"
-                                        required="required" />
-                                </div>
-                                <div class="form-group">
-                                    <input type="email" class="form-control bg-transparent border-primary p-4" placeholder="Email"
-                                        required="required" />
-                                </div>
-                                <div class="form-group">
-                                    <div class="date" id="date" data-target-input="nearest">
-                                        <input type="text" class="form-control bg-transparent border-primary p-4 datetimepicker-input" placeholder="Date" data-target="#date" data-toggle="datetimepicker"/>
-                                    </div>
-                                </div>
-                                <div class="form-group">
-                                    <div class="time" id="time" data-target-input="nearest">
-                                        <input type="text" class="form-control bg-transparent border-primary p-4 datetimepicker-input" placeholder="Time" data-target="#time" data-toggle="datetimepicker"/>
-                                    </div>
-                                </div>
-                                <div class="form-group">
-                                    <select class="custom-select bg-transparent border-primary px-4" style="height: 49px;">
-                                        <option selected>Person</option>
-                                        <option value="1">Person 1</option>
-                                        <option value="2">Person 2</option>
-                                        <option value="3">Person 3</option>
-                                        <option value="3">Person 4</option>
-                                    </select>
-                                </div>
-                                
-                                <div>
-                                    <button class="btn btn-primary btn-block font-weight-bold py-3" type="submit">Book Now</button>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
+            <div class="feature-card glass-card rounded-2xl p-8 flex flex-col gap-5">
+                <div class="w-14 h-14 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 rounded-xl flex items-center justify-center">
+                    <i data-lucide="globe" class="w-7 h-7"></i>
                 </div>
+                <h2 class="text-xl font-bold text-slate-900 dark:text-white">Sovereign OS</h2>
+                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Established since 2002. Gnoppix provides a privacy, independent, secure environment for users who value freedom.</p>
             </div>
-        </div>
-    </div>
-    <!-- Reservation End -->
+        </section>
 
-
-    <!-- Testimonial Start -->
-    <div class="container-fluid py-5">
-        <div class="container">
-            <div class="section-title">
-                <h4 class="text-primary text-uppercase" style="letter-spacing: 5px;">Testimonial</h4>
-                <h1 class="display-4">Our Clients Say</h1>
+<!-- Hero Section -->
+        <header class="relative max-w-6xl mx-auto px-6 flex flex-col items-center text-center hero-glow py-12">
+            <div class="max-w-2xl mb-12 text-slate-600 dark:text-slate-400">
+                <p class="text-sm italic mb-4 opacity-80">
+                    As an independent opensource project it is hard to pay your monthly bills, nevertheless...
+                </p>
+                <blockquote class="text-xl md:text-2xl font-medium text-slate-900 dark:text-white leading-relaxed mb-4">
+                    "Welcome to Gnoppix! Nice to have you here. Let's build something that lasts and let's make it an experience worth living."
+                </blockquote>
             </div>
-            <div class="owl-carousel testimonial-carousel">
-                <div class="testimonial-item">
-                    <div class="d-flex align-items-center mb-3">
-                        <img class="img-fluid" src="img/testimonial-1.jpg" alt="">
-                        <div class="ml-3">
-                            <h4>Client Name</h4>
-                            <i>Profession</i>
-                        </div>
-                    </div>
-                    <p class="m-0">Sed ea amet kasd elitr stet, stet rebum et ipsum est duo elitr eirmod clita lorem. Dolor tempor ipsum sanct clita</p>
-                </div>
-                <div class="testimonial-item">
-                    <div class="d-flex align-items-center mb-3">
-                        <img class="img-fluid" src="img/testimonial-2.jpg" alt="">
-                        <div class="ml-3">
-                            <h4>Client Name</h4>
-                            <i>Profession</i>
-                        </div>
-                    </div>
-                    <p class="m-0">Sed ea amet kasd elitr stet, stet rebum et ipsum est duo elitr eirmod clita lorem. Dolor tempor ipsum sanct clita</p>
-                </div>
-                <div class="testimonial-item">
-                    <div class="d-flex align-items-center mb-3">
-                        <img class="img-fluid" src="img/testimonial-3.jpg" alt="">
-                        <div class="ml-3">
-                            <h4>Client Name</h4>
-                            <i>Profession</i>
-                        </div>
-                    </div>
-                    <p class="m-0">Sed ea amet kasd elitr stet, stet rebum et ipsum est duo elitr eirmod clita lorem. Dolor tempor ipsum sanct clita</p>
-                </div>
-                <div class="testimonial-item">
-                    <div class="d-flex align-items-center mb-3">
-                        <img class="img-fluid" src="img/testimonial-4.jpg" alt="">
-                        <div class="ml-3">
-                            <h4>Client Name</h4>
-                            <i>Profession</i>
-                        </div>
-                    </div>
-                    <p class="m-0">Sed ea amet kasd elitr stet, stet rebum et ipsum est duo elitr eirmod clita lorem. Dolor tempor ipsum sanct clita</p>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- Testimonial End -->
 
-
-    <!-- Footer Start -->
-    <div class="container-fluid footer text-white mt-5 pt-5 px-0 position-relative overlay-top">
-        <div class="row mx-0 pt-5 px-sm-3 px-lg-5 mt-4">
-            <div class="col-lg-3 col-md-6 mb-5">
-                <h4 class="text-white text-uppercase mb-4" style="letter-spacing: 3px;">Get In Touch</h4>
-                <p><i class="fa fa-map-marker-alt mr-2"></i>123 Street, New York, USA</p>
-                <p><i class="fa fa-phone-alt mr-2"></i>+012 345 67890</p>
-                <p class="m-0"><i class="fa fa-envelope mr-2"></i>info@example.com</p>
+            <div class="inline-flex items-center gap-2 px-4 py-2 mb-8 border border-blue-200/60 dark:border-blue-700/60 bg-blue-50/50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 text-sm font-semibold rounded-full">
+                <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+                Support Sovereign Intelligence
             </div>
-            <div class="col-lg-3 col-md-6 mb-5">
-                <h4 class="text-white text-uppercase mb-4" style="letter-spacing: 3px;">Follow Us</h4>
-                <p>Amet elitr vero magna sed ipsum sit kasd sea elitr lorem rebum</p>
-                <div class="d-flex justify-content-start">
-                    <a class="btn btn-lg btn-outline-light btn-lg-square mr-2" href="#"><i class="fab fa-twitter"></i></a>
-                    <a class="btn btn-lg btn-outline-light btn-lg-square mr-2" href="#"><i class="fab fa-facebook-f"></i></a>
-                    <a class="btn btn-lg btn-outline-light btn-lg-square mr-2" href="#"><i class="fab fa-linkedin-in"></i></a>
-                    <a class="btn btn-lg btn-outline-light btn-lg-square" href="#"><i class="fab fa-instagram"></i></a>
+            
+            <h1 class="text-4xl md:text-7xl font-extrabold mb-6 leading-[1.1] tracking-tight text-slate-900 dark:text-white">
+                Sponsor the <br>
+                <span class="text-gradient">Gnoppix Project</span>
+            </h1>
+
+            <p class="max-w-2xl text-lg md:text-xl text-slate-600 dark:text-slate-400 mb-10 leading-relaxed font-medium">
+                Help us maintain a secure, private, and independent Linux distribution. Your contributions fuel the infrastructure and development of local AI tools.
+            </p>
+        </header>
+
+        <!-- Sponsorship Platforms -->
+        <section class="max-w-6xl mx-auto px-6 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Ko-fi -->
+                <article class="glass-card p-8 rounded-3xl flex flex-col items-center text-center relative order-1 md:order-2">
+                    <div class="absolute -top-3 px-4 py-1 bg-gradient-to-r from-cyan-500 to-blue-500 text-white text-[10px] font-bold rounded-full uppercase tracking-widest">Default</div>
+                    <div class="w-16 h-16 bg-cyan-100 dark:bg-cyan-900/30 text-cyan-600 dark:text-cyan-400 rounded-2xl flex items-center justify-center mb-6">
+                        <i data-lucide="coffee" class="w-8 h-8"></i>
+                    </div>
+                    <h2 class="text-xl font-bold mb-3 text-slate-900 dark:text-white">Ko-fi</h2>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm mb-8">Support us with a one-time gift or monthly subscription. Zero fees for us.</p>
+                    <a href="https://ko-fi.com/gnoppix" class="btn-modern mt-auto w-full py-3 bg-cyan-500 text-white rounded-xl font-semibold hover:bg-cyan-600 transition shadow-lg shadow-cyan-500/20">Support on Ko-fi</a>
+                </article>
+
+                <!-- GitHub Sponsors -->
+                <article class="glass-card p-8 rounded-3xl flex flex-col items-center text-center order-2 md:order-1">
+                    <div class="w-16 h-16 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 rounded-2xl flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+                        </svg>
+                    </div>
+                    <h2 class="text-xl font-bold mb-3 text-slate-900 dark:text-white">GitHub Sponsors</h2>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm mb-8">Directly support our developers and gain sponsor badges on GitHub.</p>
+                    <a href="https://github.com/sponsors/gnoppix" class="btn-modern mt-auto w-full py-3 bg-slate-900 dark:bg-white dark:text-slate-900 text-white rounded-xl font-semibold hover:opacity-90 transition">Become a Sponsor</a>
+                </article>
+
+                <!-- Crypto Donations -->
+                <article class="glass-card p-8 rounded-3xl flex flex-col items-center text-center order-3">
+                    <div class="w-16 h-16 bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 rounded-2xl flex items-center justify-center mb-6">
+                        <i data-lucide="bitcoin" class="w-8 h-8"></i>
+                    </div>
+                    <h2 class="text-xl font-bold mb-3 text-slate-900 dark:text-white">Crypto Donations</h2>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm mb-4">We accept BTC, ETH, and more. Contact us if you prefer a more private address.</p>
+                    <a href="https://wiki.gnoppix.org/policy/donation/" class="btn-modern mt-auto w-full py-3 bg-orange-500 text-white rounded-xl font-semibold hover:bg-orange-600 transition shadow-lg shadow-orange-500/20">View Addresses</a>
+                </article>
+            </div>
+        </section>
+
+        <!-- Major Donors Section -->
+        <section class="max-w-6xl mx-auto px-6 py-20">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 text-slate-900 dark:text-white">Major Donors</h2>
+                <p class="text-slate-500 dark:text-slate-400 max-w-2xl mx-auto">These organizations and individuals provide significant contributions, enabling core development and infrastructure.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Nova AI Forge -->
+                <div class="donor-card glass-card p-8 rounded-[2rem] flex flex-col">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 bg-indigo-500 rounded-xl flex items-center justify-center text-white">
+                            <i data-lucide="zap" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-slate-900 dark:text-white">Nova AI FORGE</h3>
+                            <span class="text-xs text-indigo-500 font-semibold uppercase tracking-wider">Titan Partner</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mb-8 leading-relaxed">A global leader in privacy AI solutions and sovereign intelligence infrastructure.</p>
+                    <a href="https://nova-forge.com" class="mt-auto inline-flex items-center gap-2 text-sm font-bold text-blue-600 dark:text-blue-400 hover:gap-3 transition-all">
+                        Visit Website <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Tuta Email -->
+                <div class="donor-card glass-card p-8 rounded-[2rem] flex flex-col">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 bg-red-500 rounded-xl flex items-center justify-center text-white">
+                            <i data-lucide="mail" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-slate-900 dark:text-white">Tuta Email Privacy</h3>
+                            <span class="text-xs text-red-500 font-semibold uppercase tracking-wider">Privacy Partner</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mb-8 leading-relaxed">Supporting open-source privacy projects through secure communication infrastructure.</p>
+                    <a href="https://tuta.com" class="mt-auto inline-flex items-center gap-2 text-sm font-bold text-blue-600 dark:text-blue-400 hover:gap-3 transition-all">
+                        Learn More <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Valve -->
+                <div class="donor-card glass-card p-8 rounded-[2rem] flex flex-col">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 bg-slate-900 dark:bg-slate-100 rounded-xl flex items-center justify-center text-white dark:text-slate-900">
+                            <i data-lucide="gamepad-2" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-slate-900 dark:text-white">Valve</h3>
+                            <span class="text-xs text-slate-500 font-semibold uppercase tracking-wider">Gaming Supporter</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mb-8 leading-relaxed">Supporting open-source gaming projects and Linux desktop innovation.</p>
+                    <a href="https://valvesoftware.com" class="mt-auto inline-flex items-center gap-2 text-sm font-bold text-blue-600 dark:text-blue-400 hover:gap-3 transition-all">
+                        Learn More <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Cloudflare -->
+                <div class="donor-card glass-card p-8 rounded-[2rem] flex flex-col">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 bg-orange-500 rounded-xl flex items-center justify-center text-white">
+                            <i data-lucide="cloud" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-slate-900 dark:text-white">Cloudflare®</h3>
+                            <span class="text-xs text-orange-500 font-semibold uppercase tracking-wider">Infrastructure Support</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mb-8 leading-relaxed">Providing security and performance infrastructure for open-source privacy projects.</p>
+                    <a href="https://cloudflare.com" class="mt-auto inline-flex items-center gap-2 text-sm font-bold text-blue-600 dark:text-blue-400 hover:gap-3 transition-all">
+                        Learn More <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Slashdot Media -->
+                <div class="donor-card glass-card p-8 rounded-[2rem] flex flex-col">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 bg-slate-700 rounded-xl flex items-center justify-center text-white">
+                            <i data-lucide="hard-drive" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-slate-900 dark:text-white">Slashdot Media</h3>
+                            <span class="text-xs text-slate-500 font-semibold uppercase tracking-wider">Hosting Partner</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mb-8 leading-relaxed">Hosting open-source projects and ensuring high availability for global distributions.</p>
+                    <a href="https://slashdotmedia.com" class="mt-auto inline-flex items-center gap-2 text-sm font-bold text-blue-600 dark:text-blue-400 hover:gap-3 transition-all">
+                        Learn More <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Free Software Foundation -->
+                <div class="donor-card glass-card p-8 rounded-[2rem] flex flex-col">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 bg-emerald-500 rounded-xl flex items-center justify-center text-white">
+                            <i data-lucide="shield" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-slate-900 dark:text-white">Free Software Foundation</h3>
+                            <span class="text-xs text-emerald-500 font-semibold uppercase tracking-wider">Grant Provider</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mb-8 leading-relaxed">Dedicated to supporting open-source software that protects digital human rights.</p>
+                    <a href="https://www.fsf.org/" class="mt-auto inline-flex items-center gap-2 text-sm font-bold text-blue-600 dark:text-blue-400 hover:gap-3 transition-all">
+                        Learn More <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Evolution Host -->
+                <div class="donor-card glass-card p-8 rounded-[2rem] flex flex-col lg:col-span-2">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 rounded-2xl flex items-center justify-center overflow-hidden bg-white/60 dark:bg-white/10 p-1.5 shadow-sm">
+                            <img src="evolutionhost.png" alt="Evolution Host" class="w-full h-full object-contain">
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-slate-900 dark:text-white">Evolution Host</h3>
+                            <span class="text-xs text-blue-500 font-semibold uppercase tracking-wider">Hosting Partner</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mb-8 leading-relaxed">Hosting our Infrastructure and ensure Gnoppix high availability for global distributions.</p>
+                    <a href="https://evolution-host.com" class="mt-auto inline-flex items-center gap-2 text-sm font-bold text-blue-600 dark:text-blue-400 hover:gap-3 transition-all">
+                        Learn More <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </a>
                 </div>
             </div>
-            <div class="col-lg-3 col-md-6 mb-5">
-                <h4 class="text-white text-uppercase mb-4" style="letter-spacing: 3px;">Open Hours</h4>
+        </section>
+
+        <!-- Why Sponsor Section -->
+        <section class="max-w-4xl mx-auto px-6 py-24">
+            <div class="bg-gradient-to-br from-slate-900 to-slate-950 rounded-[32px] p-8 md:p-12 text-white relative overflow-hidden">
+                <div class="relative z-10">
+                    <h2 class="text-3xl font-bold mb-6">Why your support matters</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-slate-300">
+                        <div class="flex gap-4">
+                            <i data-lucide="server" class="w-6 h-6 text-blue-400 shrink-0"></i>
+                            <p class="text-sm leading-relaxed"><strong>Global Infrastructure:</strong> We maintain high-security nodes globally to bypass regional restrictions.</p>
+                        </div>
+                        <div class="flex gap-4">
+                            <i data-lucide="shield-check" class="w-6 h-6 text-emerald-400 shrink-0"></i>
+                            <p class="text-sm leading-relaxed"><strong>True Privacy:</strong> Stay independent from corporate data-mining and venture capital interests.</p>
+                        </div>
+                        <div class="flex gap-4">
+                            <i data-lucide="cpu" class="w-6 h-6 text-purple-400 shrink-0"></i>
+                            <p class="text-sm leading-relaxed"><strong>AI Development:</strong> Integration of local LLMs and private agents for air-gapped security.</p>
+                        </div>
+                        <div class="flex gap-4">
+                            <i data-lucide="code-2" class="w-6 h-6 text-amber-400 shrink-0"></i>
+                            <p class="text-sm leading-relaxed"><strong>Open Source:</strong> Ensuring Gnoppix remains free for everyone as a sovereign OS.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="absolute top-0 right-0 w-64 h-64 bg-blue-600/20 blur-[100px]"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Expanded Footer -->
+    <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 pt-16 pb-12 transition-colors">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-12 mb-16">
+                <!-- Branding -->
+                <div class="col-span-2 md:col-span-1">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg">
+                            <span class="text-white font-bold text-lg">G</span>
+                        </div>
+                        <span class="text-xl font-bold text-slate-900 dark:text-white">Gnoppix Linux</span>
+                    </div>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed mb-6">
+                        Sovereign computing for the era of local intelligence. Gnoppix today is an Opensource Project located in Panama with AI Labs in Japan.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="https://x.com/gnoppixlinux" target="_blank" aria-label="Follow on X" class="text-slate-400 hover:text-blue-500 transition hover:scale-110 inline-block">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                        <a href="https://github.com/gnoppix" target="_blank" aria-label="GitHub" class="text-slate-400 hover:text-slate-900 dark:hover:text-white transition hover:scale-110 inline-block">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                        </a>
+                        <a href="https://www.youtube.com/@gnoppixlinux" target="_blank" aria-label="YouTube" class="text-slate-400 hover:text-red-500 transition hover:scale-110 inline-block">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        </a>
+                        <a href="https://linkedin.com/company/gnoppix" target="_blank" aria-label="LinkedIn" class="text-slate-400 hover:text-blue-700 transition hover:scale-110 inline-block">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Product -->
                 <div>
-                    <h6 class="text-white text-uppercase">Monday - Friday</h6>
-                    <p>8.00 AM - 8.00 PM</p>
-                    <h6 class="text-white text-uppercase">Saturday - Sunday</h6>
-                    <p>2.00 PM - 8.00 PM</p>
+                    <h3 class="text-slate-900 dark:text-white font-bold mb-5 text-sm uppercase tracking-wider">Product</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="https://gnoppix.org/downloads/index.html"  class="footer-link">Download ISO</a></li>
+                        <li><a href="https://gnoppix.org" class="footer-link" id="live-boot-link">Live Boot</a></li>
+                        <li><a href="https://gnoppix.org/solutions/index.html" class="footer-link">Enterprise Solutions</a></li>
+                        <li><a href="https://forum.gnoppix.org/c/announcements/5" class="footer-link">Release Notes</a></li>
+                    </ul>
+                </div>
+
+                <!-- Resources -->
+                <div>
+                    <h3 class="text-slate-900 dark:text-white font-bold mb-5 text-sm uppercase tracking-wider">Resources</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="https://wiki.gnoppix.org" class="footer-link">Documentation</a></li>
+                        <li><a href="https://forum.gnoppix.org" class="footer-link">Community Forum</a></li>
+                        <li><a href="https://forum.gnoppix.org/c/security/7" class="footer-link">Security Advisories</a></li>
+                        <li><a href="https://github.com/gnoppix/gnoppix_mediakit" class="footer-link" target="_blank">Media Kit</a></li>
+                    </ul>
+                </div>
+
+                <!-- Project -->
+                <div>
+                    <h3 class="text-slate-900 dark:text-white font-bold mb-5 text-sm uppercase tracking-wider">Project</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="https://gnoppix.org/about/index.html" class="footer-link">About Gnoppix</a></li>
+                        <li><a href="https://gnoppix.org/support/index.html" class="footer-link">Professional Support</a></li>
+                        <li><a href="https://gnoppix.org/contact/index.html" class="footer-link">Contact</a></li>
+                        <li><a href="https://gnoppix.org/sponsor/index.html" class="footer-link">Sponsors and Supporter</a></li>
+                    </ul>
+                </div>
+
+                <!-- Legal -->
+                <div>
+                    <h3 class="text-slate-900 dark:text-white font-bold mb-5 text-sm uppercase tracking-wider">Legal</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li><a id="cookie-link" class="footer-link">Cookie Policy</a></li>
+                        <li><a id="ai-policy-link" class="footer-link">AI Ethics Policy</a></li>
+                        <li><a href="https://wiki.gnoppix.org/policy/terms_of_service/" class="footer-link">Terms of Use</a></li>
+                        <li><a href="https://wiki.gnoppix.org/policy/privacy_policy/" class="footer-link">Privacy Policy</a></li>
+                    </ul>
                 </div>
             </div>
-            <div class="col-lg-3 col-md-6 mb-5">
-                <h4 class="text-white text-uppercase mb-4" style="letter-spacing: 3px;">Newsletter</h4>
-                <p>Amet elitr vero magna sed ipsum sit kasd sea elitr lorem rebum</p>
-                <div class="w-100">
-                    <div class="input-group">
-                        <input type="text" class="form-control border-light" style="padding: 25px;" placeholder="Your Email">
-                        <div class="input-group-append">
-                            <button class="btn btn-primary font-weight-bold px-3">Sign Up</button>
-                        </div>
-                    </div>
+
+            <!-- Bottom Line -->
+            <div class="pt-8 border-t border-slate-100 dark:border-slate-800 flex flex-col md:flex-row justify-between items-center gap-6 text-center md:text-left">
+                <p class="text-slate-400 dark:text-slate-500 text-xs tracking-wide md:w-1/3">
+                    &copy; 2002 - <span id="current-year">2026</span> Gnoppix Project. Built for privacy, powered by AI.
+                </p>
+                
+                <div class="flex items-center justify-center md:w-1/3">
+                    <span class="flex items-center gap-2 text-xs text-emerald-500 font-medium bg-emerald-500/5 px-3 py-1.5 rounded-full border border-emerald-500/20">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> 
+                        All systems operational
+                    </span>
                 </div>
+
+                <div class="hidden md:block md:w-1/3"></div>
             </div>
         </div>
-        <div class="container-fluid text-center text-white border-top mt-4 py-4 px-sm-3 px-md-5" style="border-color: rgba(256, 256, 256, .1) !important;">
-            <p class="mb-2 text-white">Copyright &copy; <a class="font-weight-bold" href="#">Domain</a>. All Rights Reserved.</a></p>
-            <p class="m-0 text-white">Designed by <a class="font-weight-bold" href="https://htmlcodex.com">HTML Codex</a> Distributed by <a href="https://themewagon.com" target="_blank">ThemeWagon</a></a></p>
+    </footer>
+
+    <!-- Modals -->
+    <!-- Live Boot Warning Modal -->
+    <div id="live-boot-modal" class="modal-container fixed inset-0 z-[200] hidden flex-col items-center justify-center p-4">
+        <div class="modal-backdrop absolute inset-0 bg-slate-900/40 dark:bg-black/60 backdrop-blur-md"></div>
+        <div class="relative bg-white dark:bg-slate-900 w-full max-w-lg rounded-[2.5rem] shadow-2xl overflow-hidden border border-white dark:border-slate-800 transform scale-100 transition-transform">
+            <div class="p-12 text-center">
+                <div class="w-16 h-16 bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 rounded-2xl flex items-center justify-center mx-auto mb-8">
+                    <i data-lucide="shield-alert" class="w-8 h-8"></i>
+                </div>
+                <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white mb-4">Access Restricted</h2>
+                <p class="text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
+                    You do not run Gnoppix with an authenticated IP. For security reasons, this feature is restricted to verified environments.
+                </p>
+                
+                <div class="bg-slate-50 dark:bg-slate-950/50 p-6 rounded-3xl border border-slate-100 dark:border-slate-800 mb-10 text-sm text-slate-500 dark:text-slate-400">
+                    If you are a member, please contact support to access this feature.
+                </div>
+
+                <button class="close-modal w-full py-4 bg-slate-900 dark:bg-blue-600 text-white font-bold rounded-2xl hover:opacity-90 transition">
+                    Close
+                </button>
+            </div>
         </div>
     </div>
-    <!-- Footer End -->
+
+    <!-- Cookie Modal -->
+    <div id="cookie-modal" class="modal-container fixed inset-0 z-[200] hidden flex-col items-center justify-center p-4">
+        <div class="modal-backdrop absolute inset-0 bg-slate-900/40 dark:bg-black/60 backdrop-blur-md"></div>
+        <div class="relative bg-white dark:bg-slate-900 w-full max-w-lg rounded-[2.5rem] shadow-2xl overflow-hidden border border-white dark:border-slate-800 transform scale-100 transition-transform">
+            <div class="p-12 text-center">
+                <div class="w-16 h-16 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-2xl flex items-center justify-center mx-auto mb-8">
+                    <i data-lucide="cookie" class="w-8 h-8"></i>
+                </div>
+                <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white mb-4">Sovereign Privacy</h2>
+                <p class="text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
+                    We believe your data belongs to you. Gnoppix <span class="font-bold text-slate-900 dark:text-white">does not track</span>, monitor, or profile your activity.
+                </p>
+                
+                <div class="space-y-4 mb-10 text-left bg-slate-50 dark:bg-slate-950/50 p-6 rounded-3xl border border-slate-100 dark:border-slate-800">
+                    <div class="flex items-start gap-3">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                        <span class="text-sm text-slate-600 dark:text-slate-300"><span class="font-bold">Zero Telemetry:</span> No pings to home servers.</span>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                        <span class="text-sm text-slate-600 dark:text-slate-300"><span class="font-bold">Zero Tracking:</span> No IDFA, no cookies, no fingerprints.</span>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                        <span class="text-sm text-slate-600 dark:text-slate-300"><span class="font-bold">Pure Local:</span> Your AI interactions stay on your disk.</span>
+                    </div>
+                </div>
+
+                <button class="close-modal w-full py-4 bg-slate-900 dark:bg-blue-600 text-white font-bold rounded-2xl hover:opacity-90 transition">
+                    I Understand
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Policy Modal -->
+    <div id="ai-policy-modal" class="modal-container fixed inset-0 z-[200] hidden flex-col items-center justify-center p-4">
+        <div class="modal-backdrop absolute inset-0 bg-slate-900/40 dark:bg-black/60 backdrop-blur-md"></div>
+        <div class="relative bg-white dark:bg-slate-900 w-full max-w-lg rounded-[2.5rem] shadow-2xl overflow-hidden border border-white dark:border-slate-800">
+            <div class="p-12">
+                <div class="w-16 h-16 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 rounded-2xl flex items-center justify-center mb-8">
+                    <i data-lucide="brain-circuit" class="w-8 h-8"></i>
+                </div>
+                <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white mb-4 leading-tight">AI Ethics &<br>Data Sovereignty</h2>
+                
+                <div class="space-y-6 text-slate-600 dark:text-slate-400 mb-10 leading-relaxed">
+                    <p>Intelligence should serve the individual, not the corporation. Our AI policies focus on three pillars:</p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-4">
+                            <span class="font-bold text-slate-900 dark:text-white text-lg">1.</span>
+                            <p class="text-sm">Local Execution: Models run on your silicon. No cloud data leakage.</p>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <span class="font-bold text-slate-900 dark:text-white text-lg">2.</span>
+                            <p class="text-sm">Transparency: All AI scripts and integration layers are open-source and auditable.</p>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <span class="font-bold text-slate-900 dark:text-white text-lg">3.</span>
+                            <p class="text-sm">Opt-In Future: Automated features are disabled by default. You own the toggle.</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <button class="close-modal w-full py-4 bg-emerald-600 text-white font-bold rounded-2xl hover:opacity-90 transition">
+                    Agreed
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // Update copyright year
+        const yearSpan = document.getElementById('current-year');
+        if (yearSpan) yearSpan.textContent = new Date().getFullYear();
+
+        // Theme Toggle Logic
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const htmlElement = document.documentElement;
+
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light') {
+            htmlElement.classList.remove('dark');
+        } else {
+            htmlElement.classList.remove('dark');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            if (htmlElement.classList.contains('dark')) {
+                htmlElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                htmlElement.classList.remove('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+
+        // Back to Top Logic
+        const backToTopBtn = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) {
+                backToTopBtn.classList.remove('hidden-btn');
+            } else {
+                backToTopBtn.classList.add('hidden-btn');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Modal Logic
+        const modals = {
+            cookie: { link: document.getElementById('cookie-link'), modal: document.getElementById('cookie-modal') },
+            aiPolicy: { link: document.getElementById('ai-policy-link'), modal: document.getElementById('ai-policy-modal') }
+        };
+
+        function toggleModal(modalEl, show) {
+            if (show) {
+                modalEl.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            } else {
+                modalEl.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+        }
+
+        Object.values(modals).forEach(m => {
+            if(m.link) {
+                m.link.addEventListener('click', (e) => { 
+                    if (!m.link.href || m.link.href.startsWith('#') || m.link.id === 'live-boot-link') {
+                        e.preventDefault(); 
+                        toggleModal(m.modal, true); 
+                    }
+                });
+            }
+            
+            const closer = m.modal.querySelector('.close-modal');
+            const backdrop = m.modal.querySelector('.modal-backdrop');
+            
+            closer.addEventListener('click', () => toggleModal(m.modal, false));
+            backdrop.addEventListener('click', () => toggleModal(m.modal, false));
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+        // GitHub Issues Counter (cached 5 min)
+        const cached = localStorage.getItem('gh_issues');
+        const el = document.getElementById('github-issues-count');
+        if (cached) {
+            const { count, time } = JSON.parse(cached);
+            if (Date.now() - time < 300000) {
+                if (el) el.textContent = count;
+            } else {
+                localStorage.removeItem('gh_issues');
+            }
+        }
+        fetch('https://api.github.com/repos/gnoppix/gnoppix')
+            .then(r => r.json())
+            .then(data => {
+                const count = data.open_issues_count ?? '0';
+                if (el) el.textContent = count;
+                localStorage.setItem('gh_issues', JSON.stringify({ count, time: Date.now() }));
+            })
+            .catch(() => {
+                if (el && !el.textContent) el.textContent = '0';
+            });
+    </script>
 
 
-    <!-- Back to Top -->
-    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="fa fa-angle-double-up"></i></a>
-
-
-    <!-- JavaScript Libraries -->
-    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
-    <script src="lib/easing/easing.min.js"></script>
-    <script src="lib/waypoints/waypoints.min.js"></script>
-    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
-    <script src="lib/tempusdominus/js/moment.min.js"></script>
-    <script src="lib/tempusdominus/js/moment-timezone.min.js"></script>
-    <script src="lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
-
-    <!-- Contact Javascript File -->
-    <script src="mail/jqBootstrapValidation.min.js"></script>
-    <script src="mail/contact.js"></script>
-
-    <!-- Template Javascript -->
-    <script src="js/main.js"></script>
 </body>
-
 </html>
